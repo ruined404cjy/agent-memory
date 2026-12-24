@@ -1,0 +1,24 @@
+{
+  "package": "4.4.2",
+  "leaf": [
+    "repo/payments/actor/alice=v1"
+  ],
+  "project": [
+    "repo/payments/actor/alice=v1",
+    "repo/payments/actor/bob=v2"
+  ],
+  "parent": [
+    "repo/payments/actor/alice=v1",
+    "repo/payments/actor/bob=v2",
+    "repo/search/actor/alice=v3"
+  ],
+  "after_update": [
+    "repo/payments/actor/alice=v4",
+    "repo/payments/actor/bob=v2",
+    "repo/payments/shared=v1"
+  ],
+  "after_delete": [
+    "repo/payments/actor/bob=v2",
+    "repo/payments/shared=v1"
+  ]
+}

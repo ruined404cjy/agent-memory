@@ -1,0 +1,20 @@
+local_path	method	queries_or_urls	result_chars
+local/search/01-foundations.json	search_query	Memory in the Age of AI Agents formation evolution retrieval survey arxiv memory lifecycle | LongMemEval indexing retrieval reading long-term memory paper arxiv	28894
+local/search/02-survey.json	open	https://arxiv.org/abs/2512.13564 | https://arxiv.org/abs/2410.10813	15499
+local/search/03-mem0.json	search_query	site:arxiv.org Mem0 scalable memory extraction update | site:docs.mem0.ai memory architecture add search user facts OSS v3	25908
+local/search/04-letta.json	search_query	site:docs.letta.com memory blocks human archival memory agent tool search | site:arxiv.org MemGPT memory archival context	28098
+local/search/05-langgraph.json	search_query	site:docs.langchain.com langgraph memory namespace store semantic search how to long term memory update profile hot path	29792
+local/search/06-mem0-doc.json	open	https://docs.mem0.ai/core-concepts/how-it-works | https://docs.mem0.ai/open-source/overview	10755
+local/search/07-letta-doc.json	open	https://docs.letta.com/v1-sdk/memory/memory-blocks | https://docs.letta.com/v1-sdk/memory/archival-memory | https://docs.letta.com/v1-sdk/memory/context-hierarchy	18008
+local/search/08-lang-doc.json	open	https://docs.langchain.com/oss/python/langgraph/add-memory | https://docs.langchain.com/oss/python/langgraph/persistence | https://docs.langchain.com/oss/python/concepts/memory	21277
+local/search/09-org-scope.json	search_query	"""organizational memory"" ""agent"" shared memories enterprise team permission scoped memory agent frameworks groups open source cross user organization memory | agent memory cross user agent memory sharing group scope cross actor strategies AWS agentcore memory shared namespace"	29882
+local/search/10-org-collab.json	search_query	site:help.openai.com projects shared memory members project-only chat move permissions project memory | site:docs.aws.amazon.com agentcore shared memory across actors namespace organizational memory shared across users	30335
+local/search/11-scope.json	open	https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-organization.html | https://aws.amazon.com/blogs/machine-learning/organizing-agents-memory-at-scale-namespace-design-patterns-in-agentcore-memory/	23511
+local/search/12-copilot.json	search_query	site:docs.github.com copilot memory repository scope contributors citations validation who can use delete 28 days | site:github.blog agentic memory copilot citations validation memory repository stats	29838
+local/search/13-aws.json	search_query	site:docs.aws.amazon.com bedrock agentcore memory namespace IAM condition keys retrieve exact hierarchical memory | site:docs.aws.amazon.com agentcore memory consolidation long-term strategy source events semantic extraction immediate	29136
+local/search/14-github.json	open	https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory	26817
+local/search/15-engineering.json	search_query	"site:github.blog ""agentic memory"" repository Copilot memory citations pull request merge rate"	67
+local/search/16-github-paper.json	search_query	"GitHub Copilot Memory 28 days ""citations"" github.blog building agentic memory system for github copilot"	29509
+local/search/17-aws-strategy.json	search_query	"site:docs.aws.amazon.com ""AgentCore"" long term memory extraction consolidation async semantic strategies events strategies types"	31299
+local/search/18-github-design.json	open	https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/	22383
+local/search/19-aws-api.json	open	https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/semantic-memory-strategy.html | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-retrieve-records.html | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html	13557
