@@ -1,0 +1,17 @@
+# Downloaded sources, local checkouts and temporary work
+/local/
+/.local/
+/.tmp/
+/tmp/
+/.worktrees/
+/.superpowers/
+/.codex/
+/.claude/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*~
+*.swp
+.env
+.env.*
