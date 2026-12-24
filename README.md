@@ -12,7 +12,7 @@
 | 核查来源 | [检索清单](research/20261224-memory/evidence/search.tsv) · [来源网址、版本及 SHA-256](research/20261224-memory/evidence/sources.tsv) |
 | 复核本地结果 | [LangGraph 示例](research/20261224-memory/evidence/namespace_probe.py) · [预期输出](research/20261224-memory/evidence/observations.json) |
 
-本期停在三种个人配置和两个团队案例。尚未完成内部大纲对照、更多组织框架、正式评测与演示文稿。后续制作演示文稿时，页面需独立可读，图表旁保留案例、结论、证据来源和适用条件。
+本期对照三种个人配置和两个团队案例，关注一名成员的经验如何被另一名成员使用。本期未扩展组织样本或开展正式评测。后续制作演示文稿时，页面需独立可读，图表旁保留案例、结论、证据来源和适用条件。
 
 ## 资料分层
 
