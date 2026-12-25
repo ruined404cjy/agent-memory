@@ -1,0 +1,737 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智能体记忆 · 阶段调研报告 </title><style>*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f9faf8;color:#1e3441;font:16.5px/1.83 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:1490px;margin:auto;padding:40px 4%;display:grid;grid-template-columns:190px minmax(0,1fr);gap:4%}aside{position:sticky;top:32px;align-self:start;font-size:15px}aside b{font-size:12px;display:block;letter-spacing:2px;padding:0 0 14px;border-bottom:2px solid #183e44}nav a{display:block;padding:8px 0;text-decoration:none}small,aside b{color:#45656b}a{color:#00665e;text-underline-offset:3px}a:hover{color:#934315}article{min-width:0}article p,article li{overflow-wrap:anywhere;max-width:60em}h1,h2,h3{line-height:1.42;letter-spacing:.02em;text-wrap:pretty}h1{font-size:clamp(27px,3.1vw,43px);margin:12px 0 20px}h2{font-size:26px;border-top:2px solid #1c6967;margin-top:52px;padding-top:15px;color:#095850}h3{font-size:20px;margin:32px 0 12px}h1+p{font-size:18px;color:#193e48}header{font-size:13px;letter-spacing:1px;color:#4f6a70}strong{color:#133f47}li{margin:.7em 0}ol,ul{padding-left:1.4em}button,select,.jump a{font:inherit;cursor:pointer;border:1px solid #98b5b3;border-radius:6px;background:#fff;color:#16494b;padding:6px 13px;text-decoration:none}button[aria-pressed=true],.jump a:first-child{color:white;background:#155b5a;border-color:#155b5a}button:hover,select:hover{border-color:#195657}.controls,.jump{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:15px;margin:14px 0}select{max-width:100%}.frame,.art{max-width:100%;overflow:auto;background:#fff;border:1px solid #d6e0df;border-radius:8px;margin:16px 0 22px}.art img{display:block;width:100%;min-width:785px}.art{max-width:1100px}.frame{font-size:15px}table{border-collapse:separate;border-spacing:0;width:100%;min-width:730px;line-height:1.65}td,th{text-align:left;vertical-align:top;border-bottom:1px solid #dce5e3;padding:12px 13px;overflow-wrap:anywhere}th{color:white;background:#193f4a;position:sticky;top:0;z-index:2}td:first-child{min-width:103px;font-weight:550;color:#174a52}tr:nth-child(even){background:#f4f8f7}tr:target,tr:hover{background:#fff2d8}td p{margin:0}td a{font-size:.96em}.ref{font:600 13px system-ui;white-space:nowrap;background:#e3f2ee;border-radius:4px;padding:2px 4px;text-decoration:none}code{font-size:13px;background:#ecf0f0;overflow-wrap:anywhere}.matrix{max-height:660px}.matrix td{min-width:173px;width:183px}.matrix :is(td,th):first-child{position:sticky;left:0;min-width:116px;width:130px;background:#e4f1ef;z-index:1}.matrix th:first-child{background:#193f4a;z-index:3}.matrix td:nth-child(2){min-width:110px}.matrix th{min-width:152px}.matrix .axis th{min-width:172px}.matrix .axis td:nth-child(2){min-width:174px}.matrix .axis th:first-child{min-width:108px}.lit td:first-child{width:28%}.lit td:nth-child(2){width:34%}.lit small{font-size:13px;line-height:1.4;display:block;margin-top:7px;font-weight:400}.lit td:last-child{width:15%}.talk{font-size:19px;max-width:810px}.talk h2{margin-top:26px;font-size:19px;border-width:1px}.talk h3~p{font-size:16px}hr{border:0;border-top:1px solid #c3cfcd;margin:34px 0}footer{font-size:14px;margin:42px 0}summary{cursor:pointer;font-weight:600;color:#04675d}details{margin-top:26px}article>small{display:block}.eng td:last-child a{display:inline-block;margin-right:10px}tr{scroll-margin-top:60px}.fine{font-size:14px;color:#4d686e}
+@media(max-width:940px){main{display:block;padding:26px 5%}aside{position:static;margin-bottom:20px}nav{display:grid;grid-template-columns:1fr 1fr}nav a{padding:5px 0}body,.talk{font-size:16px}h1+p{font-size:17px}h2{font-size:23px}h3{font-size:18px}.matrix{max-height:590px}.frame{font-size:14px}td,th{padding:10px}.frame table:not(.axis){min-width:680px}.controls{font-size:14px}}
+@media print{body{background:white;font-size:10pt}main{display:block;padding:0}aside,.controls,.jump,footer,.fine{display:none}.frame,.art{max-height:none;overflow:visible;border:none}.art img,table{min-width:0!important;width:100%}h2,h3{break-after:avoid}img,tr{break-inside:avoid}table{font-size:8.5pt}th,td{padding:5px;color:#142f36!important;position:static!important;min-width:0!important}th{background:#dfedee}.matrix{display:none}.printonly{display:block!important}.printonly table{table-layout:fixed}.printonly td:first-child{min-width:0}.lit small{font-size:7pt}a{text-decoration:none}tr[hidden]{display:table-row}}
+</style></head><body id="top"><main><aside><b>AGENT MEMORY　/　03</b><nav><a href="#s1">01 基础认知</a><a href="#s2">02 记忆全生命周期</a><a href="#s3">03 个人记忆框架</a><a href="#s4">04 组织记忆框架</a><a href="#s5">05 横向比较</a><a href="#s6">06 研究问题提炼</a><hr><a href="#literature">逐篇文献表</a><a href="#engineering">工程证据</a><a href="#flows">架构路径图</a><a href="#matrix">双向对照表</a></nav></aside><article class="research"><header>第一阶段　 /　文献综述 · 架构比较　 ·　2026.12.24</header><h1>个人记忆与组织记忆的架构对照</h1>
+<p><strong>两条路径可以在同一套架构中并存。</strong> 同一条消息可以分别写出个人记录和项目记录，也可以保留个人经历、另外归纳出共享建议。还有一些系统只改变谁能读原件。判断两套机制如何结合，最直接的办法是沿数据流检查三个位置——写入时分不分流、存储时有没有新对象、读取时合并了什么。</p><div class="jump"><a href="#matrix">框架对照表</a><a href="#flows">六种架构路径</a><a href="#literature">17 篇文献</a><a href="#engineering">工程证据</a></div>
+<p>本阶段做文献与实现综述。重点比较 4 个个人实现和 2 个跨成员框架，用相邻研究解释它们没有覆盖的设计。企业如何认定通用经验留到下一阶段。</p>
+<h2 id="s1">01 基础认知</h2>
+<h3>看数据来自哪里，再看它去了哪里</h3>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>工作定义</th>
+<th>与记忆的交叉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始记录</td>
+<td>会话、操作、工具返回与结果的记录</td>
+<td>直接检索旧事件也能实现复用，未必需要先生成摘要</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>当前模型调用实际收到的信息</td>
+<td>可以包含记忆，也可以只有本轮指令。存储中的候选未必被装入</td>
+</tr>
+<tr>
+<td>外部知识</td>
+<td>在任务经历之外维护的文件、制度和数据</td>
+<td>可与记忆共用检索器。两者的来源、更新责任可能不同</td>
+</tr>
+<tr>
+<td>个人记忆</td>
+<td>过去交互留下、能在同一成员后续任务中取用的信息</td>
+<td>跨设备、跨会话或跨 Agent 后，使用者仍可能是同一人</td>
+</tr>
+<tr>
+<td>跨成员记忆</td>
+<td>一位成员的经历或其派生内容可供另一位成员使用</td>
+<td>实际复用需看到另一人的任务读取了相关内容。仅有共享配置只能证明路径存在</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>文献之间的关系。</strong> Hu 等按形式、功能和动态过程分类，Du 把写入、管理、读取连接到行动，Jiang 等提醒评测还受模型与评分方式影响。三者分别回答“存了什么”“何时处理”“怎样判断有效”。本综述再加一条轴，记录贡献者、记忆所描述的对象与接收者是否相同。<a class="ref" href="#P01">P01</a> <a class="ref" href="#P02">P02</a> <a class="ref" href="#P03">P03</a></p>
+<div class="art"><img alt="17 篇论文按研究问题分组" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTYwIDgzMCIgd2lkdGg9IjExNjAiIGhlaWdodD0iODMwIiByb2xlPSJpbWciPjx0aXRsZT7mlofnjK7moJEgIC8gIDE3IOevh+eglOeptuWIhuWIq+WbnuetlOS7gOS5iOmXrumimDwvdGl0bGU+PGRlc2M+5oyJ56CU56m26Zeu6aKY5b2S57G744CC6L+e57q/6KGo56S65Li76aKY5b2S5bGe77yM57yW5Y+35a+55bqU6YCQ56+H5paH54yu6KGo44CCPC9kZXNjPjxyZWN0IHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjgzMCIgZmlsbD0iI2ZmZmZmZiIvPjxnIGZvbnQtZmFtaWx5PSJQaW5nRmFuZyBTQywgTm90byBTYW5zIENKSyBTQywgTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIj48dGV4dCB4PSIzNiIgeT0iNTIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE2MmY0MCI+5paH54yu5qCRICAvICAxNyDnr4fnoJTnqbbliIbliKvlm57nrZTku4DkuYjpl67popg8L3RleHQ+PHRleHQgeD0iMzYiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0NTAiIGZpbGw9IiM1MDY1NzUiPuaMieeglOeptumXrumimOW9kuexu+OAgui/nue6v+ihqOekuuS4u+mimOW9kuWxnu+8jOe8luWPt+WvueW6lOmAkOevh+aWh+eMruihqOOAgjwvdGV4dD48cmVjdCB4PSIzNiIgeT0iMzQ1IiB3aWR0aD0iMTYzIiBoZWlnaHQ9IjE2NCIgcng9IjkiIGZpbGw9IiMxNjJmNDAiLz48dGV4dCB4PSIxMTciIHk9IjM5NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0id2hpdGUiPuaZuuiDveS9k+iusOW/hjwvdGV4dD48dGV4dCB4PSIxMTciIHk9IjQzMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2NlZWVlOSI+5LuO6K6w5b2V5Yiw5aSN55SoPC90ZXh0Pjx0ZXh0IHg9IjExNyIgeT0iNDY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjYjFjN2Q2Ij4yMDIz4oCTMjAyNjwvdGV4dD48cGF0aCBkPSJNMTk5IDQyNyBIMjI2IE0yMjYgMTgyIFY2ODkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhjYTFhYSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjI2IDE4MiBIMjYwIE00NzAgMTgyIEg0OTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxNWNhMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNjAiIHk9IjEzNCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI5NiIgcng9IjkiIGZpbGw9IiNlYWYwZmIiLz48dGV4dCB4PSIyNzgiIHk9IjE3OCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMzE1Y2EyIj7mpoLlv7XkuI7nu7zov7A8L3RleHQ+PHRleHQgeD0iMjc4IiB5PSIyMDgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzE2MmY0MCI+5aaC5L2V55WM5a6a6K6w5b+G77yfPC90ZXh0PjxyZWN0IHg9IjUwNCIgeT0iMTUxIiB3aWR0aD0iMTk3IiBoZWlnaHQ9IjYyIiByeD0iOSIgZmlsbD0iI2YzZjZmOCIvPjx0ZXh0IHg9IjUxNiIgeT0iMTg4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+MDEgIEh1IMK3IOW9ouaAgeS4juWKn+iDvTwvdGV4dD48cmVjdCB4PSI3MTMiIHk9IjE1MSIgd2lkdGg9IjE5NyIgaGVpZ2h0PSI2MiIgcng9IjkiIGZpbGw9IiNmM2Y2ZjgiLz48dGV4dCB4PSI3MjUiIHk9IjE4OCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPjAyICBEdSDCtyDor7vlhpnlvqrnjq88L3RleHQ+PHJlY3QgeD0iOTIyIiB5PSIxNTEiIHdpZHRoPSIxOTciIGhlaWdodD0iNjIiIHJ4PSI5IiBmaWxsPSIjZjNmNmY4Ii8+PHRleHQgeD0iOTM0IiB5PSIxODgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj4wMyAgSmlhbmcgwrcg6K+E5rWL6L6555WMPC90ZXh0PjxwYXRoIGQ9Ik0yMjYgMzI2IEgyNjAgTTQ3MCAzMjYgSDQ5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA2YzY0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjI2MCIgeT0iMjc4IiB3aWR0aD0iMjEwIiBoZWlnaHQ9Ijk2IiByeD0iOSIgZmlsbD0iI2U1ZjVmMiIvPjx0ZXh0IHg9IjI3OCIgeT0iMzIyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMwMDZjNjQiPuWNleS9k+S4juWGmeWFpTwvdGV4dD48dGV4dCB4PSIyNzgiIHk9IjM1MiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDUwIiBmaWxsPSIjMTYyZjQwIj7kv6Hmga/mgI7moLfnlZnkuIvvvJ88L3RleHQ+PHJlY3QgeD0iNTA0IiB5PSIyOTUiIHdpZHRoPSIxOTciIGhlaWdodD0iNjIiIHJ4PSI5IiBmaWxsPSIjZjNmNmY4Ii8+PHRleHQgeD0iNTE2IiB5PSIzMzIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj4wNCAgTWVtR1BUIMK3IOWIhuWxgjwvdGV4dD48cmVjdCB4PSI3MTMiIHk9IjI5NSIgd2lkdGg9IjE5NyIgaGVpZ2h0PSI2MiIgcng9IjkiIGZpbGw9IiNmM2Y2ZjgiLz48dGV4dCB4PSI3MjUiIHk9IjMzMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPjA1ICBNZW0wIMK3IOS6i+WunjwvdGV4dD48cmVjdCB4PSI5MjIiIHk9IjI5NSIgd2lkdGg9IjE5NyIgaGVpZ2h0PSI2MiIgcng9IjkiIGZpbGw9IiNmM2Y2ZjgiLz48dGV4dCB4PSI5MzQiIHk9IjMzMiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPjA2ICBZb3Ugwrcg5LiT55So5YaZ5YWl5ZmoPC90ZXh0PjxwYXRoIGQ9Ik0yMjYgNDk3IEgyNjAgTTQ3MCA0OTcgSDQ5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWE0YzE3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjI2MCIgeT0iNDQ5IiB3aWR0aD0iMjEwIiBoZWlnaHQ9Ijk2IiByeD0iOSIgZmlsbD0iI2ZmZjFlNCIvPjx0ZXh0IHg9IjI3OCIgeT0iNDkzIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM5YTRjMTciPuWkmuS4u+S9k+S4juWNj+S9nDwvdGV4dD48dGV4dCB4PSIyNzgiIHk9IjUyMyIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDUwIiBmaWxsPSIjMTYyZjQwIj7kv6Hmga/mgI7moLfot6jotorovrnnlYzvvJ88L3RleHQ+PHJlY3QgeD0iNTA0IiB5PSI0MjkiIHdpZHRoPSIxOTciIGhlaWdodD0iNjIiIHJ4PSI5IiBmaWxsPSIjZjNmNmY4Ii8+PHRleHQgeD0iNTE2IiB5PSI0NjYiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj4wNyAg5p2D6ZmQ5YWz57O75Zu+PC90ZXh0PjxyZWN0IHg9IjcxMyIgeT0iNDI5IiB3aWR0aD0iMTk3IiBoZWlnaHQ9IjYyIiByeD0iOSIgZmlsbD0iI2YzZjZmOCIvPjx0ZXh0IHg9IjcyNSIgeT0iNDY2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+MDggIEFJTSDCtyDlhaznp4HliIbmtYE8L3RleHQ+PHJlY3QgeD0iOTIyIiB5PSI0MjkiIHdpZHRoPSIxOTciIGhlaWdodD0iNjIiIHJ4PSI5IiBmaWxsPSIjZjNmNmY4Ii8+PHRleHQgeD0iOTM0IiB5PSI0NjYiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj4wOSAgU2hhcmVNZW0gwrcg5Y+M5rGgPC90ZXh0PjxyZWN0IHg9IjUwNCIgeT0iNTAzIiB3aWR0aD0iMTk3IiBoZWlnaHQ9IjYyIiByeD0iOSIgZmlsbD0iI2YzZjZmOCIvPjx0ZXh0IHg9IjUxNiIgeT0iNTQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+MTAgIE1peFVBIMK3IOWbm+enjeiMg+WbtDwvdGV4dD48cmVjdCB4PSI3MTMiIHk9IjUwMyIgd2lkdGg9IjE5NyIgaGVpZ2h0PSI2MiIgcng9IjkiIGZpbGw9IiNmM2Y2ZjgiLz48dGV4dCB4PSI3MjUiIHk9IjU0MCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPjExICBSb01lbSDCtyDop5LoibI8L3RleHQ+PHJlY3QgeD0iOTIyIiB5PSI1MDMiIHdpZHRoPSIxOTciIGhlaWdodD0iNjIiIHJ4PSI5IiBmaWxsPSIjZjNmNmY4Ii8+PHRleHQgeD0iOTM0IiB5PSI1NDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj4xMiAgVkpJIMK3IOS7u+WKoeinhuWbvjwvdGV4dD48dGV4dCB4PSI1MDMiIHk9IjU5NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDUwIiBmaWxsPSIjNTA2NTc1Ij5Sb01lbSDlhbPms6ggQWdlbnQg6KeS6Imy77yMVkpJIOWFs+azqOS7u+WKoeinhuWbvu+8jOS4pOiAhemDveaYr+i+ueeVjOWvueeFp+OAgjwvdGV4dD48cGF0aCBkPSJNMjI2IDY4OSBIMjYwIE00NzAgNjg5IEg0OTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwNGU5MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNjAiIHk9IjY0MSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI5NiIgcng9IjkiIGZpbGw9IiNlZmVjZmEiLz48dGV4dCB4PSIyNzgiIHk9IjY4NSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNjA0ZTkxIj7or4TmtYvkuI7msrvnkIY8L3RleHQ+PHRleHQgeD0iMjc4IiB5PSI3MTUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzE2MmY0MCI+55So5LuA5LmI6aqM6K+B5py65Yi277yfPC90ZXh0PjxyZWN0IHg9IjUwNCIgeT0iNjIxIiB3aWR0aD0iMTk3IiBoZWlnaHQ9IjYyIiByeD0iOSIgZmlsbD0iI2YzZjZmOCIvPjx0ZXh0IHg9IjUxNiIgeT0iNjU4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+MTMgIEdhdGVNZW0gwrcg5rK755CGPC90ZXh0PjxyZWN0IHg9IjcxMyIgeT0iNjIxIiB3aWR0aD0iMTk3IiBoZWlnaHQ9IjYyIiByeD0iOSIgZmlsbD0iI2YzZjZmOCIvPjx0ZXh0IHg9IjcyNSIgeT0iNjU4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+MTQgIOadpea6kOWIl+S4jua0vueUn+adg+mZkDwvdGV4dD48cmVjdCB4PSI5MjIiIHk9IjYyMSIgd2lkdGg9IjE5NyIgaGVpZ2h0PSI2MiIgcng9IjkiIGZpbGw9IiNmM2Y2ZjgiLz48dGV4dCB4PSI5MzQiIHk9IjY1OCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPjE1ICDlhpnlhaXlgJnpgInojIPlm7Q8L3RleHQ+PHJlY3QgeD0iNTA0IiB5PSI2OTUiIHdpZHRoPSIxOTciIGhlaWdodD0iNjIiIHJ4PSI5IiBmaWxsPSIjZjNmNmY4Ii8+PHRleHQgeD0iNTE2IiB5PSI3MzIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj4xNiAgREMtQmVuY2ggwrcg5Yqo5L2cPC90ZXh0PjxyZWN0IHg9IjcxMyIgeT0iNjk1IiB3aWR0aD0iMTk3IiBoZWlnaHQ9IjYyIiByeD0iOSIgZmlsbD0iI2YzZjZmOCIvPjx0ZXh0IHg9IjcyNSIgeT0iNzMyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+MTcgIOWIoOmZpOeykuW6pjwvdGV4dD48dGV4dCB4PSIzNiIgeT0iODAyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0NTAiIGZpbGw9IiM1MDY1NzUiPlAwMeKAk1AxNyAgwrcgIOeJiOacrOaIquiHsyAyMDI2IOW5tCAxMiDmnIggMjQg5pel44CC5bel56iL5paH5qGj5LiO5Luj56CB5Y+m5YiXIEUwMeKAk0UxMOOAgjwvdGV4dD48L2c+PC9zdmc+"/></div>
+<h3>取样原则</h3>
+<p>按机制选择代表性样本，采用版本截至 2026 年 12 月 24 日。17 篇论文中，13 篇于 2026 年首次提交，其余涵盖早期的分层记忆、事实抽取、动态授权与分类综述。工程证据按功能归为 10 组。论文以所列 arXiv 版本为准，产品文档说明公开能力，代码限定到指定分支或提交。全文没有把作者报告的结果当作本地实测。</p>
+<p>这是有明确范围的叙述性综述。论文表按问题归纳，每项写明依据与局限。文献树不表示引用关系、技术代际或市场份额。正文中的 P 编号跳到逐篇文献，E 编号跳到工程出处。</p>
+<h2 id="s2">02 记忆全生命周期</h2>
+<h3>两类系统共用哪些步骤</h3>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>个人路径</th>
+<th>加入共享后要多检查什么</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>采集、筛选</td>
+<td>会话和工具结果按用户或任务归属</td>
+<td>多个主体可以分别采集，也可以联合获取后再分发</td>
+<td><a class="ref" href="#E10">E10</a> <a class="ref" href="#P12">P12</a></td>
+</tr>
+<tr>
+<td>生成</td>
+<td>保留事件，或提取事实、文档和经验</td>
+<td>确定是同一输入分开生成，还是先汇总不同来源再生成</td>
+<td><a class="ref" href="#E08">E08</a> <a class="ref" href="#E06">E06</a></td>
+</tr>
+<tr>
+<td>存储</td>
+<td>ID、文档键、文件与范围定位内容</td>
+<td>共享对象可能仍是原件，也可能是另一个可独立修改的记录</td>
+<td><a class="ref" href="#E02">E02</a> <a class="ref" href="#E04">E04</a> <a class="ref" href="#E06">E06</a></td>
+</tr>
+<tr>
+<td>更新</td>
+<td>追加、按键替换、产生修订</td>
+<td>回答时可读的记录与写入时可被合并的候选可能不同</td>
+<td><a class="ref" href="#E01">E01</a> <a class="ref" href="#E03">E03</a> <a class="ref" href="#P15">P15</a></td>
+</tr>
+<tr>
+<td>遗忘</td>
+<td>排除过期记录，删除或回滚旧项</td>
+<td>要分别核对原始事件、派生内容和历史修订的生命周期</td>
+<td><a class="ref" href="#E05">E05</a> <a class="ref" href="#E07">E07</a> <a class="ref" href="#P17">P17</a></td>
+</tr>
+<tr>
+<td>检索</td>
+<td>由应用预取或模型按需调用</td>
+<td>可能依赖精确范围、多分区合读或路径前缀</td>
+<td><a class="ref" href="#E02">E02</a> <a class="ref" href="#E05">E05</a> <a class="ref" href="#P10">P10</a></td>
+</tr>
+<tr>
+<td>应用</td>
+<td>将选中内容加入本次上下文</td>
+<td>通用方法和接收者自己的偏好可以来自不同路径</td>
+<td><a class="ref" href="#P09">P09</a> <a class="ref" href="#P16">P16</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两种容易忽略的变化。</strong> 11 月 Anthropic 的组件研究把持续可见的材料、可查阅的记录以及离线整理分开评估。12 月的专用写入器研究进一步改变了写入模型。输出长度与下游任务结果不一定同步变化。即使数据库保持不变，生成器和装配上下文的方式也能影响结果。<a class="ref" href="#E09">E09</a> <a class="ref" href="#P06">P06</a></p>
+<h2 id="s3">03 个人记忆框架</h2>
+<h3>同一条新信息到来，四套实现各改了什么</h3>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>主样本</th>
+<th>记忆最小单位</th>
+<th>个人读写路径</th>
+<th>共享时保留或改变什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mem0 OSS</td>
+<td>带 ID 的事实</td>
+<td>候选辅助抽取，去重后追加，显式更正按 ID 操作</td>
+<td>本次所查路径没有证明会自动形成团队记录。论文方法与代码版本分开引用 <a class="ref" href="#P05">P05</a> <a class="ref" href="#E01">E01</a></td>
+</tr>
+<tr>
+<td>LangMem ＋ LangGraph</td>
+<td>命名空间下的键值文档</td>
+<td>管理器找旧文档，模型提出修改，后端写回</td>
+<td>写入路径保留在个人层时，搜索工具仍可单独扩大前缀 <a class="ref" href="#E02">E02</a> <a class="ref" href="#E03">E03</a></td>
+</tr>
+<tr>
+<td>Letta Agent SDK</td>
+<td>按仓库组织的文件</td>
+<td>system 下常驻，其他文件按需读取</td>
+<td>可以挂载同一共享仓库。挂载只表明文件可见，不说明正文已用于任务 <a class="ref" href="#P04">P04</a> <a class="ref" href="#E04">E04</a></td>
+</tr>
+<tr>
+<td>Google Memory Bank</td>
+<td>范围内的自然语言事实及修订</td>
+<td>同一范围整合新旧记录，读取要求完整范围相等</td>
+<td>个人与项目范围可以分开使用。应用需明确读取哪些范围 <a class="ref" href="#E05">E05</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最能解释差异的一对实现是 LangMem 和 Memory Bank。</strong> 假设一份记录同时带有项目和成员标识。LangMem 在所查 PostgreSQL 后端中使用层级路径，按项目路径的前缀搜索可覆盖成员子路径。Memory Bank 的 RetrieveMemories 要求键值集合完全相同，只传项目键不会得到带成员键的那一条。两个系统都能标注组织归属，范围匹配的语义却不同。这里比较接口语义，实际读取仍取决于授权。<a class="ref" href="#E02">E02</a> <a class="ref" href="#E03">E03</a> <a class="ref" href="#E05">E05</a></p>
+<p><strong>再看写入。</strong> 仅扩大 LangMem 搜索工具的范围，原件位置不变。若同时扩大管理器的检索范围，其他路径的旧文档也可能参与整合。更新可指向旧文档原键，新项则写入当前管理器空间。程序能找到旧键，并不保证模型从输入内容识别出贡献者。这个差别解释了为什么单看读权限会漏掉写入阶段。<a class="ref" href="#E02">E02</a> <a class="ref" href="#P15">P15</a></p>
+<h2 id="s4">04 组织记忆框架</h2>
+<h3>两个主样本分别改变了哪一步</h3>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>纵向追踪</th>
+<th>AWS AgentCore Memory</th>
+<th>MixUA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入</td>
+<td>单次会话产生一段经历。应用把成员映射成主体</td>
+<td>每个用户与 Agent 的任务轨迹和验证结果</td>
+</tr>
+<tr>
+<td>个人配置</td>
+<td>经历按主体存，反思也可限定在同一主体</td>
+<td>Pair 仅限这个组合，User 可跨同一用户的 Agent</td>
+</tr>
+<tr>
+<td>加入共享</td>
+<td>保留个人经历，把反思的归纳范围改到同一策略下的多个主体</td>
+<td>由写入流程为每条经验分配范围。Agent 可跨使用同一 Agent 的用户，Global 对全部组合可见</td>
+</tr>
+<tr>
+<td>新对象</td>
+<td>产生独立于经历的反思记录，可保留条件、建议等内容</td>
+<td>产生含情境、建议、范围和来源的经验，分区保存</td>
+</tr>
+<tr>
+<td>维护</td>
+<td>默认提示允许更新已有概念或不生成，删除事件不会自动清掉既有长期记录</td>
+<td>可选轮末复核调整范围，按情境和建议合并同类项。适用条件不同可并存</td>
+</tr>
+<tr>
+<td>下一次使用</td>
+<td>依据任务情境查反思，应用控制具体交付</td>
+<td>在当前组合可见的四个分区分别检索，按各区预算输入模型</td>
+</tr>
+<tr>
+<td>证据到哪里为止</td>
+<td>文档支持以上配置。主体也可以是系统或 Agent，须查实际身份映射 <a class="ref" href="#E06">E06</a> <a class="ref" href="#E07">E07</a></td>
+<td>有合成用户间的实验，不能把四个范围直接映射成企业任意部门 <a class="ref" href="#P10">P10</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flows">同一套架构可以怎样连接个人和共享内容</h3>
+<div class="art"><img alt="六种个人与共享数据路径" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTYwIDEwMDgiIHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjEwMDgiIHJvbGU9ImltZyI+PHRpdGxlPuS4quS6uuS4juWFseS6q+iusOW/huWPr+S7peWcqOWFreS4quS4jeWQjOeOr+iKguebuOmBhzwvdGl0bGU+PGRlc2M+5q+P6KGM5piv5LiA5p2h54us56uL55qE5pWw5o2u6Lev5b6E44CC6JOd6Imy5qCH5Ye65Liq5Lq66IyD5Zu077yM57u/6Imy5qCH5Ye65YWx5Lqr6IyD5Zu077yM54Gw6Imy6KGo56S65aSE55CG5q2l6aqk5oiW5YWx5ZCM6L6T5YWl44CCPC9kZXNjPjxyZWN0IHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjEwMDgiIGZpbGw9IiNmZmZmZmYiLz48ZyBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIE5vdG8gU2FucyBDSksgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+PHRleHQgeD0iMzYiIHk9IjUyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMxNjJmNDAiPuS4quS6uuS4juWFseS6q+iusOW/huWPr+S7peWcqOWFreS4quS4jeWQjOeOr+iKguebuOmBhzwvdGV4dD48dGV4dCB4PSIzNiIgeT0iODgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+5q+P6KGM5piv5LiA5p2h54us56uL55qE5pWw5o2u6Lev5b6E44CC6JOd6Imy5qCH5Ye65Liq5Lq66IyD5Zu077yM57u/6Imy5qCH5Ye65YWx5Lqr6IyD5Zu077yM54Gw6Imy6KGo56S65aSE55CG5q2l6aqk5oiW5YWx5ZCM6L6T5YWl44CCPC90ZXh0PjxwYXRoIGQ9Ik0zNiAxMTkgSDExMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjZTVlOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjM2IiB5PSIxNzciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE2MmY0MCI+5omp5aSn5qOA57Si6IyD5Zu0PC90ZXh0Pjx0ZXh0IHg9IjM2IiB5PSIyMDYiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+TGFuZ01lbSAgwrcgIEUwMuKAkzAzPC90ZXh0Pjx0ZXh0IHg9IjI1OCIgeT0iMjQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0NTAiIGZpbGw9IiM1MDY1NzUiPuWQjOS4gOS7veWOn+S7tu+8jOS4pOS4quaQnOe0ouWFpeWPo+OAgue7hOe7h+WJjee8gOafpeivouS7jemhu+iOt+W+l+aOiOadg+OAgjwvdGV4dD48cmVjdCB4PSIyNTgiIHk9IjE1NCIgd2lkdGg9IjE5MiIgaGVpZ2h0PSI0NCIgcng9IjciIGZpbGw9IiNlN2VmZmUiLz48dGV4dCB4PSIzNTQuMCIgeT0iMTgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMzE1Y2EyIj7kuKrkurrmlofmoaM8L3RleHQ+PHJlY3QgeD0iNTMwIiB5PSIxNTQiIHdpZHRoPSIyMDYiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZWRmMWY0Ii8+PHRleHQgeD0iNjMzLjAiIHk9IjE4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+5ZCM5LiA5a2Y5YKo5Lit55qE5Y6f5Lu2PC90ZXh0PjxwYXRoIGQ9Ik00NTAgMTc2IEg0OTAuMCBWMTc2IEg1MjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjU3NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTIyIDE3MSBsOCA1IC04IDVaIiBmaWxsPSIjNTA2NTc1Ii8+PHJlY3QgeD0iODIwIiB5PSIxMjciIHdpZHRoPSIyNzAiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZTdlZmZlIi8+PHRleHQgeD0iOTU1LjAiIHk9IjE1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzMxNWNhMiI+5pys5Lq65oyJ5Liq5Lq66Lev5b6E5p+lPC90ZXh0PjxwYXRoIGQ9Ik03MzYgMTc2IEg3NzguMCBWMTQ5IEg4MTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjU3NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNODEyIDE0NCBsOCA1IC04IDVaIiBmaWxsPSIjNTA2NTc1Ii8+PHJlY3QgeD0iODIwIiB5PSIxODEiIHdpZHRoPSIyNzAiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZGVmM2VlIi8+PHRleHQgeD0iOTU1LjAiIHk9IjIwOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzAwNmM2NCI+6Leo5oiQ5ZGY5oyJ57uE57uH5YmN57yA5p+lPC90ZXh0PjxwYXRoIGQ9Ik03MzYgMTc2IEg3NzguMCBWMjAzIEg4MTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjU3NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNODEyIDE5OCBsOCA1IC04IDVaIiBmaWxsPSIjNTA2NTc1Ii8+PHBhdGggZD0iTTM2IDI1MyBIMTEyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGNlNWU5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMzYiIHk9IjMxMSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMTYyZjQwIj7lkIzmupDliIbliKvnlJ/miJA8L3RleHQ+PHRleHQgeD0iMzYiIHk9IjM0MCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDUwIiBmaWxsPSIjNTA2NTc1Ij5BZ2VudEFydHMgIMK3ICBFMDg8L3RleHQ+PHRleHQgeD0iMjU4IiB5PSIzNzQiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+5Lik5p2h562W55Wl5ZCE6Ieq55Sf5oiQ5ZKM5pu05paw77yM6aG555uu6K6w5b+G5LiN5b+F57uP6L+H5Liq5Lq66K6w5b+G5bqT44CCPC90ZXh0PjxyZWN0IHg9IjI1OCIgeT0iMjg4IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2VkZjFmNCIvPjx0ZXh0IHg9IjM1NC4wIiB5PSIzMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPuWQjOS4gOaJuea2iOaBrzwvdGV4dD48cmVjdCB4PSI1MzAiIHk9IjI2MSIgd2lkdGg9IjIwNiIgaGVpZ2h0PSI0NCIgcng9IjciIGZpbGw9IiNlZGYxZjQiLz48dGV4dCB4PSI2MzMuMCIgeT0iMjg5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj7pobnnm67kuI7kuKrkurrnrZbnlaU8L3RleHQ+PHBhdGggZD0iTTQ1MCAzMTAgSDQ5MC4wIFYyODMgSDUyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTA2NTc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01MjIgMjc4IGw4IDUgLTggNVoiIGZpbGw9IiM1MDY1NzUiLz48cmVjdCB4PSI4MjAiIHk9IjI2MSIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI0NCIgcng9IjciIGZpbGw9IiNlN2VmZmUiLz48dGV4dCB4PSI5NTUuMCIgeT0iMjg5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMzE1Y2EyIj7kuKrkurrorrDlv4Y8L3RleHQ+PHBhdGggZD0iTTczNiAyODMgSDc3OC4wIFYyODMgSDgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTA2NTc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik04MTIgMjc4IGw4IDUgLTggNVoiIGZpbGw9IiM1MDY1NzUiLz48cmVjdCB4PSI1MzAiIHk9IjMxNSIgd2lkdGg9IjIwNiIgaGVpZ2h0PSI0NCIgcng9IjciIGZpbGw9IiNlZGYxZjQiLz48dGV4dCB4PSI2MzMuMCIgeT0iMzQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMTYyZjQwIj7pobnnm67nrZbnlaU8L3RleHQ+PHBhdGggZD0iTTQ1MCAzMTAgSDQ5MC4wIFYzMzcgSDUyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTA2NTc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01MjIgMzMyIGw4IDUgLTggNVoiIGZpbGw9IiM1MDY1NzUiLz48cmVjdCB4PSI4MjAiIHk9IjMxNSIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI0NCIgcng9IjciIGZpbGw9IiNkZWYzZWUiLz48dGV4dCB4PSI5NTUuMCIgeT0iMzQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMDA2YzY0Ij7pobnnm67orrDlv4Y8L3RleHQ+PHBhdGggZD0iTTczNiAzMzcgSDc3OC4wIFYzMzcgSDgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTA2NTc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik04MTIgMzMyIGw4IDUgLTggNVoiIGZpbGw9IiM1MDY1NzUiLz48cGF0aCBkPSJNMzYgMzg3IEgxMTI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNkY2U1ZTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIzNiIgeT0iNDQ1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMxNjJmNDAiPuaxh+aAu+WkmuS6uueahOe7j+WOhjwvdGV4dD48dGV4dCB4PSIzNiIgeT0iNDc0IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0NTAiIGZpbGw9IiM1MDY1NzUiPkFnZW50Q29yZSAgwrcgIEUwNjwvdGV4dD48dGV4dCB4PSIyNTgiIHk9IjUwOCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDUwIiBmaWxsPSIjNTA2NTc1Ij7ljZXmrKHnu4/ljoblj6/ku6Xkv53nlZnlnKjkuKrkurrlsYLvvIzot6jkuLvkvZPlvZLnurPkuqfnlJ/ni6znq4vnmoTlj43mgJ3orrDlvZXjgII8L3RleHQ+PHJlY3QgeD0iMjU4IiB5PSIzOTUiIHdpZHRoPSIxOTIiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZTdlZmZlIi8+PHRleHQgeD0iMzU0LjAiIHk9IjQyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzMxNWNhMiI+5oiQ5ZGY55Sy55qE57uP5Y6GPC90ZXh0PjxwYXRoIGQ9Ik00NTAgNDE3IEg0OTAuMCBWNDQ0IEg1MjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjU3NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTIyIDQzOSBsOCA1IC04IDVaIiBmaWxsPSIjNTA2NTc1Ii8+PHJlY3QgeD0iMjU4IiB5PSI0NDkiIHdpZHRoPSIxOTIiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZTdlZmZlIi8+PHRleHQgeD0iMzU0LjAiIHk9IjQ3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzMxNWNhMiI+5oiQ5ZGY5LmZ55qE57uP5Y6GPC90ZXh0PjxwYXRoIGQ9Ik00NTAgNDcxIEg0OTAuMCBWNDQ0IEg1MjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjU3NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTIyIDQzOSBsOCA1IC04IDVaIiBmaWxsPSIjNTA2NTc1Ii8+PHJlY3QgeD0iNTMwIiB5PSI0MjIiIHdpZHRoPSIyMDYiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZWRmMWY0Ii8+PHRleHQgeD0iNjMzLjAiIHk9IjQ1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+5oyJ5ZCM5LiA562W55Wl5b2S57qzPC90ZXh0PjxyZWN0IHg9IjgyMCIgeT0iNDIyIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2RlZjNlZSIvPjx0ZXh0IHg9Ijk1NS4wIiB5PSI0NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMwMDZjNjQiPuWFseS6q+WPjeaAneiusOW9lTwvdGV4dD48cGF0aCBkPSJNNzM2IDQ0NCBINzc4LjAgVjQ0NCBIODE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgxMiA0MzkgbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxwYXRoIGQ9Ik0zNiA1MjEgSDExMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjZTVlOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjM2IiB5PSI1NzkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE2MmY0MCI+5YaZ5YWl5pe26YCQ5p2h5YiG5rWBPC90ZXh0Pjx0ZXh0IHg9IjM2IiB5PSI2MDgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+TWl4VUEgIMK3ICBQMTA8L3RleHQ+PHRleHQgeD0iMjU4IiB5PSI2NDIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+5ZCM5LiA55So5oi35LiO5LiN5ZCM55So5oi355qE5Y+v6KeB6IyD5Zu055Sx55So5oi344CBQWdlbnQg5Lik5Liq57u05bqm57uE5ZCI6ICM5oiQ44CCPC90ZXh0PjxyZWN0IHg9IjI1OCIgeT0iNTU2IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2VkZjFmNCIvPjx0ZXh0IHg9IjM1NC4wIiB5PSI1ODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPuS7u+WKoei9qOi/ueS4jue7k+aenDwvdGV4dD48cGF0aCBkPSJNNDUwIDU3OCBINDkwLjAgVjU3OCBINTI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTUyMiA1NzMgbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxyZWN0IHg9IjUzMCIgeT0iNTU2IiB3aWR0aD0iMjA2IiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2VkZjFmNCIvPjx0ZXh0IHg9IjYzMy4wIiB5PSI1ODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPuaLhuWIhuWGheWuueW5tumAieaLqeiMg+WbtDwvdGV4dD48cmVjdCB4PSI4MjAiIHk9IjUyOSIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI0NCIgcng9IjciIGZpbGw9IiNlN2VmZmUiLz48dGV4dCB4PSI5NTUuMCIgeT0iNTU3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTUwIiBmaWxsPSIjMzE1Y2EyIj5QYWlyIOaIliBVc2VyICDCtyAg6ZmQ5pys5Lq6PC90ZXh0PjxwYXRoIGQ9Ik03MzYgNTc4IEg3NzguMCBWNTUxIEg4MTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjU3NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNODEyIDU0NiBsOCA1IC04IDVaIiBmaWxsPSIjNTA2NTc1Ii8+PHJlY3QgeD0iODIwIiB5PSI1ODMiIHdpZHRoPSIyNzAiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZGVmM2VlIi8+PHRleHQgeD0iOTU1LjAiIHk9IjYxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzAwNmM2NCI+QWdlbnQg5oiWIEdsb2JhbCAgwrcgIOWPr+i3qOS6ujwvdGV4dD48cGF0aCBkPSJNNzM2IDU3OCBINzc4LjAgVjYwNSBIODE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgxMiA2MDAgbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxwYXRoIGQ9Ik0zNiA2NTUgSDExMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjZTVlOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjM2IiB5PSI3MTMiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE2MmY0MCI+6K+75Y+W5pe257uE5ZCIPC90ZXh0Pjx0ZXh0IHg9IjM2IiB5PSI3NDIiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+U2hhcmVNZW0gIMK3ICBQMDk8L3RleHQ+PHRleHQgeD0iMjU4IiB5PSI3NzYiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+5Lu75Yqh5L2/55So5YWx5Lqr5pa55rOV5pe277yM5YW35L2T5YGP5aW95LuN5LuO5o6l5pS26ICF55qE5Liq5Lq66YCa6YGT6K+75Y+W44CCPC90ZXh0PjxyZWN0IHg9IjI1OCIgeT0iNjYzIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2U3ZWZmZSIvPjx0ZXh0IHg9IjM1NC4wIiB5PSI2OTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMzMTVjYTIiPuacrOWcsOe7j+mqjDwvdGV4dD48cGF0aCBkPSJNNDUwIDY4NSBINDkwLjAgVjcxMiBINTI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTUyMiA3MDcgbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxyZWN0IHg9IjI1OCIgeT0iNzE3IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2RlZjNlZSIvPjx0ZXh0IHg9IjM1NC4wIiB5PSI3NDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMwMDZjNjQiPuWFseS6q+aWueazlTwvdGV4dD48cGF0aCBkPSJNNDUwIDczOSBINDkwLjAgVjcxMiBINTI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTUyMiA3MDcgbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxyZWN0IHg9IjUzMCIgeT0iNjkwIiB3aWR0aD0iMjA2IiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2VkZjFmNCIvPjx0ZXh0IHg9IjYzMy4wIiB5PSI3MTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMxNjJmNDAiPuWFseWQjOadoeebrumihOeulzwvdGV4dD48cGF0aCBkPSJNNzM2IDcxMiBINzc4LjAgVjcxMiBIODE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgxMiA3MDcgbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxyZWN0IHg9IjgyMCIgeT0iNjkwIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2U3ZWZmZSIvPjx0ZXh0IHg9Ijk1NS4wIiB5PSI3MTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMzMTVjYTIiPue7k+WQiOaOpeaUtuiAheWBj+WlveaJp+ihjDwvdGV4dD48cGF0aCBkPSJNMzYgNzg5IEgxMTI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNkY2U1ZTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIzNiIgeT0iODQ3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiMxNjJmNDAiPuWFseS6q+i+k+WFpeWGjeWIhuWPkTwvdGV4dD48dGV4dCB4PSIzNiIgeT0iODc2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0NTAiIGZpbGw9IiM1MDY1NzUiPlZKSSAgwrcgIFAxMjwvdGV4dD48dGV4dCB4PSIyNTgiIHk9IjkxMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDUwIiBmaWxsPSIjNTA2NTc1Ij7lhYjogZTlkIjojrflj5botYTmlpnvvIzlho3mjInlkIToh6rpnIDmsYLliIblj5HjgILmraTlpITorqjorrrlvZPliY3ku7vliqHnmoTlt6XkvZzorrDlv4bjgII8L3RleHQ+PHJlY3QgeD0iMjU4IiB5PSI4MjQiIHdpZHRoPSIxOTIiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZGVmM2VlIi8+PHRleHQgeD0iMzU0LjAiIHk9Ijg1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzAwNmM2NCI+6IGU5ZCI5p+l6K+i5Zue5omnPC90ZXh0PjxwYXRoIGQ9Ik00NTAgODQ2IEg0OTAuMCBWODQ2IEg1MjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjU3NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTIyIDg0MSBsOCA1IC04IDVaIiBmaWxsPSIjNTA2NTc1Ii8+PHJlY3QgeD0iNTMwIiB5PSI4MjQiIHdpZHRoPSIyMDYiIGhlaWdodD0iNDQiIHJ4PSI3IiBmaWxsPSIjZWRmMWY0Ii8+PHRleHQgeD0iNjMzLjAiIHk9Ijg1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjU1MCIgZmlsbD0iIzE2MmY0MCI+5oyJ6ZyA5rGC5qCh6aqM5LiO5YiG5Y+RPC90ZXh0PjxyZWN0IHg9IjgyMCIgeT0iNzk3IiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2U3ZWZmZSIvPjx0ZXh0IHg9Ijk1NS4wIiB5PSI4MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMzMTVjYTIiPuaIkOWRmOeUsueahOS7u+WKoeinhuWbvjwvdGV4dD48cGF0aCBkPSJNNzM2IDg0NiBINzc4LjAgVjgxOSBIODE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgxMiA4MTQgbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxyZWN0IHg9IjgyMCIgeT0iODUxIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iI2U3ZWZmZSIvPjx0ZXh0IHg9Ijk1NS4wIiB5PSI4NzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI1NTAiIGZpbGw9IiMzMTVjYTIiPuaIkOWRmOS5meeahOS7u+WKoeinhuWbvjwvdGV4dD48cGF0aCBkPSJNNzM2IDg0NiBINzc4LjAgVjg3MyBIODE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MDY1NzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgxMiA4NjggbDggNSAtOCA1WiIgZmlsbD0iIzUwNjU3NSIvPjxwYXRoIGQ9Ik0zNiA5MzQgSDExMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjZTVlOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjM2IiB5PSI5NzUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQ1MCIgZmlsbD0iIzUwNjU3NSI+5bGC5qyh5Y+v5Lul57uE5ZCI44CC566t5aS06KGo56S65L+h5oGv5rWB5ZCR77yM5LiN5Luj6KGo5bey6I635b6X5Y+R5biD6K645Y+v77yM5Lmf5LiN5Luj6KGo5bey57uP5Lqn55Sf5Lu75Yqh5pS255uK44CCPC90ZXh0PjwvZz48L3N2Zz4="/></div>
+<p><strong>同源分别生成与跨人归纳，方向不同。</strong> 华为云文档展示同一批消息可按两套策略分别写入个人和项目分区。AWS 则允许从多位主体的经历中生成一条新的反思。前者不要求先建个人库再向上汇总，后者要检查参与归纳的来源集合。两条路径都可以保留个人内容。<a class="ref" href="#E08">E08</a> <a class="ref" href="#E06">E06</a></p>
+<p><strong>逐条分配与读取组合，可以同时存在。</strong> AIM 区分本人私有与公开条目，MixUA 进一步把用户和 Agent 分成两条轴。ShareMem 则把方法与偏好值分开，共享部分指出要参考什么，执行时从接收者的个人记录中取得具体取值。它也有写入侧的两阶段整合，图中突出的是与其他结构区别最大的读取步骤。<a class="ref" href="#P08">P08</a> <a class="ref" href="#P10">P10</a> <a class="ref" href="#P09">P09</a></p>
+<p><strong>反向路径也存在。</strong> 12 月的 VJI 从多人联合收集的回执出发，分发到各自任务的工作记忆。RoMem 的私有与小组记录则围绕 Agent 角色组织。这两篇说明，仅看到“共享池”和“私有池”无法确定系统支持跨员工的长期经验复用。<a class="ref" href="#P12">P12</a> <a class="ref" href="#P11">P11</a></p>
+<h2 id="s5">05 横向比较</h2>
+<h3 id="matrix">按框架读，或沿生命周期逐项查</h3>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>框架</th>
+<th>个人与共享能否共存</th>
+<th>结合位置</th>
+<th>最需要防止的误读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mem0 OSS</td>
+<td>所查路径仅确认按主体管理</td>
+<td>应用设置范围</td>
+<td>不能据此断言整套产品不支持共享 <a class="ref" href="#E01">E01</a></td>
+</tr>
+<tr>
+<td>LangMem</td>
+<td>可以，需配置与后端支持</td>
+<td>原件不动，改变搜索前缀</td>
+<td>读到原件不代表已生成组织摘要 <a class="ref" href="#E02">E02</a> <a class="ref" href="#E03">E03</a></td>
+</tr>
+<tr>
+<td>Letta SDK</td>
+<td>私有与挂载仓库可并存</td>
+<td>文件层</td>
+<td>共享 Agent 文件并不必然跨用户 <a class="ref" href="#E04">E04</a></td>
+</tr>
+<tr>
+<td>Memory Bank</td>
+<td>可并列保存不同范围</td>
+<td>不同范围按需分别查询</td>
+<td>组织键不会自动读到所有下属个人记录 <a class="ref" href="#E05">E05</a></td>
+</tr>
+<tr>
+<td>AgentCore</td>
+<td>个人经历与共享反思可并存</td>
+<td>归纳层</td>
+<td>反思是派生记录，源事件和反思的生命周期分开 <a class="ref" href="#E06">E06</a> <a class="ref" href="#E07">E07</a></td>
+</tr>
+<tr>
+<td>MixUA</td>
+<td>私有与共享分区可同时使用</td>
+<td>逐条写入及联合检索</td>
+<td>四种范围不能表达任意部门边界 <a class="ref" href="#P10">P10</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>双向明细表</h3>
+<p>下表的两个方向共用同一组资料。按框架查看时，每行跟踪一套实现。按环节查看时，对照相同环节在六套实现中的差异。</p>
+<div class="controls" id="switcher"><button type="button" data-mode="0" aria-pressed="true">按框架看</button><button type="button" data-mode="1" aria-pressed="false">按环节看</button><label for="pick">聚焦</label><select id="pick"><option>全部框架</option></select></div><div class="fine" id="viewinfo" aria-live="polite">首列固定，可左右滚动查看各环节。</div><div class="frame matrix" id="m0"><table class="regular">
+<thead>
+<tr>
+<th>框架</th>
+<th>证据</th>
+<th>采集与筛选</th>
+<th>生成</th>
+<th>存储与定位</th>
+<th>更新与冲突</th>
+<th>遗忘与撤回</th>
+<th>检索</th>
+<th>应用</th>
+<th>个人与共享的关系</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mem0 OSS</td>
+<td><a class="ref" href="#E01">E01</a> <a class="ref" href="#P05">P05</a></td>
+<td>指定用户、Agent 或运行范围，取近期消息及旧候选</td>
+<td>抽取事实，按文本哈希等去重</td>
+<td>带 ID 的事实、时间、归属标签与向量</td>
+<td>所查自动路径以追加为主。显式更正按 ID 操作</td>
+<td>过期过滤与单条删除分开，历史可能保留原文</td>
+<td>范围过滤后相似度召回，再结合后端信号排序</td>
+<td>应用挑选事实写入上下文</td>
+<td>本次路径证实按主体组织，未证实自动生成团队经验</td>
+<td>限 Python 同步事实路径。归属标签不证明原始贡献者</td>
+</tr>
+<tr>
+<td>LangMem</td>
+<td><a class="ref" href="#E02">E02</a> <a class="ref" href="#E03">E03</a></td>
+<td>管理器从命名空间取旧文档，联同消息处理</td>
+<td>模型提出文档新增或改写</td>
+<td>命名空间与键定位 JSON 文档</td>
+<td>旧项写回原键。后端同键替换，语义判断在上层</td>
+<td>管理器默认关闭自动删除，启用后可指向旧项</td>
+<td>所查 PostgreSQL 支持前缀匹配，搜索工具可另设范围</td>
+<td>应用或 Agent 取回文档供回答</td>
+<td>个人路径写入，组织前缀搜索可跨路径读原件。另改管理器会影响写入候选</td>
+<td>前缀不能代替授权。其他后端需另查</td>
+</tr>
+<tr>
+<td>Letta SDK</td>
+<td><a class="ref" href="#E04">E04</a> <a class="ref" href="#P04">P04</a></td>
+<td>以 Agent 的文件及云端挂载仓库为入口</td>
+<td>Agent 维护 Markdown 文件</td>
+<td>私有仓库与已挂载的共享仓库并存</td>
+<td>提交保存历史，内容哈希可用于拒绝陈旧修改</td>
+<td>移除当前内容不证明历史与其他上下文已清除</td>
+<td>system 文件常驻，其他文件按目录取回</td>
+<td>目录可见与正文被读是两个事件</td>
+<td>多 Agent 可共读同一文件。是否跨人取决于 Agent 与成员的绑定</td>
+<td>限 Agent SDK，不能用旧版块接口解释当前仓库</td>
+</tr>
+<tr>
+<td>Memory Bank</td>
+<td><a class="ref" href="#E05">E05</a></td>
+<td>提交会话或事件，按主题抽取</td>
+<td>同一范围内结合候选整合自然语言事实</td>
+<td>范围键值集合与资源名定位</td>
+<td>可新增、修订、删除，历史修订策略可调</td>
+<td>删除父项与修订保留有不同时间语义</td>
+<td>RetrieveMemories 的范围须完全相同，支持相似性搜索</td>
+<td>应用分别获取获权范围结果并组装</td>
+<td>可在同服务使用不同范围。仅查项目键无法覆盖项目加个人键</td>
+<td>团队记录另建或多次读取是应用设计推断，不代表自动跨范围整合</td>
+</tr>
+<tr>
+<td>AgentCore</td>
+<td><a class="ref" href="#E06">E06</a> <a class="ref" href="#E07">E07</a></td>
+<td>单次会话内提取经历，actor 由应用映射</td>
+<td>按 actor 或策略范围归纳反思</td>
+<td>个人经历与反思可位于不同命名空间</td>
+<td>已有概念可沿原 ID 修订，依据不足可不写入</td>
+<td>删除事件后，已提取的长期记忆仍需另行处理</td>
+<td>按意图查经历，按适用情境查反思</td>
+<td>后续任务读取归纳建议，应用决定如何使用</td>
+<td>个人经历留在个人层，反思可跨同策略下的多个主体生成</td>
+<td>需另证 actor 代表不同成员，公开配置不证明实际使用</td>
+</tr>
+<tr>
+<td>MixUA</td>
+<td><a class="ref" href="#P10">P10</a></td>
+<td>读取任务轨迹和验证结果，分开私人内容与可迁移方法</td>
+<td>逐条选择用户与 Agent 的组合范围</td>
+<td>情境、建议、范围与来源等信息</td>
+<td>可选轮末复核。相同条件与建议可合并，冲突可分开保留</td>
+<td>论文有修改删除规则，未验证生产环境撤权传播</td>
+<td>分别搜索当前组合可读的四个分区</td>
+<td>按各区字符预算把命中条目送入提示</td>
+<td>一条写入流程分配私有或共享范围，同一次任务可合读</td>
+<td>合成用户。不能直接表示任意团队子集</td>
+</tr>
+</tbody>
+</table></div><div class="frame matrix" hidden id="m1"><table class="axis">
+<thead>
+<tr>
+<th>框架</th>
+<th>Mem0 OSS</th>
+<th>LangMem</th>
+<th>Letta SDK</th>
+<th>Memory Bank</th>
+<th>AgentCore</th>
+<th>MixUA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>证据</td>
+<td><a class="ref" href="#E01">E01</a> <a class="ref" href="#P05">P05</a></td>
+<td><a class="ref" href="#E02">E02</a> <a class="ref" href="#E03">E03</a></td>
+<td><a class="ref" href="#E04">E04</a> <a class="ref" href="#P04">P04</a></td>
+<td><a class="ref" href="#E05">E05</a></td>
+<td><a class="ref" href="#E06">E06</a> <a class="ref" href="#E07">E07</a></td>
+<td><a class="ref" href="#P10">P10</a></td>
+</tr>
+<tr>
+<td>采集与筛选</td>
+<td>指定用户、Agent 或运行范围，取近期消息及旧候选</td>
+<td>管理器从命名空间取旧文档，联同消息处理</td>
+<td>以 Agent 的文件及云端挂载仓库为入口</td>
+<td>提交会话或事件，按主题抽取</td>
+<td>单次会话内提取经历，actor 由应用映射</td>
+<td>读取任务轨迹和验证结果，分开私人内容与可迁移方法</td>
+</tr>
+<tr>
+<td>生成</td>
+<td>抽取事实，按文本哈希等去重</td>
+<td>模型提出文档新增或改写</td>
+<td>Agent 维护 Markdown 文件</td>
+<td>同一范围内结合候选整合自然语言事实</td>
+<td>按 actor 或策略范围归纳反思</td>
+<td>逐条选择用户与 Agent 的组合范围</td>
+</tr>
+<tr>
+<td>存储与定位</td>
+<td>带 ID 的事实、时间、归属标签与向量</td>
+<td>命名空间与键定位 JSON 文档</td>
+<td>私有仓库与已挂载的共享仓库并存</td>
+<td>范围键值集合与资源名定位</td>
+<td>个人经历与反思可位于不同命名空间</td>
+<td>情境、建议、范围与来源等信息</td>
+</tr>
+<tr>
+<td>更新与冲突</td>
+<td>所查自动路径以追加为主。显式更正按 ID 操作</td>
+<td>旧项写回原键。后端同键替换，语义判断在上层</td>
+<td>提交保存历史，内容哈希可用于拒绝陈旧修改</td>
+<td>可新增、修订、删除，历史修订策略可调</td>
+<td>已有概念可沿原 ID 修订，依据不足可不写入</td>
+<td>可选轮末复核。相同条件与建议可合并，冲突可分开保留</td>
+</tr>
+<tr>
+<td>遗忘与撤回</td>
+<td>过期过滤与单条删除分开，历史可能保留原文</td>
+<td>管理器默认关闭自动删除，启用后可指向旧项</td>
+<td>移除当前内容不证明历史与其他上下文已清除</td>
+<td>删除父项与修订保留有不同时间语义</td>
+<td>删除事件后，已提取的长期记忆仍需另行处理</td>
+<td>论文有修改删除规则，未验证生产环境撤权传播</td>
+</tr>
+<tr>
+<td>检索</td>
+<td>范围过滤后相似度召回，再结合后端信号排序</td>
+<td>所查 PostgreSQL 支持前缀匹配，搜索工具可另设范围</td>
+<td>system 文件常驻，其他文件按目录取回</td>
+<td>RetrieveMemories 的范围须完全相同，支持相似性搜索</td>
+<td>按意图查经历，按适用情境查反思</td>
+<td>分别搜索当前组合可读的四个分区</td>
+</tr>
+<tr>
+<td>应用</td>
+<td>应用挑选事实写入上下文</td>
+<td>应用或 Agent 取回文档供回答</td>
+<td>目录可见与正文被读是两个事件</td>
+<td>应用分别获取获权范围结果并组装</td>
+<td>后续任务读取归纳建议，应用决定如何使用</td>
+<td>按各区字符预算把命中条目送入提示</td>
+</tr>
+<tr>
+<td>个人与共享的关系</td>
+<td>本次路径证实按主体组织，未证实自动生成团队经验</td>
+<td>个人路径写入，组织前缀搜索可跨路径读原件。另改管理器会影响写入候选</td>
+<td>多 Agent 可共读同一文件。是否跨人取决于 Agent 与成员的绑定</td>
+<td>可在同服务使用不同范围。仅查项目键无法覆盖项目加个人键</td>
+<td>个人经历留在个人层，反思可跨同策略下的多个主体生成</td>
+<td>一条写入流程分配私有或共享范围，同一次任务可合读</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>限 Python 同步事实路径。归属标签不证明原始贡献者</td>
+<td>前缀不能代替授权。其他后端需另查</td>
+<td>限 Agent SDK，不能用旧版块接口解释当前仓库</td>
+<td>团队记录另建或多次读取是应用设计推断，不代表自动跨范围整合</td>
+<td>需另证 actor 代表不同成员，公开配置不证明实际使用</td>
+<td>合成用户。不能直接表示任意团队子集</td>
+</tr>
+</tbody>
+</table></div><div class="printonly" style="display:none"><table class="regular">
+<thead>
+<tr>
+<th>框架</th>
+<th>证据</th>
+<th>采集与筛选</th>
+<th>生成</th>
+<th>存储与定位</th>
+<th>更新与冲突</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mem0 OSS</td>
+<td><a class="ref" href="#E01">E01</a> <a class="ref" href="#P05">P05</a></td>
+<td>指定用户、Agent 或运行范围，取近期消息及旧候选</td>
+<td>抽取事实，按文本哈希等去重</td>
+<td>带 ID 的事实、时间、归属标签与向量</td>
+<td>所查自动路径以追加为主。显式更正按 ID 操作</td>
+</tr>
+<tr>
+<td>LangMem</td>
+<td><a class="ref" href="#E02">E02</a> <a class="ref" href="#E03">E03</a></td>
+<td>管理器从命名空间取旧文档，联同消息处理</td>
+<td>模型提出文档新增或改写</td>
+<td>命名空间与键定位 JSON 文档</td>
+<td>旧项写回原键。后端同键替换，语义判断在上层</td>
+</tr>
+<tr>
+<td>Letta SDK</td>
+<td><a class="ref" href="#E04">E04</a> <a class="ref" href="#P04">P04</a></td>
+<td>以 Agent 的文件及云端挂载仓库为入口</td>
+<td>Agent 维护 Markdown 文件</td>
+<td>私有仓库与已挂载的共享仓库并存</td>
+<td>提交保存历史，内容哈希可用于拒绝陈旧修改</td>
+</tr>
+<tr>
+<td>Memory Bank</td>
+<td><a class="ref" href="#E05">E05</a></td>
+<td>提交会话或事件，按主题抽取</td>
+<td>同一范围内结合候选整合自然语言事实</td>
+<td>范围键值集合与资源名定位</td>
+<td>可新增、修订、删除，历史修订策略可调</td>
+</tr>
+<tr>
+<td>AgentCore</td>
+<td><a class="ref" href="#E06">E06</a> <a class="ref" href="#E07">E07</a></td>
+<td>单次会话内提取经历，actor 由应用映射</td>
+<td>按 actor 或策略范围归纳反思</td>
+<td>个人经历与反思可位于不同命名空间</td>
+<td>已有概念可沿原 ID 修订，依据不足可不写入</td>
+</tr>
+<tr>
+<td>MixUA</td>
+<td><a class="ref" href="#P10">P10</a></td>
+<td>读取任务轨迹和验证结果，分开私人内容与可迁移方法</td>
+<td>逐条选择用户与 Agent 的组合范围</td>
+<td>情境、建议、范围与来源等信息</td>
+<td>可选轮末复核。相同条件与建议可合并，冲突可分开保留</td>
+</tr>
+</tbody>
+</table></div><div class="printonly" style="display:none"><table class="regular">
+<thead>
+<tr>
+<th>框架</th>
+<th>遗忘与撤回</th>
+<th>检索</th>
+<th>应用</th>
+<th>个人与共享的关系</th>
+<th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mem0 OSS</td>
+<td>过期过滤与单条删除分开，历史可能保留原文</td>
+<td>范围过滤后相似度召回，再结合后端信号排序</td>
+<td>应用挑选事实写入上下文</td>
+<td>本次路径证实按主体组织，未证实自动生成团队经验</td>
+<td>限 Python 同步事实路径。归属标签不证明原始贡献者</td>
+</tr>
+<tr>
+<td>LangMem</td>
+<td>管理器默认关闭自动删除，启用后可指向旧项</td>
+<td>所查 PostgreSQL 支持前缀匹配，搜索工具可另设范围</td>
+<td>应用或 Agent 取回文档供回答</td>
+<td>个人路径写入，组织前缀搜索可跨路径读原件。另改管理器会影响写入候选</td>
+<td>前缀不能代替授权。其他后端需另查</td>
+</tr>
+<tr>
+<td>Letta SDK</td>
+<td>移除当前内容不证明历史与其他上下文已清除</td>
+<td>system 文件常驻，其他文件按目录取回</td>
+<td>目录可见与正文被读是两个事件</td>
+<td>多 Agent 可共读同一文件。是否跨人取决于 Agent 与成员的绑定</td>
+<td>限 Agent SDK，不能用旧版块接口解释当前仓库</td>
+</tr>
+<tr>
+<td>Memory Bank</td>
+<td>删除父项与修订保留有不同时间语义</td>
+<td>RetrieveMemories 的范围须完全相同，支持相似性搜索</td>
+<td>应用分别获取获权范围结果并组装</td>
+<td>可在同服务使用不同范围。仅查项目键无法覆盖项目加个人键</td>
+<td>团队记录另建或多次读取是应用设计推断，不代表自动跨范围整合</td>
+</tr>
+<tr>
+<td>AgentCore</td>
+<td>删除事件后，已提取的长期记忆仍需另行处理</td>
+<td>按意图查经历，按适用情境查反思</td>
+<td>后续任务读取归纳建议，应用决定如何使用</td>
+<td>个人经历留在个人层，反思可跨同策略下的多个主体生成</td>
+<td>需另证 actor 代表不同成员，公开配置不证明实际使用</td>
+</tr>
+<tr>
+<td>MixUA</td>
+<td>论文有修改删除规则，未验证生产环境撤权传播</td>
+<td>分别搜索当前组合可读的四个分区</td>
+<td>按各区字符预算把命中条目送入提示</td>
+<td>一条写入流程分配私有或共享范围，同一次任务可合读</td>
+<td>合成用户。不能直接表示任意团队子集</td>
+</tr>
+</tbody>
+</table></div>
+<h3>六个维度如何解释差异</h3>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>对照项</th>
+<th>各方案的共同问题</th>
+<th>最关键的分歧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据结构</td>
+<td>怎样唯一定位内容</td>
+<td>文件与文档可以直接共读。反思、派生经验与源经历是不同对象 <a class="ref" href="#E04">E04</a> <a class="ref" href="#E06">E06</a></td>
+</tr>
+<tr>
+<td>权限</td>
+<td>哪些内容可参与当前操作</td>
+<td>可查询、可合并、可改写可以指向不同集合。范围匹配本身不承担全部鉴权 <a class="ref" href="#E02">E02</a> <a class="ref" href="#P07">P07</a> <a class="ref" href="#P15">P15</a></td>
+</tr>
+<tr>
+<td>来源</td>
+<td>怎样还原内容从哪里来</td>
+<td>用户标签、文件提交、单条建议的多来源列表记录的信息粒度不同 <a class="ref" href="#E01">E01</a> <a class="ref" href="#E04">E04</a> <a class="ref" href="#P10">P10</a></td>
+</tr>
+<tr>
+<td>冲突</td>
+<td>新信息到达后保留什么</td>
+<td>文本去重、数据库同键覆盖、基于条件的语义合并分别处理不同问题 <a class="ref" href="#E01">E01</a> <a class="ref" href="#E03">E03</a> <a class="ref" href="#P10">P10</a></td>
+</tr>
+<tr>
+<td>共享</td>
+<td>让哪些人看到哪个对象</td>
+<td>可开放原件、生成独立记录、给条目指定范围，也可从共享输入拆分个人视图 <a class="ref" href="#E02">E02</a> <a class="ref" href="#E08">E08</a> <a class="ref" href="#P10">P10</a> <a class="ref" href="#P12">P12</a></td>
+</tr>
+<tr>
+<td>复用</td>
+<td>内容有没有改变后续任务</td>
+<td>可访问、被选入上下文、实际行动改善要分开验证 <a class="ref" href="#P09">P09</a> <a class="ref" href="#P16">P16</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>为什么不能按一个总分给框架排序</h3>
+<ul>
+<li><strong>信息恢复与动作。</strong> DC-Bench 表 4 的 300 对合成历史中，固定重写阈值和最近步数后，加入模型生成日志，信息恢复成对正确率从 51.0% 到 67.7%，下一步动作从 35.0% 到 36.0%。两列由不同模型执行，无法相减作为损失率。<a class="ref" href="#P16">P16</a></li>
+<li><strong>个人库与个人加共享。</strong> ShareMem 表 12 在 Mind2Web、Qwen3.6-27B、20 名模拟用户下，每个随机种子评估 252 项任务，共三个种子。两组最多取五条。个人同站经验覆盖依次为 0%、49.60%、98.81% 时，按任务等权的步骤成功率增量为 +4.10、+1.30、−0.13 个百分点。分配方式也改变了经验池，不能从三组结果推导通用阈值。<a class="ref" href="#P09">P09</a></li>
+<li><strong>共享与无记忆。</strong> MixUA 对照同时改变可见范围、上下文分配和复核机制。即使相对无记忆有改善，也不能把全部差值归给跨成员共享。原表间存在未能解释的子组计数差异，原始记录保留了复查过程。<a class="ref" href="#P10">P10</a></li>
+</ul>
+<h3 id="literature">逐篇文献综述</h3>
+<p>日期取所用版本。表内区分论文提出的机制和研究者可以据此推断的结论。首发日期与采用版本分列在可编辑文献表中。</p>
+<div class="controls"><label for="topic">文献主题</label><select id="topic"><option value="">全部主题</option><option>概念与综述</option><option>单体与写入</option><option>跨成员协作</option><option>评测与治理</option></select><span id="total" aria-live="polite">17 篇</span></div><div class="frame"><table class="lit"><thead><tr><th scope="col">研究与版本</th><th scope="col">研究内容及主要发现</th><th scope="col">证据边界</th><th scope="col">定位</th></tr></thead><tbody><tr id="P01" data-topic="概念与综述"><td>P01　Hu · 记忆分类<small>Yuyang Hu 等 · 2026-01-13</small><small><a href="https://arxiv.org/abs/2512.13564v2">Memory in the Age of AI Agents</a></small></td><td>按形态、功能和动态过程组织记忆研究，区分 RAG、上下文工程与记忆。</td><td>适合识别交叉，不给出企业成员边界。</td><td><a href="https://arxiv.org/abs/2512.13564v2">v2 摘要</a></td></tr><tr id="P02" data-topic="概念与综述"><td>P02　Du · 读写循环<small>Pengfei Du · 2026-03-08</small><small><a href="https://arxiv.org/abs/2603.07670v1">Memory for Autonomous LLM Agents:Mechanisms, Evaluation, and Emerging Frontiers</a></small></td><td>将写入、管理、读取连到感知和行动。按时间跨度、表示和控制策略交叉分析。</td><td>覆盖至 2026 年初，第四季度实现需另核。</td><td><a href="https://arxiv.org/abs/2603.07670v1">摘要</a></td></tr><tr id="P03" data-topic="概念与综述"><td>P03　Jiang · 评测方法<small>Dongming Jiang 等 · 2026-05-20</small><small><a href="https://arxiv.org/abs/2602.19320v2">Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations</a></small></td><td>从结构和系统成本检视基准规模、评分者与底座模型差异。</td><td>不同论文的准确率不能直接排成产品榜。</td><td><a href="https://arxiv.org/abs/2602.19320v2">v2 摘要</a></td></tr><tr id="P04" data-topic="单体与写入"><td>P04　MemGPT<small>Charles Packer 等 · 2024-02-12</small><small><a href="https://arxiv.org/abs/2310.08560v2">MemGPT: Towards LLMs as Operating Systems</a></small></td><td>把有限上下文与外部存储分层，由模型调用工具调入信息。</td><td>解释常驻与按需读取。当前 Letta 接口需单独查证。</td><td><a href="https://arxiv.org/abs/2310.08560v2">v2 摘要与架构</a></td></tr><tr id="P05" data-topic="单体与写入"><td>P05　Mem0 论文<small>Prateek Chhikara 等 · 2025-04-28</small><small><a href="https://arxiv.org/abs/2504.19413v1">Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</a></small></td><td>从多轮对话抽取、整合并召回事实，另评估图表示。</td><td>论文里的算法、当前 OSS 与商业接口需分别取证。</td><td><a href="https://arxiv.org/abs/2504.19413v1">摘要与方法</a></td></tr><tr id="P06" data-topic="单体与写入"><td>P06　Learning What to Remember<small>Heng You 等 · 2026-12-22</small><small><a href="https://arxiv.org/abs/2612.37536v1">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</a></small></td><td>比较专用写入模型的质量与输出长度取舍。写入模型改变下游可恢复的信息。</td><td>内部监测集的输出 token 不能换算为数据库总成本。</td><td><a href="https://arxiv.org/pdf/2612.37536v1#page=16">表 2，p.16</a></td></tr><tr id="P07" data-topic="跨成员协作"><td>P07　Collaborative Memory<small>Alireza Rezazadeh 等 · 2025-05-23</small><small><a href="https://arxiv.org/abs/2505.18279v1">Collaborative Memory: Multi-User Memory Sharing in LLM Agents with Dynamic Access Control</a></small></td><td>用用户、Agent、资源之间的关系描述可变授权，保留私人和选择性共享片段。</td><td>共享片段可随权限改变，不等于跨人生成新知识。</td><td><a href="https://arxiv.org/abs/2505.18279v1">摘要</a></td></tr><tr id="P08" data-topic="跨成员协作"><td>P08　AIM<small>Zachary Johnson 等 · 2026-09-11</small><small><a href="https://arxiv.org/abs/2609.12320v1">AIM: A Privacy-Aware Interoperable Memory Framework for Multi-Agent Multi-User LLM Systems</a></small></td><td>写入时区分用户私有和全体可见信息，检索索引执行归属限制。MUMBench 覆盖增删改查。</td><td>公开和私有二分不能直接表示任意部门层级。</td><td><a href="https://arxiv.org/abs/2609.12320v1">摘要与 MUMBench</a></td></tr><tr id="P09" data-topic="跨成员协作"><td>P09　ShareMem<small>Jinming Hu 等 · 2026-09-26</small><small><a href="https://arxiv.org/abs/2609.32511v1">Learning from Others, Acting for You: Cross-User Memory Sharing for LLM Agents</a></small></td><td>先在本地整理，再将采纳的经验变更并入共享池。执行时共用条目预算，偏好值从接收者侧获取。</td><td>网页任务上的增益依赖个人覆盖，分配变化也改变经验池。</td><td><a href="https://arxiv.org/pdf/2609.32511v1#page=17">§3、表 12，p.17</a></td></tr><tr id="P10" data-topic="跨成员协作"><td>P10　MixUA<small>Yunzhe Wang 等 · 2026-11-07</small><small><a href="https://arxiv.org/abs/2611.10439v1">Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction</a></small></td><td>从轨迹分出可迁移内容与私人内容，按用户和 Agent 两个维度为每条经验选择范围。</td><td>合成用户。四种范围无法表达任意成员子集。</td><td><a href="https://arxiv.org/pdf/2611.10439v1#page=4">图 3、表 5、附录 C 和 H</a></td></tr><tr id="P11" data-topic="跨成员协作"><td>P11　RoMem<small>Yuanyuan Liu 等 · 2026-12-10</small><small><a href="https://arxiv.org/abs/2612.17124v1">RoMem: Role-Owned Memory with Collaboration Traces for Multi-Agent Systems</a></small></td><td>按角色保留原记录，用 SegmentGraph 跟踪协作，产生个人角色、双角色与小组经验。</td><td>研究对象是 Agent 角色。不能直接视为不同员工。</td><td><a href="https://arxiv.org/abs/2612.17124v1">摘要与表 9</a></td></tr><tr id="P12" data-topic="跨成员协作"><td>P12　VJI<small>Xuhang Shi 等 · 2026-12-22</small><small><a href="https://arxiv.org/abs/2612.29983v2">Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos</a></small></td><td>联合获取证据，先保存共享回执，再按每个用户声明的任务需求生成受限工作记忆。</td><td>同一轮任务中的资料分发，不证明长期经验迁移。</td><td><a href="https://arxiv.org/abs/2612.29983v2">v2 摘要</a></td></tr><tr id="P13" data-topic="评测与治理"><td>P13　GateMem<small>Zhe Ren 等 · 2026-06-17</small><small><a href="https://arxiv.org/abs/2606.18829v1">GateMem: Benchmarking Memory Governance in Multi-Principal Shared-Memory Agents</a></small></td><td>在多人共享记忆下同时考察合规请求的效用、访问限制和遗忘。</td><td>多人治理评测无法单独证明组织经验归纳有效。</td><td><a href="https://arxiv.org/pdf/2606.18829v1#page=6">表 2、公式 10–12</a></td></tr><tr id="P14" data-topic="评测与治理"><td>P14　Lineage-Aware Memory Governance<small>Venkata M Sangaraju 等 · 2026-10-05</small><small><a href="https://arxiv.org/abs/2610.07258v1">Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents</a></small></td><td>把分析结果对应到参与计算的来源列，依据请求者权限判断能否获得派生结果。</td><td>依赖可枚举的列血缘，不能直接推到自由文本。</td><td><a href="https://arxiv.org/abs/2610.07258v1">摘要</a></td></tr><tr id="P15" data-topic="评测与治理"><td>P15　Write-Path Reconciliation<small>Fei Wang 等 · 2026-12-07</small><small><a href="https://arxiv.org/abs/2612.12108v1">A Write-Path Reconciliation Leak in Shared Agent Memory</a></small></td><td>检查写入新记忆时，参与整合的历史候选是否受范围约束。</td><td>作者自建的共享池配置，不能外推到 Mem0 默认隔离路径。</td><td><a href="https://arxiv.org/abs/2612.12108v1">摘要与配置</a></td></tr><tr id="P16" data-topic="评测与治理"><td>P16　DC-Bench<small>Leon Oks 等 · 2026-12-01</small><small><a href="https://arxiv.org/abs/2612.01503v1">DC-Bench: Does Agent Memory Keep What Decisions Depend On?</a></small></td><td>只改变历史中的决策关键信息，成对测量能否找回信息和选对下一步动作。</td><td>固定历史下的单步决策，不能替代跨成员端到端评测。</td><td><a href="https://arxiv.org/pdf/2612.01503v1#page=8">表 4，p.8</a></td></tr><tr id="P17" data-topic="评测与治理"><td>P17　AgentForgetBench<small>Qingchuan Lyu 等 · 2026-12-20</small><small><a href="https://arxiv.org/abs/2612.33038v1">AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory</a></small></td><td>研究按事实、消息或更大关联单元删除时，过时内容残留与有效信息损失。</td><td>删除粒度与某一读者失去权限需要不同的测试。</td><td><a href="https://arxiv.org/abs/2612.33038v1">摘要与附录 E.1</a></td></tr></tbody></table></div>
+<h3 id="engineering">工程证据与实现定位</h3>
+<div class="frame"><table class="eng">
+<thead>
+<tr>
+<th>编号与来源</th>
+<th>核查版本或路径</th>
+<th>可以核实的内容</th>
+<th>原始定位</th>
+</tr>
+</thead>
+<tbody>
+<tr id="E01">
+<td>E01 Mem0 OSS</td>
+<td>Python 同步 add / search · 01e71093</td>
+<td>先取旧候选并生成事实，分开查证显式更正和删除路径。</td>
+<td><a href="https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L881-L964">输入和候选选择</a> · <a href="https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L1007-L1098">事实写入</a> · <a href="https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L1642-L1701">候选集与排序</a> · <a href="https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L2116-L2144">单条删除</a></td>
+</tr>
+<tr id="E02">
+<td>E02 LangMem</td>
+<td>动态命名空间 · fe6d15e7</td>
+<td>管理工具与搜索工具可使用不同层级。在写回分支核对更新目标。</td>
+<td><a href="https://langchain-ai.github.io/langmem/guides/dynamically_configure_namespaces/">动态命名空间</a> · <a href="https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/src/langmem/knowledge/extraction.py#L992-L1039">管理器选取候选</a> · <a href="https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/src/langmem/knowledge/extraction.py#L1065-L1079">传给模型的既有文档</a> · <a href="https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/src/langmem/knowledge/extraction.py#L1102-L1137">异步管理器的写回分支</a></td>
+</tr>
+<tr id="E03">
+<td>E03 LangGraph</td>
+<td>PostgreSQL Store · 2d0dc8c6</td>
+<td>前缀匹配依赖实际后端，同键写回与语义合并分属不同步骤。</td>
+<td><a href="https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L1302-L1316">前缀匹配 SQL</a> · <a href="https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L64-L115">表结构及级联删除</a> · <a href="https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L401-L424">冲突更新语句</a></td>
+</tr>
+<tr id="E04">
+<td>E04 Letta</td>
+<td>Agent SDK · 云端仓库</td>
+<td>system 文件随提示装入，共享仓库先呈现目录。实际内容按需读取。</td>
+<td><a href="https://docs.letta.com/agent-sdk/memory">记忆与可见性</a> · <a href="https://docs.letta.com/agent-sdk/repositories">文件操作与历史版本</a></td>
+</tr>
+<tr id="E05">
+<td>E05 Google Cloud</td>
+<td>Memory Bank · 自然语言记忆</td>
+<td>在范围内整合，RetrieveMemories 精确匹配。另核对修订与授权。</td>
+<td><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/generate-memories">生成机制</a> · <a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/fetch-memories">检索规则</a> · <a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/revisions">修订、恢复与过期</a> · <a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/iam-conditions">授权条件及限制</a></td>
+</tr>
+<tr id="E06">
+<td>E06 AWS</td>
+<td>AgentCore · 情景记忆策略</td>
+<td>个人 episode 与跨主体 reflection 的范围可分别选择。</td>
+<td><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html">主体与事件定义</a> · <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html">情景记忆策略</a> · <a href="https://github.com/aws/bedrock-agentcore-sdk-python/blob/be21280fdb41dca37b2e2f0bb22f4f71a91238a3/src/bedrock_agentcore/memory/client.py#L1581-L1626">Python SDK 的两个配置字段</a> · <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-episodic-prompt.html">默认反思提示词</a></td>
+</tr>
+<tr id="E07">
+<td>E07 AWS</td>
+<td>AgentCore · 读取与生命周期</td>
+<td>读取授权、删除源事件和长期记录到期分别核对。</td>
+<td><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_RetrieveMemoryRecords.html">检索 API</a> · <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-delete-event.html">删除源事件</a> · <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html">长期记录到期</a> · <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_MemoryRecord.html">记录接口</a></td>
+</tr>
+<tr id="E08">
+<td>E08 华为云</td>
+<td>AgentArts · 2026-12-04</td>
+<td>同批消息按项目与项目加成员两套策略处理，各自生成独立记录。</td>
+<td><a href="https://support.huaweicloud.com/highcode-agentarts/agentarts_10_143.html">自定义隔离维度</a></td>
+</tr>
+<tr id="E09">
+<td>E09 Anthropic</td>
+<td>组件评测 · 2026-11-06</td>
+<td>常驻内容、检索、工作中写入和离线整理可以组合，结果受模型影响。</td>
+<td><a href="https://www.anthropic.com/research/components-of-agent-memory">图 1、5、14</a></td>
+</tr>
+<tr id="E10">
+<td>E10 Google ADK</td>
+<td>Python · 03ffd069</td>
+<td>对照直接复用事件与先生成事实两条路径。</td>
+<td><a href="https://github.com/google/adk-python/blob/03ffd0692b894ff9549712375136f9f482a0721c/src/google/adk/memory/in_memory_memory_service.py#L78-L171">Google ADK 的内存原型</a> · <a href="https://github.com/google/adk-python/commit/03ffd0692b894ff9549712375136f9f482a0721c">2026 年 12 月 21 日的回退修订</a> · <a href="https://github.com/google/adk-python/blob/03ffd0692b894ff9549712375136f9f482a0721c/src/google/adk/tools/preload_memory_tool.py#L48-L96">预取工具</a> · <a href="https://github.com/google/adk-python/blob/03ffd0692b894ff9549712375136f9f482a0721c/src/google/adk/tools/load_memory_tool.py#L38-L104">按需工具</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">06 研究问题提炼</h2>
+<p><strong>本阶段能确认的结论</strong>是个人和组织路径可以共用框架，并在采集、写入、存储、读取中的不同位置结合。共用同一数据库不是跨成员复用的充分证据。相反，个人和共享记录即使分开保存，也能在执行时共同影响一个任务。</p>
+<div class="frame"><table>
+<thead>
+<tr>
+<th>已有文献能说明什么</th>
+<th>尚未回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源分写、跨主体归纳和逐条分流都有公开机制 <a class="ref" href="#E08">E08</a> <a class="ref" href="#E06">E06</a> <a class="ref" href="#P10">P10</a></td>
+<td>怎样确定一条经验仅限个人、适用于某团队，还是在更大范围内成立？</td>
+</tr>
+<tr>
+<td>私有与共享的读取可分离，写入候选也可能跨范围 <a class="ref" href="#P07">P07</a> <a class="ref" href="#P15">P15</a></td>
+<td>存储层怎样分别表达读取、参与归纳、发布和改写的权限？</td>
+</tr>
+<tr>
+<td>记录来源、保留修订与删除原件是不同操作 <a class="ref" href="#P14">P14</a> <a class="ref" href="#P17">P17</a> <a class="ref" href="#E07">E07</a></td>
+<td>来源被更正或权限发生变化后，哪些派生内容需要重新核验？</td>
+</tr>
+<tr>
+<td>方法与偏好可在运行时组合，个人覆盖可能改变共享增量 <a class="ref" href="#P09">P09</a></td>
+<td>固定模型、任务与上下文预算后，效果来自共享内容还是检索方式？</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>留到下一阶段。</strong> 企业如何认定通用经验、谁有权批准、是否需要设置推广阈值，均为后续研究问题。本综述不预设分类标准、审批流程或统一技术路线。</p><footer><a href="#top">回到开头 ↑</a></footer></article></main><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+if($('#topic')){
+const filter=()=>{let n=0;for(const row of all('[data-topic]')){row.hidden=!!$('#topic').value&&row.dataset.topic!==$('#topic').value;if(!row.hidden)n++}$('#total').textContent=n+' 篇'};
+$('#topic').onchange=filter;
+function target(){if(/^#P[0-9]{2}$/.test(location.hash)){const r=$(location.hash);if(r&&r.hidden){$('#topic').value='';filter();r.scrollIntoView()}}}
+window.addEventListener('hashchange',target);document.addEventListener('click',ev=>{const a=ev.target.closest('a.ref');if(a&&a.hash.startsWith('#P')&&$(a.hash).hidden){$('#topic').value='';filter()}});target();
+let mode=0;const p=$('#pick');
+const choose=()=>{let n=+p.value;for(const [i,r] of all('#m0 tbody tr').entries())r.hidden=!!n&&n!==i+1;for(const [i,r] of all('#m1 tbody tr').entries())r.hidden=!!n&&n!==i+1;$('#m'+mode).scrollTo(0,0);$('#viewinfo').textContent=(mode?'每一列是一套实现。':'每一行是一套实现。')+'首列固定，可左右滚动。'};
+const change=k=>{mode=k;all('[data-mode]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#m0').hidden=!!k;$('#m1').hidden=!k;p.replaceChildren(new Option(k?'全部环节':'全部框架','0'));all('#m'+k+' tbody tr').forEach((r,i)=>p.add(new Option(r.cells[0].textContent,i+1)));choose()};
+all('[data-mode]').forEach((b,i)=>b.onclick=()=>change(i));p.onchange=choose;change(0);
+}</script></body></html>

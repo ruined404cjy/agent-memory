@@ -1,0 +1,32 @@
+﻿编号,来源,版本或路径,观察,定位,网址
+E01,Mem0 OSS,Python 同步 add / search · 01e71093,先取旧候选并生成事实，分开查证显式更正和删除路径。,输入和候选选择,https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L881-L964
+E01,Mem0 OSS,Python 同步 add / search · 01e71093,先取旧候选并生成事实，分开查证显式更正和删除路径。,事实写入,https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L1007-L1098
+E01,Mem0 OSS,Python 同步 add / search · 01e71093,先取旧候选并生成事实，分开查证显式更正和删除路径。,候选集与排序,https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L1642-L1701
+E01,Mem0 OSS,Python 同步 add / search · 01e71093,先取旧候选并生成事实，分开查证显式更正和删除路径。,单条删除,https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/mem0/memory/main.py#L2116-L2144
+E02,LangMem,动态命名空间 · fe6d15e7,管理工具与搜索工具可使用不同层级。在写回分支核对更新目标。,动态命名空间,https://langchain-ai.github.io/langmem/guides/dynamically_configure_namespaces/
+E02,LangMem,动态命名空间 · fe6d15e7,管理工具与搜索工具可使用不同层级。在写回分支核对更新目标。,管理器选取候选,https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/src/langmem/knowledge/extraction.py#L992-L1039
+E02,LangMem,动态命名空间 · fe6d15e7,管理工具与搜索工具可使用不同层级。在写回分支核对更新目标。,传给模型的既有文档,https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/src/langmem/knowledge/extraction.py#L1065-L1079
+E02,LangMem,动态命名空间 · fe6d15e7,管理工具与搜索工具可使用不同层级。在写回分支核对更新目标。,异步管理器的写回分支,https://github.com/langchain-ai/langmem/blob/fe6d15e70d8bb0747683be4ac251f7841d8fafad/src/langmem/knowledge/extraction.py#L1102-L1137
+E03,LangGraph,PostgreSQL Store · 2d0dc8c6,前缀匹配依赖实际后端，同键写回与语义合并分属不同步骤。,前缀匹配 SQL,https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L1302-L1316
+E03,LangGraph,PostgreSQL Store · 2d0dc8c6,前缀匹配依赖实际后端，同键写回与语义合并分属不同步骤。,表结构及级联删除,https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L64-L115
+E03,LangGraph,PostgreSQL Store · 2d0dc8c6,前缀匹配依赖实际后端，同键写回与语义合并分属不同步骤。,冲突更新语句,https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/libs/checkpoint-postgres/langgraph/store/postgres/base.py#L401-L424
+E04,Letta,Agent SDK · 云端仓库,system 文件随提示装入，共享仓库先呈现目录。实际内容按需读取。,记忆与可见性,https://docs.letta.com/agent-sdk/memory
+E04,Letta,Agent SDK · 云端仓库,system 文件随提示装入，共享仓库先呈现目录。实际内容按需读取。,文件操作与历史版本,https://docs.letta.com/agent-sdk/repositories
+E05,Google Cloud,Memory Bank · 自然语言记忆,在范围内整合，RetrieveMemories 精确匹配。另核对修订与授权。,生成机制,https://docs.cloud.google.com/gemini/platform/scale/memory-bank/generate-memories
+E05,Google Cloud,Memory Bank · 自然语言记忆,在范围内整合，RetrieveMemories 精确匹配。另核对修订与授权。,检索规则,https://docs.cloud.google.com/gemini/platform/scale/memory-bank/fetch-memories
+E05,Google Cloud,Memory Bank · 自然语言记忆,在范围内整合，RetrieveMemories 精确匹配。另核对修订与授权。,修订、恢复与过期,https://docs.cloud.google.com/gemini/platform/scale/memory-bank/revisions
+E05,Google Cloud,Memory Bank · 自然语言记忆,在范围内整合，RetrieveMemories 精确匹配。另核对修订与授权。,授权条件及限制,https://docs.cloud.google.com/gemini/platform/scale/memory-bank/iam-conditions
+E06,AWS,AgentCore · 情景记忆策略,个人 episode 与跨主体 reflection 的范围可分别选择。,主体与事件定义,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html
+E06,AWS,AgentCore · 情景记忆策略,个人 episode 与跨主体 reflection 的范围可分别选择。,情景记忆策略,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html
+E06,AWS,AgentCore · 情景记忆策略,个人 episode 与跨主体 reflection 的范围可分别选择。,Python SDK 的两个配置字段,https://github.com/aws/bedrock-agentcore-sdk-python/blob/be21280fdb41dca37b2e2f0bb22f4f71a91238a3/src/bedrock_agentcore/memory/client.py#L1581-L1626
+E06,AWS,AgentCore · 情景记忆策略,个人 episode 与跨主体 reflection 的范围可分别选择。,默认反思提示词,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-episodic-prompt.html
+E07,AWS,AgentCore · 读取与生命周期,读取授权、删除源事件和长期记录到期分别核对。,检索 API,https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_RetrieveMemoryRecords.html
+E07,AWS,AgentCore · 读取与生命周期,读取授权、删除源事件和长期记录到期分别核对。,删除源事件,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-delete-event.html
+E07,AWS,AgentCore · 读取与生命周期,读取授权、删除源事件和长期记录到期分别核对。,长期记录到期,https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html
+E07,AWS,AgentCore · 读取与生命周期,读取授权、删除源事件和长期记录到期分别核对。,记录接口,https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_MemoryRecord.html
+E08,华为云,AgentArts · 2026-12-04,同批消息按项目与项目加成员两套策略处理，各自生成独立记录。,自定义隔离维度,https://support.huaweicloud.com/highcode-agentarts/agentarts_10_143.html
+E09,Anthropic,组件评测 · 2026-11-06,常驻内容、检索、工作中写入和离线整理可以组合，结果受模型影响。,图 1、5、14,https://www.anthropic.com/research/components-of-agent-memory
+E10,Google ADK,Python · 03ffd069,对照直接复用事件与先生成事实两条路径。,Google ADK 的内存原型,https://github.com/google/adk-python/blob/03ffd0692b894ff9549712375136f9f482a0721c/src/google/adk/memory/in_memory_memory_service.py#L78-L171
+E10,Google ADK,Python · 03ffd069,对照直接复用事件与先生成事实两条路径。,2026 年 12 月 21 日的回退修订,https://github.com/google/adk-python/commit/03ffd0692b894ff9549712375136f9f482a0721c
+E10,Google ADK,Python · 03ffd069,对照直接复用事件与先生成事实两条路径。,预取工具,https://github.com/google/adk-python/blob/03ffd0692b894ff9549712375136f9f482a0721c/src/google/adk/tools/preload_memory_tool.py#L48-L96
+E10,Google ADK,Python · 03ffd069,对照直接复用事件与先生成事实两条路径。,按需工具,https://github.com/google/adk-python/blob/03ffd0692b894ff9549712375136f9f482a0721c/src/google/adk/tools/load_memory_tool.py#L38-L104
