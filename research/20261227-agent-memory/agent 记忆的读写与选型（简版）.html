@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>agent 记忆的读写与选型（简版）</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:68px}body{margin:0;color:#213343;background:white;font:16px/1.78 'Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+nav{position:sticky;top:0;background:#ffffff;z-index:5;border-bottom:1px solid #d6dee3}
+nav div,main{max-width:1140px;margin:auto;padding:0 36px}nav div{display:flex;gap:25px;align-items:center;white-space:nowrap;overflow:auto;height:50px;font-size:14px}nav a{color:#526572;text-decoration:none}nav a:hover,nav a.active{color:#146c72;text-decoration:underline;text-underline-offset:7px}nav span{margin-left:auto;color:#627481;font-size:13px}
+main{padding-bottom:72px}h1{font-size:34px;margin:38px 0 20px;line-height:1.4}h2{font-size:25px;line-height:1.45;border-left:5px solid #263747;padding-left:13px;margin:62px 0 18px}h1+h2{margin-top:28px}h3{font-size:20px;margin:34px 0 9px}h2#c2{border-color:#55768a}h2#c3{border-color:#397e76}
+p,li{max-width:59em}p{margin:10px 0}a{color:#16687b}sup{font-size:12px;line-height:0;margin-left:3px}sup a{text-decoration:none}strong{color:#1e3c50}ol{padding-left:1.55em}li{padding-left:5px;margin:9px 0}li::marker{color:#55768a;font-weight:700}
+figure{margin:25px 0 22px}figure>div,.scroll{overflow-x:auto}figure svg{display:block;width:100%;min-width:855px;height:auto}figcaption{font-size:14px;color:#556a77;padding:8px 0 0;text-align:center}
+table{width:100%;border-collapse:collapse;min-width:730px;font-size:15px;line-height:1.65}th,td{text-align:left;padding:11px 15px;vertical-align:top;border-bottom:1px solid #d6dee3}th{color:#fff;background:#2b4052}td:first-child{width:18%;font-weight:600}td:nth-child(2){width:40%}tbody tr:nth-child(even){background:#f4f7f8}.scroll{margin:19px 0}
+.sources{font-size:14px;color:#4c6273}.sources li{padding:7px 4px;border-bottom:1px solid #e4e9ec;max-width:none}.sources a{text-decoration:none}.sources a:hover{text-decoration:underline}li:target,a:target{background:#fff0c9}::selection{background:#cee5ef}
+@media(max-width:760px){body{font-size:15.5px}main,nav div{padding-left:16px;padding-right:16px}nav div{font-size:13px;gap:16px}nav span{display:none}h1{font-size:26px}h2{font-size:22px}h3{font-size:18px}figcaption{text-align:left}figure>div,.scroll{border-right:2px solid #cbdde1}figure:before{content:'横向滑动查看全图';font-size:12px;color:#617886}main{padding-bottom:45px}}
+@media print{nav{display:none}main{padding:0}figure,table,tr{break-inside:avoid}h2,h3{break-after:avoid}figure svg,table{min-width:0}body{font-size:11pt}figure:before{display:none}*{print-color-adjust:exact}}
+
+main{max-width:1040px}main h2{margin-top:42px}main p{line-height:1.88}
+ol.sources{columns:2;column-gap:3.5em}ol.sources li{break-inside:avoid}
+@media(max-width:790px){ol.sources{columns:1}}
+@media(max-width:520px){nav div{justify-content:space-between;gap:6px;font-size:14px}nav a em{display:none}nav div a:last-of-type{flex-shrink:0}}
+@media(max-width:380px){nav div{font-size:13px;padding-left:10px;padding-right:10px;gap:5px}}
+nav a em{font-style:normal}
+</style><nav><div><a href="#c1"><em>01　</em>概念与流程</a><a href="#c2"><em>02　</em>保存与复用</a><a href="#c3"><em>03　</em>共享与治理</a><a href="#c4">来源<em>与证据</em></a><span>技术调研　2026.12.27</span></div></nav><main><h1>agent 记忆的读写与选型（简版）</h1>
+<h2 id="c1">一　记忆的形成与使用</h2>
+<p>一条变更请求和一份成功回执都可能写着“20%”。前者说明要做什么，后者才说明做成了什么。agent 为后续决策保留的信息构成记忆。若只留下数值，下一次就很难判断应当继续执行、核验结果，还是直接回答问题。</p>
+<p>采集时先取得对话、指令、工具回执或导入材料，标明出处。写入前可以沿用原文，也可以抽取事实。抽取结果还需经过取舍，写入才改变已存记忆。读取时，系统按预设加载或按任务检索。agent 再核对材料的适用条件，决定如何回答或行动。<sup><a href="#s1" id="ref1" title="CoALA｜Sumers 等，TMLR 2024">[1]</a></sup><sup><a href="#s2" id="ref2" title="Memory in the Age of AI Agents｜Hu 等">[2]</a></sup><sup><a href="#s3" id="ref3" title="LangChain｜Memory overview">[3]</a></sup></p>
+<p>写入时对齐从新内容出发，核对已有记忆，决定新增、更新、删除或跳过。整理则从已有记忆出发，按计划或在压缩上下文时合并重复的记忆、归纳方法。两者可单独启用，也可配合使用。放到后台处理时，请求可以先返回，提炼结果可能稍后才可用。<sup><a href="#s3" id="ref4" title="LangChain｜Memory overview">[3]</a></sup><sup><a href="#s6" id="ref5" title="Mem0 论文｜Chhikara 等，2025">[6]</a></sup><sup><a href="#s7" id="ref6" title="Letta Agent SDK｜Memory">[7]</a></sup></p>
+<p>短期记忆只供当前会话使用，长期记忆可跨会话复用。工作记忆是 agent 为推进目标而维护的待办、进度和中间结论，保存后也可供下次续办。按内容和功能看，情景记忆记录经过，语义记忆表达事实及关系，程序记忆规定在什么条件下如何行动。同一段经历可以兼有三类内容。<sup><a href="#s1" id="ref7" title="CoALA｜Sumers 等，TMLR 2024">[1]</a></sup><sup><a href="#s2" id="ref8" title="Memory in the Age of AI Agents｜Hu 等">[2]</a></sup><sup><a href="#s3" id="ref9" title="LangChain｜Memory overview">[3]</a></sup></p>
+<h2 id="c2">二　个人记忆的读写与选型</h2>
+<p>周三，用户要求把 A 项目的流量设为 5%，发布系统确认成功。周四，用户询问比例，agent 从长期记忆中查到这次确认，回答“上次确认是 5%”。用户随后要求调至 20%，并规定此后涉及 A 项目的会话都要先查发布系统。</p>
+<p>本轮问答留在短期记忆中。agent 把“将流量调至 20% 并核验结果”列为待办，把明确给出的核验规则存为程序记忆。无论成败，请求与回执都可作为情景记忆留存。只有成功回执与项目、环境及发布项相符，agent 才把语义记忆中的上次确认值改为 20%，完成待办。若变更失败，5% 仍是上次确认值，核验规则也继续有效。</p>
+<p><strong>先按查询需要决定保存什么。</strong> 偶尔查原话，可关闭 Mem0 的推断，逐条保存消息。经常查比例又要复盘，建议参照 Zep 论文，分存事件和事实，回执更正时连同事实一起核对。调用方已核实的事实可直接交给 Google Cloud Memory Bank 整合。会话量大时，AWS AgentCore 可按策略异步提炼新事件，减少逐条筛选，但事件写入后还要等提炼完成才能查到新事实。<sup><a href="#s4" id="ref10" title="Mem0｜How it works">[4]</a></sup><sup><a href="#s5" id="ref11" title="Mem0｜Add Memories">[5]</a></sup><sup><a href="#s11" id="ref12" title="Zep｜A Temporal Knowledge Graph Architecture for Agent Memory">[11]</a></sup><sup><a href="#s26" id="ref13" title="Google Cloud｜Memory Bank 的生成步骤">[26]</a></sup><sup><a href="#s27" id="ref14" title="AWS AgentCore｜Memory types">[27]</a></sup><sup><a href="#s28" id="ref15" title="AWS AgentCore｜Save and retrieve insights">[28]</a></sup></p>
+<p><strong>反复维护同一主题时再增设中间层。</strong> AgentCore 可从会话事件直接提炼长期记忆。MemoryOS 论文在两者之间维护主题，便于汇集分散线索，也要按热度决定提炼和淘汰。生产回执应单独保存，按复盘期限清理，避免原件随低热度主题一起被淘汰。编程时，命令、缘由和步骤若总是一起查，可参照 Claude Code 合写专题笔记。若事件、事实和规则的更新条件不同，可参照 MIRIX 论文，分开维护情景、语义和程序记忆，查询时再合用。<sup><a href="#s8" id="ref16" title="Claude Code｜Memory">[8]</a></sup><sup><a href="#s27" id="ref17" title="AWS AgentCore｜Memory types">[27]</a></sup><sup><a href="#s32" id="ref18" title="MemoryOS｜Kang 等，EMNLP 2025">[32]</a></sup><sup><a href="#s33" id="ref19" title="MIRIX｜Wang 等，2025">[33]</a></sup></p>
+<p><strong>更正、清理和加载各有依据。</strong> Mem0 去重后追加新陈述，应用可按标识改错。Memory Bank 自动整合可减少手工比对，仍须防止混淆测试与生产环境。追查迟到的回执时，Zep 可分别查事实何时生效、系统何时获知。Memory Bank 默认不自动到期，配置期限后到期删除。Mem0 到期后仍可按标识取回，彻底移除还要另行删除。<sup><a href="#s4" id="ref20" title="Mem0｜How it works">[4]</a></sup><sup><a href="#s10" id="ref21" title="Mem0 Platform｜Memory expiration">[10]</a></sup><sup><a href="#s26" id="ref22" title="Google Cloud｜Memory Bank 的生成步骤">[26]</a></sup><sup><a href="#s29" id="ref23" title="Zep｜Searching the Graph">[29]</a></sup><sup><a href="#s30" id="ref24" title="Google Cloud｜Set up Memory Bank">[30]</a></sup></p>
+<p>保留多年的记忆也可以只在需要时读取。编程建议将通用规则放入 Claude Code 启动时加载的 <code>CLAUDE.md</code>，目录规则按路径加载，专题笔记按索引查阅。这样能节省上下文，代价是路径漏配或索引遗漏时可能读不到关键步骤。<sup><a href="#s8" id="ref25" title="Claude Code｜Memory">[8]</a></sup></p>
+<h2 id="c3">三　组织记忆的发布与复用</h2>
+<p>“A 项目发布前要核验，我负责执行。”这段讨论既包含项目规则，也包含个人待办。获授权的应用可用 Context0 的项目身份同步群消息。参照 GitHub Copilot 区分仓库事实与个人偏好的做法，建议逐条判断归属，减少重复。若两项都依赖完整语境，可用 AgentArts 的两套策略各读整段，分别生成和维护。两边即使都有结果，也未必同时生效。<sup><a href="#s13" id="ref26" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[13]</a></sup><sup><a href="#s14" id="ref27" title="华为云 AgentArts｜记忆组织与隔离">[14]</a></sup><sup><a href="#s15" id="ref28" title="GitHub Copilot｜Copilot Memory">[15]</a></sup></p>
+<p>在 Claude Code 中，已确定的规则可由仓库维护者随代码提交，也可由管理员向受管设备统一下发。前者便于按项目修订，后者要限定适用环境。<sup><a href="#s8" id="ref29" title="Claude Code｜Memory">[8]</a></sup></p>
+<p><strong>个人经验何时可以共享，取决于筛选的触发条件和发布流程。</strong> ShareMem 论文的对照组直接从原会话提炼共享经验，无须等待个人记忆更新。两阶段方案先在本地采纳变更，再由系统独立判断是否更新共享经验。在论文的三组编程任务中，这种方式保留的共享条目更少。<sup><a href="#s16" id="ref30" title="ShareMem｜Learning from Others, Acting for You">[16]</a></sup></p>
+<p>编程时可借助 OpenCastle 在 Claude Code 会话结束时自动提名，或在 Codex 中手动提名。前者减少遗漏，后者便于选择时机，两者都要等评审合并后才在仓库共享。<sup><a href="#s31" id="ref31" title="OpenCastle｜Teams">[31]</a></sup></p>
+<p>AgentCore 逐轮检查，在目标完成或交互结束时形成一段经历。跨会话归纳时，先把样本限定在同一参与者或同一策略内，再从中选取意图相近的成功经历，归纳做法。参与者也可能是 agent 或系统。扩大范围可能补足新人缺少的案例，也可能引入不适用的做法。<sup><a href="#s17" id="ref32" title="AWS AgentCore｜Episodic memory strategy">[17]</a></sup><sup><a href="#s18" id="ref33" title="AWS｜Build agents to learn from experiences">[18]</a></sup><sup><a href="#s22" id="ref34" title="AWS AgentCore｜Memory terminology">[22]</a></sup></p>
+<p><strong>本人越缺少同类经验，越值得先验证共享的收益。</strong> ShareMem 论文在 20 名模拟用户之间重新分配示范和任务，用 Qwen3.6-27B 完成 Mind2Web 网页任务。与只查本人经验相比，在本人没有同一网站操作经验的实验组中，允许加入共享经验后，步骤成功率高出 4.10 个百分点。在本人已有同站经验的任务占 98.81% 的组中，这一指标低了 0.13 个百分点，差距接近零。各组重新构建了经验池，不能据此设定共享门槛。编程场景建议先在新人任务中检验收益和误用风险。<sup><a href="#s16" id="ref35" title="ShareMem｜Learning from Others, Acting for You">[16]</a></sup></p>
+<p><strong>取材、查阅和沿用分别决定。</strong> 复盘 A 项目为何调至 20%，回执能证实结果，解释原因还需获准使用的处置经过。Context0 同一项目身份下各组共用授权，读者不同应分设身份。Copilot 的派生仓库不自动继承原仓库记忆。多个仓库可通过 OpenCastle 显式选用共用规范，处理本地覆盖与版本冲突。沿用规范不会自动获得其他项目回执的读取权。<sup><a href="#s13" id="ref36" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[13]</a></sup><sup><a href="#s15" id="ref37" title="GitHub Copilot｜Copilot Memory">[15]</a></sup><sup><a href="#s17" id="ref38" title="AWS AgentCore｜Episodic memory strategy">[17]</a></sup><sup><a href="#s31" id="ref39" title="OpenCastle｜Teams">[31]</a></sup></p>
+<p><strong>当次读取和复制留存有不同后果。</strong> 撰写发布说明时，应用可通过 Context0 分别查询本人偏好和项目证据，在当次写作中合用。自己的聊天可以保留在 ChatGPT 共享项目内，也可以在离开前主动复制到私有项目。副本便于独立查阅，后续更正需另行核对。这两项功能均未证明项目结论会自动写入个人长期记忆。<sup><a href="#s13" id="ref40" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[13]</a></sup><sup><a href="#s20" id="ref41" title="OpenAI｜Projects in ChatGPT">[20]</a></sup></p>
+<p>更正发生后，Copilot 可在使用前重查分支中的代码引用，OpenCastle 可集中列出引用文件已变的经验。AgentCore 能推送长期记忆变更通知，接收方仍须按来源和版本追查副本。撤销 Context0 授权能阻止后续查询，删除 AgentCore 源事件却不会连带删除派生记忆。<sup><a href="#s13" id="ref42" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[13]</a></sup><sup><a href="#s15" id="ref43" title="GitHub Copilot｜Copilot Memory">[15]</a></sup><sup><a href="#s19" id="ref44" title="AWS AgentCore｜Delete an event">[19]</a></sup><sup><a href="#s21" id="ref45" title="GitHub Engineering｜Building an agentic memory system for GitHub Copilot">[21]</a></sup><sup><a href="#s31" id="ref46" title="OpenCastle｜Teams">[31]</a></sup><sup><a href="#s34" id="ref47" title="AWS AgentCore｜Memory record streaming">[34]</a></sup></p>
+<p><strong>高可用生产场景要保留独立的核验途径。</strong> 记忆服务中断时，直接向发布系统核实状态和操作权限。无法核实时，建议暂停变更并转人工复核，代价是延后发布。</p>
+<h2 id="c4">来源与证据</h2>
+<p>核对日期为 2026 年 12 月 27 日。论文数据沿用所列版本，产品行为以相应接口和配置为限。</p>
+<ol class="sources">
+<li id="s1" value="1">
+<p><a href="https://arxiv.org/html/2309.02427v3#S4.SS1" rel="noopener" target="_blank">CoALA｜Sumers 等，TMLR 2024</a></p>
+<a href="#ref1" title="返回引用位置"> ↩1</a><a href="#ref7" title="返回引用位置"> ↩2</a></li>
+<li id="s2" value="2">
+<p><a href="https://arxiv.org/html/2512.13564v2" rel="noopener" target="_blank">Memory in the Age of AI Agents｜Hu 等</a></p>
+<a href="#ref2" title="返回引用位置"> ↩1</a><a href="#ref8" title="返回引用位置"> ↩2</a></li>
+<li id="s3" value="3">
+<p><a href="https://docs.langchain.com/oss/python/concepts/memory" rel="noopener" target="_blank">LangChain｜Memory overview</a></p>
+<a href="#ref3" title="返回引用位置"> ↩1</a><a href="#ref4" title="返回引用位置"> ↩2</a><a href="#ref9" title="返回引用位置"> ↩3</a></li>
+<li id="s4" value="4">
+<p><a href="https://docs.mem0.ai/core-concepts/how-it-works" rel="noopener" target="_blank">Mem0｜How it works</a></p>
+<a href="#ref10" title="返回引用位置"> ↩1</a><a href="#ref20" title="返回引用位置"> ↩2</a></li>
+<li id="s5" value="5">
+<p><a href="https://docs.mem0.ai/api-reference/memory/add-memories" rel="noopener" target="_blank">Mem0｜Add Memories</a></p>
+<a href="#ref11" title="返回引用位置"> ↩1</a></li>
+<li id="s6" value="6">
+<p><a href="https://arxiv.org/pdf/2504.19413v1#page=4" rel="noopener" target="_blank">Mem0 论文｜Chhikara 等，2025</a></p>
+<a href="#ref5" title="返回引用位置"> ↩1</a></li>
+<li id="s7" value="7">
+<p><a href="https://docs.letta.com/agent-sdk/memory" rel="noopener" target="_blank">Letta Agent SDK｜Memory</a></p>
+<a href="#ref6" title="返回引用位置"> ↩1</a></li>
+<li id="s8" value="8">
+<p><a href="https://code.claude.com/docs/en/memory" rel="noopener" target="_blank">Claude Code｜Memory</a></p>
+<a href="#ref16" title="返回引用位置"> ↩1</a><a href="#ref25" title="返回引用位置"> ↩2</a><a href="#ref29" title="返回引用位置"> ↩3</a></li>
+<li id="s10" value="10">
+<p><a href="https://docs.mem0.ai/platform/features/memory-expiration" rel="noopener" target="_blank">Mem0 Platform｜Memory expiration</a></p>
+<a href="#ref21" title="返回引用位置"> ↩1</a></li>
+<li id="s11" value="11">
+<p><a href="https://arxiv.org/html/2501.13956v1" rel="noopener" target="_blank">Zep｜A Temporal Knowledge Graph Architecture for Agent Memory</a></p>
+<a href="#ref12" title="返回引用位置"> ↩1</a></li>
+<li id="s13" value="13">
+<p><a href="https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory" rel="noopener" target="_blank">阿里云 PolarDB｜Context0 项目群记忆接入最佳实践</a></p>
+<a href="#ref26" title="返回引用位置"> ↩1</a><a href="#ref36" title="返回引用位置"> ↩2</a><a href="#ref40" title="返回引用位置"> ↩3</a><a href="#ref42" title="返回引用位置"> ↩4</a></li>
+<li id="s14" value="14">
+<p><a href="https://support.huaweicloud.com/highcode-agentarts/agentarts_10_143.html" rel="noopener" target="_blank">华为云 AgentArts｜记忆组织与隔离</a></p>
+<a href="#ref27" title="返回引用位置"> ↩1</a></li>
+<li id="s15" value="15">
+<p><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory" rel="noopener" target="_blank">GitHub Copilot｜Copilot Memory</a></p>
+<a href="#ref28" title="返回引用位置"> ↩1</a><a href="#ref37" title="返回引用位置"> ↩2</a><a href="#ref43" title="返回引用位置"> ↩3</a></li>
+<li id="s16" value="16">
+<p><a href="https://arxiv.org/html/2609.32511v1" rel="noopener" target="_blank">ShareMem｜Learning from Others, Acting for You</a></p>
+<a href="#ref30" title="返回引用位置"> ↩1</a><a href="#ref35" title="返回引用位置"> ↩2</a></li>
+<li id="s17" value="17">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html" rel="noopener" target="_blank">AWS AgentCore｜Episodic memory strategy</a></p>
+<a href="#ref32" title="返回引用位置"> ↩1</a><a href="#ref38" title="返回引用位置"> ↩2</a></li>
+<li id="s18" value="18">
+<p><a href="https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/" rel="noopener" target="_blank">AWS｜Build agents to learn from experiences</a></p>
+<a href="#ref33" title="返回引用位置"> ↩1</a></li>
+<li id="s19" value="19">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-delete-event.html" rel="noopener" target="_blank">AWS AgentCore｜Delete an event</a></p>
+<a href="#ref44" title="返回引用位置"> ↩1</a></li>
+<li id="s20" value="20">
+<p><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" rel="noopener" target="_blank">OpenAI｜Projects in ChatGPT</a></p>
+<a href="#ref41" title="返回引用位置"> ↩1</a></li>
+<li id="s21" value="21">
+<p><a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/" rel="noopener" target="_blank">GitHub Engineering｜Building an agentic memory system for GitHub Copilot</a></p>
+<a href="#ref45" title="返回引用位置"> ↩1</a></li>
+<li id="s22" value="22">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html" rel="noopener" target="_blank">AWS AgentCore｜Memory terminology</a></p>
+<a href="#ref34" title="返回引用位置"> ↩1</a></li>
+<li id="s26" value="26">
+<p><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/generate-memories" rel="noopener" target="_blank">Google Cloud｜Memory Bank 的生成步骤</a></p>
+<a href="#ref13" title="返回引用位置"> ↩1</a><a href="#ref22" title="返回引用位置"> ↩2</a></li>
+<li id="s27" value="27">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html" rel="noopener" target="_blank">AWS AgentCore｜Memory types</a></p>
+<a href="#ref14" title="返回引用位置"> ↩1</a><a href="#ref17" title="返回引用位置"> ↩2</a></li>
+<li id="s28" value="28">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-saving-and-retrieving-insights.html" rel="noopener" target="_blank">AWS AgentCore｜Save and retrieve insights</a></p>
+<a href="#ref15" title="返回引用位置"> ↩1</a></li>
+<li id="s29" value="29">
+<p><a href="https://help.getzep.com/searching-the-graph" rel="noopener" target="_blank">Zep｜Searching the Graph</a></p>
+<a href="#ref23" title="返回引用位置"> ↩1</a></li>
+<li id="s30" value="30">
+<p><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/setup" rel="noopener" target="_blank">Google Cloud｜Set up Memory Bank</a></p>
+<a href="#ref24" title="返回引用位置"> ↩1</a></li>
+<li id="s31" value="31">
+<p><a href="https://www.opencastle.dev/docs/teams/" rel="noopener" target="_blank">OpenCastle｜Teams</a></p>
+<a href="#ref31" title="返回引用位置"> ↩1</a><a href="#ref39" title="返回引用位置"> ↩2</a><a href="#ref46" title="返回引用位置"> ↩3</a></li>
+<li id="s32" value="32">
+<p><a href="https://aclanthology.org/2025.emnlp-main.1318.pdf" rel="noopener" target="_blank">MemoryOS｜Kang 等，EMNLP 2025</a></p>
+<a href="#ref18" title="返回引用位置"> ↩1</a></li>
+<li id="s33" value="33">
+<p><a href="https://arxiv.org/html/2507.07957v1" rel="noopener" target="_blank">MIRIX｜Wang 等，2025</a></p>
+<a href="#ref19" title="返回引用位置"> ↩1</a></li>
+<li id="s34" value="34">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html" rel="noopener" target="_blank">AWS AgentCore｜Memory record streaming</a></p>
+<a href="#ref47" title="返回引用位置"> ↩1</a></li>
+</ol>
+</main><script>const sec=[...document.querySelectorAll('h2')],nav=[...document.querySelectorAll('nav a')]; function mark(){let k=0;sec.forEach((v,i)=>{if(v.getBoundingClientRect().top<119)k=i});nav.forEach((v,i)=>v.classList.toggle('active',i===k))}mark();addEventListener('scroll',mark,{passive:true})</script></html>
