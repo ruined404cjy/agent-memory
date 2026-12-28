@@ -17,96 +17,132 @@ ol.sources{columns:2;column-gap:3.5em}ol.sources li{break-inside:avoid}
 @media(max-width:520px){nav div{justify-content:space-between;gap:6px;font-size:14px}nav a em{display:none}nav div a:last-of-type{flex-shrink:0}}
 @media(max-width:380px){nav div{font-size:13px;padding-left:10px;padding-right:10px;gap:5px}}
 nav a em{font-style:normal}
-</style><nav><div><a href="#c1"><em>01　</em>组织场景</a><a href="#c2"><em>02　</em>产品架构</a><a href="#c3"><em>03　</em>生产选型</a><a href="#c4">来源<em>与证据</em></a><span>技术调研　2026.12.28</span></div></nav><main><h1>agent 记忆的读写与选型（简版）</h1>
-<h2 id="c1">1 组织场景与来源</h2>
-<p>大量 agent 轮班工作时，接班者需要核对已确认的决定，团队也希望复用处置经验。若把原始会话一并开放，个人信息会随着经验流转。<strong>建议将项目证据、可复用经验和执行进度分开管理。</strong> 项目交接优先验证阿里云 PolarDB Context0 的成员授权。多类 agent 接续服务同一客户、从多次处置中归纳经验，优先验证 AWS AgentCore Memory。两款产品在目标负载下的故障恢复能力都需实测。<sup><a href="#s6" id="ref1" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[6]</a></sup><sup><a href="#s8" id="ref2" title="AWS｜Cross-agent semantic memory">[8]</a></sup><sup><a href="#s18" id="ref3" title="AWS AgentCore｜Episodic memory strategy">[18]</a></sup><sup><a href="#s30" id="ref4" title="AWS AgentCore｜Replicating AgentCore Memory across Regions">[30]</a></sup></p>
-<p><strong>组织记忆供获授权的成员或 agent 跨任务复用。</strong> 会话可以由人、其他 agent 或业务系统发起。应用可以保存对话、工具回执和执行记录（trace），也可以从中提炼事实，写入时与已有内容对照，事后再合并重复条目、归纳经验。应用可以用项目身份保存讨论。发布规程等非会话文档可直接接入知识库，通过检索增强生成（RAG）引用相关段落并核对版本。<sup><a href="#s3" id="ref5" title="LangChain｜Memory overview">[3]</a></sup><sup><a href="#s4" id="ref6" title="Mem0 论文｜Chhikara 等，2025">[4]</a></sup><sup><a href="#s6" id="ref7" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[6]</a></sup><sup><a href="#s9" id="ref8" title="AWS AgentCore｜Memory terminology">[9]</a></sup><sup><a href="#s23" id="ref9" title="AWS Bedrock｜Knowledge Bases">[23]</a></sup><sup><a href="#s24" id="ref10" title="阿里云 PolarDB｜什么是上下文服务（Context0）">[24]</a></sup></p>
-<p><strong>分类说明内容的用途，分层依据则因产品而异。</strong> 一次发布的经过属于情景记忆，确认的发布配置属于语义记忆，核验步骤属于程序记忆。待办和执行进度属于工作记忆，可以保存下来跨会话恢复。短期与长期主要区分复用的时间和会话范围。从原文提取事实，再汇总画像，形成三个层次。同一批原文直接生成的事实、偏好和摘要则是并列结果。<sup><a href="#s1" id="ref11" title="CoALA｜Sumers 等，TMLR 2024">[1]</a></sup><sup><a href="#s2" id="ref12" title="Memory in the Age of AI Agents｜Hu 等">[2]</a></sup><sup><a href="#s3" id="ref13" title="LangChain｜Memory overview">[3]</a></sup><sup><a href="#s14" id="ref14" title="AWS AgentCore｜Built-in strategies">[14]</a></sup><sup><a href="#s25" id="ref15" title="阿里云 PolarDB｜Context0 长期记忆">[25]</a></sup></p>
-<h2 id="c2">2 两款产品架构</h2>
-<p><strong>AWS AgentCore Memory 支持多个 agent 接续服务同一客户。</strong> AWS 案例中的销售和客服分别建立会话，沿用同一客户标识，共用记忆资源。集成程序校验身份，处理重试和审计。应用可先保存事件，再由后台提取长期记忆。若直接提交提取，原文须另存。已有的处置经验也可直接批量写入。<sup><a href="#s7" id="ref16" title="AWS AgentCore｜Memory types">[7]</a></sup><sup><a href="#s8" id="ref17" title="AWS｜Cross-agent semantic memory">[8]</a></sup><sup><a href="#s11" id="ref18" title="AWS AgentCore｜Create an event">[11]</a></sup><sup><a href="#s12" id="ref19" title="AWS AgentCore｜Ingest content into long-term memory">[12]</a></sup><sup><a href="#s22" id="ref20" title="AWS AgentCore｜BatchCreateMemoryRecords">[22]</a></sup></p>
-<p>短期记忆保存会话事件，长期记忆以文本和元数据提供给应用。语义和偏好策略记录客户事实及其选择适用的条件，摘要策略保留局部讨论和全会话概况。情景策略从一次会话中整理出完整经历，再从多次经历中归纳反思，两者均可检索。经历可按客户保存，反思可限于同一客户，也可扩大到同一记忆资源、同一策略下的不同参与者。企业应另行授权读者，限制父路径递归查询，避免取回团队反思时一并读到客户个案。<sup><a href="#s14" id="ref21" title="AWS AgentCore｜Built-in strategies">[14]</a></sup><sup><a href="#s18" id="ref22" title="AWS AgentCore｜Episodic memory strategy">[18]</a></sup><sup><a href="#s40" id="ref23" title="AWS AgentCore｜RetrieveMemoryRecords">[40]</a></sup></p>
-<p><strong>阿里云 PolarDB Context0 分别管理会话、长期记忆和知识库。</strong> 飞书和钉钉的托管群中，同群发言人共用专用群会话，与私聊分开。开启群只读授权后，群可查指定的公开知识。机器人入群不会自动把全群历史存为项目记忆。<sup><a href="#s24" id="ref24" title="阿里云 PolarDB｜什么是上下文服务（Context0）">[24]</a></sup><sup><a href="#s39" id="ref25" title="阿里云｜Context0 API 手册，2026-12-10">[39]</a></sup></p>
-<p>在新版项目群接入方案中，应用使用项目 A 的密钥写入群消息，保留发言人和标签。长期记忆从 L2 原文提取 L1 事实，再由事实汇总 L0 画像。A 分别向 B、C 授权，每份授权覆盖 A 的全部分组。成员用自己的密钥一次选一个分组，共享查询只返回可见的原文片段和有效事实。事项、成员准则和画像不随授权开放。读者名单不同的项目应分设身份。<sup><a href="#s6" id="ref26" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[6]</a></sup><sup><a href="#s25" id="ref27" title="阿里云 PolarDB｜Context0 长期记忆">[25]</a></sup><sup><a href="#s39" id="ref28" title="阿里云｜Context0 API 手册，2026-12-10">[39]</a></sup></p>
-<h2 id="c3">3 组织共享与生产选型</h2>
-<p><strong>交接个案可以直接授权，推广做法还需决定如何归纳和发布。</strong> 成员可以查获准的团队反思、项目证据或知识文档，供当次任务引用。Context0 的个人记忆需另查，由应用组合结果。共享查询不会自动更新接收者的画像。项目撤权后还须处理应用缓存。从飞书、钉钉载入的文档另按目标库授权，源端撤权或删除不会自动清除已有副本。<sup><a href="#s6" id="ref29" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[6]</a></sup><sup><a href="#s18" id="ref30" title="AWS AgentCore｜Episodic memory strategy">[18]</a></sup><sup><a href="#s28" id="ref31" title="阿里云 PolarDB｜Context0 权限体系与访问控制">[28]</a></sup><sup><a href="#s43" id="ref32" title="阿里云｜飞书与钉钉文档载入知识库">[43]</a></sup></p>
-<p>Context0 可将个人经验整理成知识文档。工作台手动晋升由申请人确认来源、提交草稿，目标库管理者审核。自动发现的热点也须人工审核。晋升指南称定时任务默认自动入库，但接口手册第 161 页明确废弃自动审批。工作台定时功能须在部署和空间中启用，生成的候选按手册由人工审核。<sup><a href="#s26" id="ref33" title="阿里云 PolarDB｜记忆晋升">[26]</a></sup><sup><a href="#s39" id="ref34" title="阿里云｜Context0 API 手册，2026-12-10">[39]</a></sup></p>
-<p>会话操作指南另有规定。允许晋升的开关默认关闭，开启后不指定目标库则生成待审草稿，指定库时会请求自动审批。能否入库取决于会话可用范围、写权限和部署策略，仍须查询结果。<sup><a href="#s27" id="ref35" title="阿里云 PolarDB｜agent 操作指南">[27]</a></sup></p>
-<p><strong>并发容量要按实际调用量验证。</strong> AWS 同账号同区域默认每秒可写入 200 次事件、检索 30 次长期记忆。同一参与者在同一会话内每秒最多写入 5 次含对话的事件。Context0 公测资料中的写入延迟只计到请求返回，原文和事实何时可查要分别测量。<sup><a href="#s6" id="ref36" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[6]</a></sup><sup><a href="#s24" id="ref37" title="阿里云 PolarDB｜什么是上下文服务（Context0）">[24]</a></sup><sup><a href="#s29" id="ref38" title="AWS AgentCore｜Quotas for Amazon Bedrock AgentCore">[29]</a></sup></p>
-<p>我们建议在相同请求量下分别压测大量独立会话和集中写入同一项目，并在查询期间撤权，检查旧缓存是否仍会泄露材料。AWS 跨区方案要求应用分别复制原始事件和长期记忆，另存执行进度。Context0 还需确认授权、原文和索引的复制范围。故障切换演练应测量恢复用时、最近写入的丢失量和外部操作重复次数，确认接班者能按原单号查回执再续办。<sup><a href="#s24" id="ref39" title="阿里云 PolarDB｜什么是上下文服务（Context0）">[24]</a></sup><sup><a href="#s30" id="ref40" title="AWS AgentCore｜Replicating AgentCore Memory across Regions">[30]</a></sup></p>
-<h2 id="c4">来源与证据</h2>
+.originals{margin:0 0 26px;border:1px solid #d6dedf;border-radius:4px;padding:10px 16px;background:#f6f9fa;font-size:15px}.originals summary{font-weight:600;color:#216762;cursor:pointer}.sourceimg{width:100%;overflow:auto;margin:0 0 16px}.sourceimg img{display:block;width:100%;min-width:840px;background:white}h2#c4{border-color:#ab8045}
+@media(max-width:350px){nav div{font-size:12px;padding:0 8px;gap:3px}}
+</style><nav><div><a href="#c1"><em>01　</em>基本概念</a><a href="#c2"><em>02　</em>个人记忆</a><a href="#c3"><em>03　</em>组织记忆</a><a href="#c4"><em>04　</em>生产选型</a><a href="#c5">来源<em>与证据</em></a><span>技术调研　2026.12.28</span></div></nav><main><h1>agent 记忆的读写与选型（简版）</h1>
+<h2 id="c1">1 基本概念</h2>
+<p><strong>记忆是 agent 为后续决策保留的信息。</strong> 一次发布已确认开放 20% 的流量，下一阶段建议扩大至 80%。只记最后一个数字，就可能把建议当成执行结果。采集时应保留对话、工具回执和 trace 中的调用顺序。写入时可保存原文，也可对照已有事实决定增改、删除或跳过。后台再按需归纳经验。读取时按任务选取材料，行动前还要核对当前状态。<sup><a href="#s3" id="ref1" title="LangChain｜Memory overview">[3]</a></sup><sup><a href="#s4" id="ref2" title="Mem0 论文｜Chhikara 等，2025">[4]</a></sup></p>
+<p>短期记忆主要用于当前会话，长期记忆可跨会话复用。工作记忆维护待办和进度，可保存后恢复。按用途区分，情景记忆保留发布经过，语义记忆表达已确认的配置，程序记忆说明核验步骤。<sup><a href="#s1" id="ref3" title="CoALA｜Sumers 等，TMLR 2024">[1]</a></sup></p>
+<h2 id="c2">2 个人记忆</h2>
+<p>“这次改动前先给我看计划”是否也适用于另一个仓库，取决于原话和其他任务的证据。Codex CLI 0.180.0 启用本地记忆 v2 后，可从同一主目录下的不同仓库取材。新会话启动后，后台并行提取符合条件的历史会话摘要，写入 SQLite，再串行整合。提示词要求把一次性条件留在原任务中。后续任务先读总摘要，按需回查会话摘要。引用次数影响后续入选，更正可在下次整合时生效。会话落选不代表原文已删除。<sup><a href="#s44" id="ref4" title="OpenAI｜Codex memories">[44]</a></sup><sup><a href="#s50" id="ref5" title="Codex｜整合材料的选择">[50]</a></sup><sup><a href="#s53" id="ref6" title="Codex｜整合提示词">[53]</a></sup><sup><a href="#s54" id="ref7" title="Codex｜读取 v2 记忆">[54]</a></sup></p>
+<p><strong>仓库约定适合随项目维护，跨项目偏好需要更广的依据。</strong> Claude Code 在会话中写个人笔记，同仓库各工作树共用。启动时加载索引前 200 行或 25 KB，以先到者为准。专题按需读，清理会话后仍可直接修改笔记。ChatGPT 按设置利用对话、文件和已连接应用，后台综合多次对话，按问题选用背景。可见摘要未列出所有来源，删除聊天仍可能留下单独保存的记忆。<sup><a href="#s56" id="ref8" title="Anthropic｜Claude Code auto memory">[56]</a></sup><sup><a href="#s57" id="ref9" title="OpenAI｜ChatGPT memory and dreaming">[57]</a></sup><sup><a href="#s58" id="ref10" title="OpenAI｜Memory in ChatGPT">[58]</a></sup></p>
+<h2 id="c3">3 组织记忆</h2>
+<p><strong>多个 agent 接续服务并跨客户归纳经验，优先验证 AWS AgentCore Memory 的情景策略。</strong> 这项托管服务允许应用以人、agent 或系统为参与者。销售和客服共用客户标识，各自建立会话。<sup><a href="#s8" id="ref11" title="AWS｜Cross-agent semantic memory">[8]</a></sup><sup><a href="#s9" id="ref12" title="AWS AgentCore｜Memory terminology">[9]</a></sup></p>
+<p>需复盘时保存事件，再从对话或 JSON 异步提取。获授权的接班者须按记忆资源、参与者和原会话查回执。已有原始档案时可直接提交提取，整理好的经验也能批量写入。<sup><a href="#s12" id="ref13" title="AWS AgentCore｜Ingest content into long-term memory">[12]</a></sup><sup><a href="#s22" id="ref14" title="AWS AgentCore｜BatchCreateMemoryRecords">[22]</a></sup><sup><a href="#s74" id="ref15" title="AWS AgentCore｜ListEvents">[74]</a></sup></p>
+<p>AWS 按用途区分短期事件和长期记忆。事实、偏好和摘要可并行形成。对话中的用户和助手消息可用于提取事实及偏好，工具回执可用于评价一次处置。<sup><a href="#s7" id="ref16" title="AWS AgentCore｜Memory types">[7]</a></sup><sup><a href="#s15" id="ref17" title="AWS AgentCore｜Semantic memory strategy">[15]</a></sup><sup><a href="#s16" id="ref18" title="AWS AgentCore｜User preference memory strategy">[16]</a></sup><sup><a href="#s18" id="ref19" title="AWS AgentCore｜Episodic memory strategy">[18]</a></sup></p>
+<p>事实按完整命名空间归并，路径只按客户划分时可跨会话更新。情景策略从单次会话提取完整经历，再从多次经历归纳反思。反思可限于一位客户，也可扩大到同一资源、同一策略下的不同参与者。AWS 的 τ²-bench 抽样中，每题尝试 4 次，至少成功 3 次的题目占比在零售任务中以反思最高（55.7%），在航空任务中以具体经历最高（43%）。该实验未检验跨客户归纳的收益，企业应在同一模型和工单集上复测。<sup><a href="#s18" id="ref20" title="AWS AgentCore｜Episodic memory strategy">[18]</a></sup><sup><a href="#s19" id="ref21" title="AWS｜Build agents to learn from experiences">[19]</a></sup><sup><a href="#s33" id="ref22" title="AWS｜Namespace design patterns">[33]</a></sup></p>
+<p><strong>归纳范围与读权须分开。</strong> Strands 适配器可按配置并行检索多条路径，将结果加入当前消息。它使用递归查询，若反思在父路径，可能连同下级个案一起取回。只开放反思时，可将经历保存在子路径，精确查询仅存反思的父路径，用身份与访问管理服务或网关限制递归读权，并检查反思正文是否泄露个案细节。<sup><a href="#s18" id="ref23" title="AWS AgentCore｜Episodic memory strategy">[18]</a></sup><sup><a href="#s40" id="ref24" title="AWS AgentCore｜RetrieveMemoryRecords">[40]</a></sup><sup><a href="#s62" id="ref25" title="AWS｜Memory 细粒度权限">[62]</a></sup><sup><a href="#s64" id="ref26" title="AWS Python SDK｜Strands 会话适配器">[64]</a></sup></p>
+<p><strong>按项目归档并逐人授权，优先验证阿里云 PolarDB Context0。</strong> 会话保留近期上下文，长期记忆按提炼深度分层，从 L2 原文提取 L1 事实，再按组整理为 L0 实体卡和可选的事项。成员准则可跨组使用，也可生成画像。知识库另管文档。召回与装配按任务选择材料，启用后台整理后可复查冲突。托管群会话需显式开放只读知识检索，机器人入群不会自动归档全群历史。<sup><a href="#s24" id="ref27" title="阿里云 PolarDB｜什么是上下文服务（Context0）">[24]</a></sup><sup><a href="#s39" id="ref28" title="阿里云｜Context0 API 手册，2026-12-10">[39]</a></sup></p>
+<p>接入新版成员授权接口后，应用凭项目 A 的密钥保存群消息，标明发言人。A 分别向 B、C 授权。每份授权覆盖 A 的全部分组，成员用本人密钥每次查一组，只取已索引且可见的原文片段和有效事实。读者名单不同的项目应分设身份。个人记忆另查，项目查询不会更新接收者画像。若对话又被写入，撤权时还须检查后续生成的个人摘要。<sup><a href="#s6" id="ref29" title="阿里云 PolarDB｜Context0 项目群记忆接入最佳实践">[6]</a></sup><sup><a href="#s39" id="ref30" title="阿里云｜Context0 API 手册，2026-12-10">[39]</a></sup></p>
+<p>要推广做法，可把个人经验晋升为知识文档，原记忆保留，文档按目标库授权。按新版手册，工作台由来源成员发起，手动及定时候选都须目标库管理员审核。B、C 的读权不能代替 A 发起晋升。会话工具指定目标库时会请求自动审批，还要满足会话范围、写权限和部署策略。飞书、钉钉源端撤权不会自动收回已导入副本。<sup><a href="#s27" id="ref31" title="阿里云 PolarDB｜agent 操作指南">[27]</a></sup><sup><a href="#s39" id="ref32" title="阿里云｜Context0 API 手册，2026-12-10">[39]</a></sup><sup><a href="#s43" id="ref33" title="阿里云｜飞书与钉钉文档载入知识库">[43]</a></sup></p>
+<p><strong>复用对象决定授权方式。</strong> Graphiti 保留关系失效时间，便于核对历史，应用负责校验图分区读权。Zep Cloud 可分别查询用户图与共享图，再合并结果，归纳仍在各图内进行。Cognee Cloud 可由来源团队管理员或组织管理员决定向提问团队发布回答文档，无须开放源数据集。<sup><a href="#s67" id="ref34" title="Graphiti 1.0.1｜关系失效">[67]</a></sup><sup><a href="#s68" id="ref35" title="Zep Cloud v4｜Architecture patterns">[68]</a></sup><sup><a href="#s72" id="ref36" title="Cognee Cloud｜Memory permissions">[72]</a></sup></p>
+<h2 id="c4">4 生产选型</h2>
+<p>AWS 同账号同区域默认每秒可写 200 次事件、检索 30 次长期记忆，同一参与者同一会话每秒最多写 5 次含对话的事件。Context0 公测资料的写入延迟只计到请求返回。应分别压测大量独立会话与同一项目集中写入，测量从提交到原文、事实首次可查的时间。查询期间撤销 B 的权限，确认 B 从接口和缓存均取不到证据，C 仍可查到。<sup><a href="#s24" id="ref37" title="阿里云 PolarDB｜什么是上下文服务（Context0）">[24]</a></sup><sup><a href="#s29" id="ref38" title="AWS AgentCore｜Quotas for Amazon Bedrock AgentCore">[29]</a></sup><sup><a href="#s39" id="ref39" title="阿里云｜Context0 API 手册，2026-12-10">[39]</a></sup></p>
+<p>AWS 跨区温备由应用双写事件、复制长期变更，另存执行进度。Context0 需确认授权、原文、索引及原件的复制范围。两者都应演练切换和回切，按单号查回执再续办，核对中断时间、丢失量和重复操作次数。<sup><a href="#s24" id="ref40" title="阿里云 PolarDB｜什么是上下文服务（Context0）">[24]</a></sup><sup><a href="#s30" id="ref41" title="AWS AgentCore｜Replicating AgentCore Memory across Regions">[30]</a></sup></p>
+<h2 id="c5">来源与证据</h2>
 <p>核对日期为 2026 年 12 月 28 日。论文数据沿用所列版本，产品行为以相应接口和配置为限。</p>
 <ol class="sources">
 <li id="s1" value="1">
 <p><a href="https://arxiv.org/html/2309.02427v3#S4.SS1" rel="noopener" target="_blank">CoALA｜Sumers 等，TMLR 2024</a></p>
-<a href="#ref11" title="返回引用位置"> ↩1</a></li>
-<li id="s2" value="2">
-<p><a href="https://arxiv.org/html/2512.13564v2" rel="noopener" target="_blank">Memory in the Age of AI Agents｜Hu 等</a></p>
-<a href="#ref12" title="返回引用位置"> ↩1</a></li>
+<a href="#ref3" title="返回引用位置"> ↩1</a></li>
 <li id="s3" value="3">
 <p><a href="https://docs.langchain.com/oss/python/concepts/memory" rel="noopener" target="_blank">LangChain｜Memory overview</a></p>
-<a href="#ref5" title="返回引用位置"> ↩1</a><a href="#ref13" title="返回引用位置"> ↩2</a></li>
+<a href="#ref1" title="返回引用位置"> ↩1</a></li>
 <li id="s4" value="4">
 <p><a href="https://arxiv.org/pdf/2504.19413v1#page=4" rel="noopener" target="_blank">Mem0 论文｜Chhikara 等，2025</a></p>
-<a href="#ref6" title="返回引用位置"> ↩1</a></li>
+<a href="#ref2" title="返回引用位置"> ↩1</a></li>
 <li id="s6" value="6">
 <p><a href="https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory" rel="noopener" target="_blank">阿里云 PolarDB｜Context0 项目群记忆接入最佳实践</a></p>
-<a href="#ref1" title="返回引用位置"> ↩1</a><a href="#ref7" title="返回引用位置"> ↩2</a><a href="#ref26" title="返回引用位置"> ↩3</a><a href="#ref29" title="返回引用位置"> ↩4</a><a href="#ref36" title="返回引用位置"> ↩5</a></li>
+<a href="#ref29" title="返回引用位置"> ↩1</a></li>
 <li id="s7" value="7">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html" rel="noopener" target="_blank">AWS AgentCore｜Memory types</a></p>
 <a href="#ref16" title="返回引用位置"> ↩1</a></li>
 <li id="s8" value="8">
 <p><a href="https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/" rel="noopener" target="_blank">AWS｜Cross-agent semantic memory</a></p>
-<a href="#ref2" title="返回引用位置"> ↩1</a><a href="#ref17" title="返回引用位置"> ↩2</a></li>
+<a href="#ref11" title="返回引用位置"> ↩1</a></li>
 <li id="s9" value="9">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html" rel="noopener" target="_blank">AWS AgentCore｜Memory terminology</a></p>
-<a href="#ref8" title="返回引用位置"> ↩1</a></li>
-<li id="s11" value="11">
-<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-create-event.html" rel="noopener" target="_blank">AWS AgentCore｜Create an event</a></p>
-<a href="#ref18" title="返回引用位置"> ↩1</a></li>
+<a href="#ref12" title="返回引用位置"> ↩1</a></li>
 <li id="s12" value="12">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-ingest-data.html" rel="noopener" target="_blank">AWS AgentCore｜Ingest content into long-term memory</a></p>
-<a href="#ref19" title="返回引用位置"> ↩1</a></li>
-<li id="s14" value="14">
-<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-strategies.html" rel="noopener" target="_blank">AWS AgentCore｜Built-in strategies</a></p>
-<a href="#ref14" title="返回引用位置"> ↩1</a><a href="#ref21" title="返回引用位置"> ↩2</a></li>
+<a href="#ref13" title="返回引用位置"> ↩1</a></li>
+<li id="s15" value="15">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/semantic-memory-strategy.html" rel="noopener" target="_blank">AWS AgentCore｜Semantic memory strategy</a></p>
+<a href="#ref17" title="返回引用位置"> ↩1</a></li>
+<li id="s16" value="16">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-preference-memory-strategy.html" rel="noopener" target="_blank">AWS AgentCore｜User preference memory strategy</a></p>
+<a href="#ref18" title="返回引用位置"> ↩1</a></li>
 <li id="s18" value="18">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html" rel="noopener" target="_blank">AWS AgentCore｜Episodic memory strategy</a></p>
-<a href="#ref3" title="返回引用位置"> ↩1</a><a href="#ref22" title="返回引用位置"> ↩2</a><a href="#ref30" title="返回引用位置"> ↩3</a></li>
+<a href="#ref19" title="返回引用位置"> ↩1</a><a href="#ref20" title="返回引用位置"> ↩2</a><a href="#ref23" title="返回引用位置"> ↩3</a></li>
+<li id="s19" value="19">
+<p><a href="https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/" rel="noopener" target="_blank">AWS｜Build agents to learn from experiences</a></p>
+<a href="#ref21" title="返回引用位置"> ↩1</a></li>
 <li id="s22" value="22">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_BatchCreateMemoryRecords.html" rel="noopener" target="_blank">AWS AgentCore｜BatchCreateMemoryRecords</a></p>
-<a href="#ref20" title="返回引用位置"> ↩1</a></li>
-<li id="s23" value="23">
-<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html" rel="noopener" target="_blank">AWS Bedrock｜Knowledge Bases</a></p>
-<a href="#ref9" title="返回引用位置"> ↩1</a></li>
+<a href="#ref14" title="返回引用位置"> ↩1</a></li>
 <li id="s24" value="24">
 <p><a href="https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0" rel="noopener" target="_blank">阿里云 PolarDB｜什么是上下文服务（Context0）</a></p>
-<a href="#ref10" title="返回引用位置"> ↩1</a><a href="#ref24" title="返回引用位置"> ↩2</a><a href="#ref37" title="返回引用位置"> ↩3</a><a href="#ref39" title="返回引用位置"> ↩4</a></li>
-<li id="s25" value="25">
-<p><a href="https://help.aliyun.com/zh/polardb/polardb-for-xscale/context0-agent-memory" rel="noopener" target="_blank">阿里云 PolarDB｜Context0 长期记忆</a></p>
-<a href="#ref15" title="返回引用位置"> ↩1</a><a href="#ref27" title="返回引用位置"> ↩2</a></li>
-<li id="s26" value="26">
-<p><a href="https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-knowledge-promotion" rel="noopener" target="_blank">阿里云 PolarDB｜记忆晋升</a></p>
-<a href="#ref33" title="返回引用位置"> ↩1</a></li>
+<a href="#ref27" title="返回引用位置"> ↩1</a><a href="#ref37" title="返回引用位置"> ↩2</a><a href="#ref40" title="返回引用位置"> ↩3</a></li>
 <li id="s27" value="27">
 <p><a href="https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-operation-guide-from-the-first-conversation-to-advanced-features" rel="noopener" target="_blank">阿里云 PolarDB｜agent 操作指南</a></p>
-<a href="#ref35" title="返回引用位置"> ↩1</a></li>
-<li id="s28" value="28">
-<p><a href="https://help.aliyun.com/zh/polardb/polardb-for-xscale/permissions-and-access-control" rel="noopener" target="_blank">阿里云 PolarDB｜Context0 权限体系与访问控制</a></p>
 <a href="#ref31" title="返回引用位置"> ↩1</a></li>
 <li id="s29" value="29">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html" rel="noopener" target="_blank">AWS AgentCore｜Quotas for Amazon Bedrock AgentCore</a></p>
 <a href="#ref38" title="返回引用位置"> ↩1</a></li>
 <li id="s30" value="30">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/disaster-recovery-memory.html" rel="noopener" target="_blank">AWS AgentCore｜Replicating AgentCore Memory across Regions</a></p>
-<a href="#ref4" title="返回引用位置"> ↩1</a><a href="#ref40" title="返回引用位置"> ↩2</a></li>
+<a href="#ref41" title="返回引用位置"> ↩1</a></li>
+<li id="s33" value="33">
+<p><a href="https://aws.amazon.com/blogs/machine-learning/organizing-agents-memory-at-scale-namespace-design-patterns-in-agentcore-memory/" rel="noopener" target="_blank">AWS｜Namespace design patterns</a></p>
+<a href="#ref22" title="返回引用位置"> ↩1</a></li>
 <li id="s39" value="39">
 <p><a href="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf" rel="noopener" target="_blank">阿里云｜Context0 API 手册，2026-12-10</a></p>
-<a href="#ref25" title="返回引用位置"> ↩1</a><a href="#ref28" title="返回引用位置"> ↩2</a><a href="#ref34" title="返回引用位置"> ↩3</a></li>
+<a href="#ref28" title="返回引用位置"> ↩1</a><a href="#ref30" title="返回引用位置"> ↩2</a><a href="#ref32" title="返回引用位置"> ↩3</a><a href="#ref39" title="返回引用位置"> ↩4</a></li>
 <li id="s40" value="40">
 <p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_RetrieveMemoryRecords.html" rel="noopener" target="_blank">AWS AgentCore｜RetrieveMemoryRecords</a></p>
-<a href="#ref23" title="返回引用位置"> ↩1</a></li>
+<a href="#ref24" title="返回引用位置"> ↩1</a></li>
 <li id="s43" value="43">
 <p><a href="https://help.aliyun.com/zh/polardb/polardb-for-xscale/one-click-data-source-integration-import-feishu-and-dingtalk-documents-into-the-knowledge-base" rel="noopener" target="_blank">阿里云｜飞书与钉钉文档载入知识库</a></p>
-<a href="#ref32" title="返回引用位置"> ↩1</a></li>
+<a href="#ref33" title="返回引用位置"> ↩1</a></li>
+<li id="s44" value="44">
+<p><a href="https://learn.chatgpt.com/docs/customization/memories?surface=app" rel="noopener" target="_blank">OpenAI｜Codex memories</a></p>
+<a href="#ref4" title="返回引用位置"> ↩1</a></li>
+<li id="s50" value="50">
+<p><a href="https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/state/src/runtime/memories.rs#L457-L515" rel="noopener" target="_blank">Codex｜整合材料的选择</a></p>
+<a href="#ref5" title="返回引用位置"> ↩1</a></li>
+<li id="s53" value="53">
+<p><a href="https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/memories/write/templates/memories/consolidation_v2.md#L13-L52" rel="noopener" target="_blank">Codex｜整合提示词</a></p>
+<a href="#ref6" title="返回引用位置"> ↩1</a></li>
+<li id="s54" value="54">
+<p><a href="https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/ext/memories/templates/memories/read_path_v2.md#L1-L25" rel="noopener" target="_blank">Codex｜读取 v2 记忆</a></p>
+<a href="#ref7" title="返回引用位置"> ↩1</a></li>
+<li id="s56" value="56">
+<p><a href="https://code.claude.com/docs/en/memory#auto-memory" rel="noopener" target="_blank">Anthropic｜Claude Code auto memory</a></p>
+<a href="#ref8" title="返回引用位置"> ↩1</a></li>
+<li id="s57" value="57">
+<p><a href="https://openai.com/index/chatgpt-memory-dreaming/" rel="noopener" target="_blank">OpenAI｜ChatGPT memory and dreaming</a></p>
+<a href="#ref9" title="返回引用位置"> ↩1</a></li>
+<li id="s58" value="58">
+<p><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" rel="noopener" target="_blank">OpenAI｜Memory in ChatGPT</a></p>
+<a href="#ref10" title="返回引用位置"> ↩1</a></li>
+<li id="s62" value="62">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-fgac.html" rel="noopener" target="_blank">AWS｜Memory 细粒度权限</a></p>
+<a href="#ref25" title="返回引用位置"> ↩1</a></li>
+<li id="s64" value="64">
+<p><a href="https://github.com/aws/bedrock-agentcore-sdk-python/blob/be21280fdb41dca37b2e2f0bb22f4f71a91238a3/src/bedrock_agentcore/memory/integrations/strands/session_manager.py#L277-L945" rel="noopener" target="_blank">AWS Python SDK｜Strands 会话适配器</a></p>
+<a href="#ref26" title="返回引用位置"> ↩1</a></li>
+<li id="s67" value="67">
+<p><a href="https://github.com/getzep/graphiti/blob/v1.0.1/graphiti_core/utils/maintenance/edge_operations.py#L771-L841" rel="noopener" target="_blank">Graphiti 1.0.1｜关系失效</a></p>
+<a href="#ref34" title="返回引用位置"> ↩1</a></li>
+<li id="s68" value="68">
+<p><a href="https://help.getzep.com/v4/architecture-patterns" rel="noopener" target="_blank">Zep Cloud v4｜Architecture patterns</a></p>
+<a href="#ref35" title="返回引用位置"> ↩1</a></li>
+<li id="s72" value="72">
+<p><a href="https://docs.cognee.ai/cognee-cloud/functionality/memory-permissions" rel="noopener" target="_blank">Cognee Cloud｜Memory permissions</a></p>
+<a href="#ref36" title="返回引用位置"> ↩1</a></li>
+<li id="s74" value="74">
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListEvents.html" rel="noopener" target="_blank">AWS AgentCore｜ListEvents</a></p>
+<a href="#ref15" title="返回引用位置"> ↩1</a></li>
 </ol>
 </main><script>const sec=[...document.querySelectorAll('h2')],nav=[...document.querySelectorAll('nav a')]; function mark(){let k=0;sec.forEach((v,i)=>{if(v.getBoundingClientRect().top<119)k=i});nav.forEach((v,i)=>v.classList.toggle('active',i===k))}mark();addEventListener('scroll',mark,{passive:true})</script></html>
