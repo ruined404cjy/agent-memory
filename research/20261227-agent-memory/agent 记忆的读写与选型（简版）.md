@@ -26,39 +26,51 @@
 
 ### 分层依据与层数
 
-沿内容的派生关系计层，各层可以分别维护和查询。只保留一种可查内容时称为不分层。并列的功能模块不增加层数。
+请求、回执和排查经过分散在几次会话中。沿内容的派生关系计层，每层都能单独维护和查询，并列的功能模块不增加层数。
 
-1. **不分层。** OpenAI Agents SDK 的 `SQLiteSession` 和 LlamaIndex 的 `SimpleChatStore` 分别按会话标识和应用指定的键续读有序消息。接续原话只需维护一份历史，查确认值还要从中找出回执。[〔35〕](https://openai.github.io/openai-agents-python/sessions/)[〔43〕](https://developers.llamaindex.ai/python/framework/module_guides/storing/chat_stores/)
-2. **两层。** AgentCore 和 Google Memory Bank 都可从会话事件直接提炼长期事实，便于反复查询。前者启用语义策略后由新事件触发后台处理，只从用户和助手消息提炼，工具回执须另查。后者由应用按轮或在会话结束时发起生成。[〔27〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html)[〔28〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-saving-and-retrieving-insights.html)[〔36〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/semantic-memory-strategy.html)[〔44〕](https://docs.cloud.google.com/gemini/platform/scale/memory-bank)
-3. **三层。** 线索分散时，MemoryOS 和 EverMemOS 两个论文原型都增设主题层。MemoryOS 在队列满时把早期对话归入主题，热度达标后提炼长期知识。论文图 2b 固定 GPT-4o-mini，移除整个中期记忆模块后，LoCoMo 多跳题的答案 F1（综合精确率与召回率）从 41.15 降至 12.12。该模块参与归组、检索和长期知识提炼，无法单独估算增加一层的收益。低热度主题可能被淘汰，必要回执宜另存。EverMemOS 在话题切换时形成经历，归入场景后按摘要更新画像。查询时可按场景找回相关经历。[〔32〕](https://aclanthology.org/2025.emnlp-main.1318.pdf)[〔45〕](https://aclanthology.org/2026.acl-long.2125.pdf)
+1. **不分层。** OpenAI Agents SDK 和 LlamaIndex 可按会话或指定标识续读原话。复盘时可核对原意，查确认值还要找到相应会话和回执。[〔35〕](https://openai.github.io/openai-agents-python/sessions/)[〔43〕](https://developers.llamaindex.ai/python/framework/module_guides/storing/chat_stores/)
+2. **两层。** 从会话提炼事实后可直接查到 20%，生成前可能仍查到 5%。AgentCore 启用语义策略后由新事件触发后台提炼，只处理用户和助手消息，单独的工具回执须另查。Google Memory Bank 由应用按轮或在会话结束时发起提炼。[〔27〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html)[〔28〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-saving-and-retrieving-insights.html)[〔36〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/semantic-memory-strategy.html)[〔44〕](https://docs.cloud.google.com/gemini/platform/scale/memory-bank)
+3. **三层。** MemoryOS 论文原型在队列满时把早期对话归入主题，从高热度主题提炼知识，容量不足时淘汰低热度主题。EverMemOS 论文原型在话题切换时形成经历，归入场景后按摘要更新画像。按主题查询可串联线索，归错主题或淘汰后可能漏查，重要回执宜另存。[〔32〕](https://aclanthology.org/2025.emnlp-main.1318.pdf)[〔45〕](https://aclanthology.org/2026.acl-long.2125.pdf)
 
-Mem0 Platform 默认提炼并查询事实，这条路径不分层。设为 `infer=false` 可改存原始消息，单次写入不会因此同时生成原文和事实两份记忆。申请启用画像测试功能后，系统从记忆异步生成画像，应用可分别查询事实和读取画像，按此路径计两层。[〔4〕](https://docs.mem0.ai/core-concepts/how-it-works)[〔5〕](https://docs.mem0.ai/api-reference/memory/add-memories)[〔46〕](https://docs.mem0.ai/platform/features/user-profiles)
+MemoryOS 论文固定 GPT-4o-mini，移除整个中期模块后，LoCoMo 多跳题的答案 F1（综合精确率与召回率）从 41.15 降至 12.12。模块同时参与归组、检索和提炼，无法单独估算增加一层的收益。[〔32〕](https://aclanthology.org/2025.emnlp-main.1318.pdf)
 
-### 内容的分类与维护
+Mem0 托管版默认提炼事实，关闭推断（`infer=false`）可改存用户和助手的消息文本。单用其中一路只查一层，无法据此回放完整 trace。另开 Dream 归纳功能可定期从合格记忆提炼规律。申请启用画像测试功能后，可异步生成画像并单独读取。规律和画像可并存，都从事实派生时合计仍为两层。[〔4〕](https://docs.mem0.ai/core-concepts/how-it-works)[〔5〕](https://docs.mem0.ai/api-reference/memory/add-memories)[〔46〕](https://docs.mem0.ai/platform/features/user-profiles)[〔48〕](https://docs.mem0.ai/platform/features/dream)[〔52〕](https://docs.mem0.ai/platform/features/direct-import)
 
-核验流程变化时，Claude Code 可按专题笔记定位规则，Mem0 Platform 可按标签筛选条目。分类维护简单，更正时要找全相关条目。若需保留旧操作经过、单独修订现行流程，MIRIX 论文原型用六个组件分管情景、语义、程序等记忆，检索时合用，跨组件引用仍需同步核对。[〔8〕](https://code.claude.com/docs/en/memory)[〔33〕](https://arxiv.org/html/2507.07957v1)[〔47〕](https://docs.mem0.ai/platform/features/custom-categories)
+### 核验流程的单独修订
 
-### 冲突事实的更正
+若将“直接重试”改为“先查原单”，Claude Code 可按专题笔记查找，Mem0 托管版可按标签筛选。无需另设模块，但分散的旧步骤仍要逐处改，换标签不会改写内容。MIRIX 论文原型用六个组件分管情景、语义、程序等记忆，可只改程序记忆，保留上次重试的经过。其他组件引用的旧步骤仍须核查。[〔8〕](https://code.claude.com/docs/en/memory)[〔33〕](https://arxiv.org/html/2507.07957v1)[〔47〕](https://docs.mem0.ai/platform/features/custom-categories)
 
-Google Memory Bank 和启用语义策略的 AgentCore在生成时自动整合新旧事实，减少逐条修改的工作。测试与生产应分开管理，以免测试值覆盖生产值。Mem0 Platform 默认提炼、去重后追加，不同陈述可以并存。应用须核对项目、环境和发布单号，按记忆标识更正，并保留原回执。[〔4〕](https://docs.mem0.ai/core-concepts/how-it-works)[〔26〕](https://docs.cloud.google.com/gemini/platform/scale/memory-bank/generate-memories)[〔36〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/semantic-memory-strategy.html)
+### 确认新值后的旧值处理
+
+生产流量从 5% 调至 20%，回执已核实。再查现值时，旧值有三种去向。
+
+1. **两值并存。** Letta 追加归档片段，LangGraph Store 逐次用新键写入，便于复查，须自行判定现值。[〔55〕](https://docs.letta.com/v1-sdk/memory/archival-memory)[〔56〕](https://docs.langchain.com/oss/javascript/langgraph/stores)
+2. **采信新值后改为 20%。** Google Memory Bank 和 AgentCore 语义策略可整合同一事实，省去反复判读，须防测试值覆盖生产值。[〔26〕](https://docs.cloud.google.com/gemini/platform/scale/memory-bank/generate-memories)[〔36〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/semantic-memory-strategy.html)[〔57〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-system-prompt.html)
+3. **5% 失效，20% 有效。** Mem0 托管版的 Dream 自动识别替代关系，默认搜索排除被替代项。Zep 可结束旧关系的有效期。两者都便于追溯，须核实失效标记是否正确。[〔11〕](https://arxiv.org/html/2501.13956v1)[〔29〕](https://help.getzep.com/searching-the-graph)[〔48〕](https://docs.mem0.ai/platform/features/dream)[〔49〕](https://docs.mem0.ai/changelog/platform)
+
+Mem0 开源版（OSS）Python v2.2.1 的普通写入经提炼、去重后追加，修改原条目须由应用按标识显式更新。2025 年论文中由模型决定增删改的算法与该版本不同。[〔6〕](https://arxiv.org/pdf/2504.19413v1#page=4)[〔53〕](https://docs.mem0.ai/platform/platform-vs-oss)[〔54〕](https://github.com/mem0ai/mem0/blob/v2.2.1/mem0/memory/main.py)
 
 ### 迟到回执与历史回查
 
-假设周四 10 时，生产流量从 5% 调至 20%，agent 到 12 时才收到成功回执并更新记忆。偶尔复盘可查原文。要核对 11 时的状态，Mem0 关闭推断后可查原始消息，OpenAI Agents SDK 可续读会话。读到 11 时只能确认上次为 5%，还须读到 12 时的回执才能查明变更何时生效。[〔5〕](https://docs.mem0.ai/api-reference/memory/add-memories)[〔35〕](https://openai.github.io/openai-agents-python/sessions/)
+若周四 10 时变更生效，12 时才收到回执并更新记忆，复盘 11 时的决策就要区分实际值与当时已知值。
 
-频繁复盘时，Zep 可按两组时间直接查历史版本。按有效时间查，11 时实际已生效的是 20%。按系统时间查，11 时已知的最后确认值仍是 5%。这需要维护两组时间，推断出的生效时间还须核对回执。[〔11〕](https://arxiv.org/html/2501.13956v1)[〔29〕](https://help.getzep.com/searching-the-graph)
+1. **查原话。** OpenAI Agents SDK 和 LlamaIndex 可核对原意。读到 11 时只知上次为 5%，还须翻查 12 时的回执才能确定生效时间。[〔35〕](https://openai.github.io/openai-agents-python/sessions/)[〔43〕](https://developers.llamaindex.ai/python/framework/module_guides/storing/chat_stores/)
+2. **查修订或替代项。** Google Memory Bank 可查修订快照，Mem0 托管版可在搜索中纳入被替代项。两者都能追查 5% 改为 20% 的记录。仅凭修订时间或事件时间排序仍无法确定 11 时的实际值。[〔49〕](https://docs.mem0.ai/changelog/platform)[〔51〕](https://docs.mem0.ai/platform/features/temporal-reasoning)[〔58〕](https://docs.cloud.google.com/gemini/platform/scale/memory-bank/revisions)
+3. **按两组时间查。** Zep 按有效期查得 11 时已生效的 20%，按系统获知时间查得当时已知的 5%。频繁复盘可直接查询，须维护两组时间并核实推断出的生效时间。[〔11〕](https://arxiv.org/html/2501.13956v1)[〔29〕](https://help.getzep.com/searching-the-graph)
 
-### 到期后的保留
+### 临时说明的保留与清理
 
-Google Memory Bank、LangGraph Store 和 Mem0 Platform 默认均可长期保留记忆。为临时偏好设定期限后，Google Memory Bank 到期即停止检索，随后删除。LangGraph Store 按周期清除过期条目。Mem0 Platform 的常规搜索和列表跳过到期条目，偶尔复核时仍可按标识取回，彻底移除须另行删除。复盘所需回执宜单独留存。[〔10〕](https://docs.mem0.ai/platform/features/memory-expiration)[〔30〕](https://docs.cloud.google.com/gemini/platform/scale/memory-bank/setup)[〔37〕](https://docs.langchain.com/langsmith/cli)
+同一条临时说明存放 30 天，期间未读。假定设有期限的方案均已过期。
+
+1. OpenClaw 在混合检索中将带日期的笔记权重减半，可减少干扰，仍可命中并读取原文。[〔59〕](https://docs.openclaw.ai/concepts/memory-search)
+2. Mem0 托管版到期后默认从搜索和列表隐藏，仍可按标识复查。可选的检索衰减只调整得分。[〔10〕](https://docs.mem0.ai/platform/features/memory-expiration)[〔50〕](https://docs.mem0.ai/platform/features/memory-decay)
+3. 设定期限后，Google Memory Bank 到期停止检索并删除，LangGraph Store 还要配置清扫周期。为避免复查时默认续期，可关闭读取续期再测。清除后不可读，保留期有上限时须验证删除时间。[〔30〕](https://docs.cloud.google.com/gemini/platform/scale/memory-bank/setup)[〔37〕](https://docs.langchain.com/langsmith/cli)
 
 ### 规则加载与经验检索
 
-编程时，Claude Code 和 GitHub Copilot 可加载仓库通用规则，涉及特定文件时再加载路径规则。必读项不依赖问法，但会持续占用上下文。[〔8〕](https://code.claude.com/docs/en/memory)[〔38〕](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide)
+改发布脚本时，即使只提到报错，Claude Code 和 GitHub Copilot 仍可按仓库或路径加载核验规则，代价是占用上下文。Mem0 和 Zep 可按报错检索经历，减少无关输入，但换种问法可能漏查。加载和检索可以合用。[〔4〕](https://docs.mem0.ai/core-concepts/how-it-works)[〔8〕](https://code.claude.com/docs/en/memory)[〔29〕](https://help.getzep.com/searching-the-graph)[〔38〕](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide)
 
-偶尔查阅的排错经验可通过 Mem0 或 Zep 按问题检索，减少无关输入。若换种问法就容易漏查，可给原话补充检索线索。[〔4〕](https://docs.mem0.ai/core-concepts/how-it-works)[〔29〕](https://help.getzep.com/searching-the-graph)
-
-LongMemEval-M 独立实验未评测 Mem0 或 Zep 的产品接口。研究在 500 道题上用 Stella V5 1.5B 检索，始终取前十项，每项返回一轮对话原文。检索键从用户原话改为原话加抽取的事实，前十条证据召回率从 69.2% 升至 78.4%。仅用事实替换原话时降至 65.4%。这组结果支持保留原话并试验扩充检索键，具体应用还要衡量抽取开销。[〔12〕](https://arxiv.org/html/2410.10813v2)
+LongMemEval-M 独立实验用 Stella V5 1.5B 检索 500 道题的证据，固定返回前十轮对话原文。检索键仅用事实、仅用原话、原话加事实时，证据召回率分别为 65.4%、69.2%、78.4%。漏检时可试用原话加事实，并核算抽取开销。该实验未评测 Mem0 或 Zep。[〔12〕](https://arxiv.org/html/2410.10813v2)
 
 ## 三、组织记忆的发布与复用
 
@@ -66,43 +78,59 @@ LongMemEval-M 独立实验未评测 Mem0 或 Zep 的产品接口。研究在 500
 
 ### 项目材料与规则发布
 
-**回执的收录。** ChatGPT 共享项目和 Claude 经典项目的编辑者可只上传最终回执，遗漏要由成员补齐。若还需保留前后讨论，应用可按 Context0 的接入方案，以获授权的项目身份同步选定群的消息，区分提议值与确认值。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)[〔39〕](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)[〔40〕](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
+**共享端的取材时机。** 讨论中已有成功回执和首次失败的原因，个人库尚未更新，也无人提名。
 
-**内容的归属。** GitHub Copilot 在形成记忆时区分仓库事实与用户偏好，OpenCastle 在提名时按已有标记筛选项目笔记。这样可把核验流程交给项目，把阅读偏好留给本人。若两边都需要完整讨论，AgentArts 可让项目策略和项目内成员策略分别提炼同一批消息。两边可能重复处理，未必都产生记忆或同时生效。[〔14〕](https://support.huaweicloud.com/highcode-agentarts/agentarts_10_143.html)[〔15〕](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)[〔31〕](https://www.opencastle.dev/docs/teams/)
+1. Context0 和 AgentArts 已可从获准的群消息或会话取材，可提前准备交接，须排除私密内容。成员何时能查到还须另测。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔14〕](https://support.huaweicloud.com/highcode-agentarts/agentarts_10_143.html)
+2. ShareMem 论文原型只读个人库采纳的增删改，可减少重复提炼。若只采纳成功结果，共享端就看不到失败经过。[〔16〕](https://arxiv.org/html/2609.32511v1)
+3. OpenCastle 可在会话结束时自动提名，也可手动提名。失败教训能单独提交评审，未提名的经验暂不共享。[〔31〕](https://www.opencastle.dev/docs/teams/)
 
-**直接读会话。** Context0 和 AgentArts 可直接从群消息或会话提炼项目事实，便于尽早交接，须先排除私密内容。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔14〕](https://support.huaweicloud.com/highcode-agentarts/agentarts_10_143.html)
+ShareMem 在 MemoryCode 三个子集内固定 Qwen 3.6-27B、对话、题目、本人编程要求和每次 5 条的检索上限。共享模块从读会话改为读已采纳的变更，个人与共享建库合计从约 743 万降至 376 万 token，约少 49%。两种方案分别建库，三个子集等权计算的编程要求符合度均分从 65.62 升至 69.32。仍须另查遗漏的经历。节省量取决于采纳比例，未计人工评审。[〔16〕](https://arxiv.org/html/2609.32511v1)
 
-**先筛选再共享。** OpenCastle 可从本机项目笔记提名，ShareMem 论文原型只处理个人库采纳的变更，可能漏掉未入选的做法。ShareMem 在 MemoryCode 三个子集内固定 Qwen 3.6-27B、对话、题目、本人编程要求和每次最多 5 条的检索上限。共享模块从直接读会话改为读已采纳的变更后，个人与共享建库总用量从约 743 万降至 376 万 token，约少 49%。两种方案分别建库，按对话和子集逐级等权平均，代码满足要求的百分制得分从 65.62 升至 69.32。节省量取决于变更采纳比例，未计人工评审。[〔16〕](https://arxiv.org/html/2609.32511v1)[〔31〕](https://www.opencastle.dev/docs/teams/)
+**个人偏好与项目规则的归属。** 同一段话既说“我希望先看摘要”，又要求“发布前先查系统”。GitHub Copilot 写入时区分归属，OpenCastle 提名时筛选项目笔记。偏好归本人，核验规则归项目，错标仍可能误传。[〔15〕](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)[〔31〕](https://www.opencastle.dev/docs/teams/)
 
-**发布条件。** 已审定的规则可由 ChatGPT 编辑者直接写入共享项目指令，或由管理员通过 Claude Code 下发至受管设备，须写清适用环境。OpenCastle 可在 Claude Code 会话结束时自动提名，也可由成员手动提名。团队能在评审时剔除分支专用命令，经验要等合并后才在仓库共享。[〔8〕](https://code.claude.com/docs/en/memory)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)[〔31〕](https://www.opencastle.dev/docs/teams/)
+按归属分配可与双策略提炼并用。AgentArts 的项目和成员策略可分别读完整讨论，提炼后再限制共享。两边可能重复处理，各自写入不同记忆，也可能只更新一边。若要求同时生效，须另行协调提交。[〔14〕](https://support.huaweicloud.com/highcode-agentarts/agentarts_10_143.html)
+
+**规则生效的时点。** 一条核验规则附有分支专用命令。ChatGPT 编辑者修改项目指令或 Claude Code 管理员下发设备指令后，其他成员下次加载即可采用，适合已审定的规则，发布前须限定分支。OpenCastle 要等提名经评审合并后才共享，可剔除专用命令，等待期间其他成员仍用原规则。[〔8〕](https://code.claude.com/docs/en/memory)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)[〔31〕](https://www.opencastle.dev/docs/teams/)
 
 ### 经验归纳与复用范围
 
-**相似经历的归纳。** AgentCore 逐轮判断目标是否完成或交互是否结束，在一次会话内划出经历。新经历形成后，系统在同一参与者或同一策略内查找意图相近的成功经历，归纳做法。参与者也可能是 agent，扩大范围未必实际用到多人的经验。[〔17〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html)[〔18〕](https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/)[〔22〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html)
+**失败教训能否入选。** 多次发布中，有的查单后成功，有的以失败告终。AgentCore 逐轮判断目标是否完成或交互是否结束，在一次会话内划出经历。随后限定同一参与者或同一策略，跨会话查找意图相近的成功经历，便于归纳有效步骤。单独失败的经历不在这批样本中。参与者也可能是 agent，跨参与者未必涉及多人。[〔17〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html)[〔18〕](https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/)[〔22〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html)
 
-AWS 在 τ²-bench 固定 Claude 3.7，比较读取具体经历与读取归纳建议的效果。改读建议后，四次尝试中至少成功三次的任务占比在零售场景从 43.4% 升至 55.7%，在航空场景从 43% 降至 41%。流程严格时，宜保留具体步骤。这项实验没有比较归纳时机。[〔18〕](https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/)
+ShareMem 可据个人库采纳的变更修订共享步骤，OpenCastle 维护者可把反复提名的做法并入团队技能。两者都能纳入已总结的失败教训，但未入选的原因仍须查原始材料。[〔16〕](https://arxiv.org/html/2609.32511v1)[〔31〕](https://www.opencastle.dev/docs/teams/)
 
-**入选条目的归纳。** OpenCastle 维护者可把反复提名的做法并入团队技能。ShareMem 在个人库采纳变更后查找相近的共享经验，按需修订步骤。只看入选条目可能遗漏失败经过。[〔16〕](https://arxiv.org/html/2609.32511v1)[〔31〕](https://www.opencastle.dev/docs/teams/)
+AWS 在 τ²-bench 固定 Claude 3.7，比较读取具体经历与读取归纳建议的效果。改读建议后，四次尝试中至少成功三次的任务占比在零售场景从 43.4% 升至 55.7%，在航空场景从 43% 降至 41%。读取方式须在目标流程中验证。实验没有比较归纳时机或失败经历的筛选方式。[〔18〕](https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/)
 
-**复盘依据。** ChatGPT 可查共享项目聊天，Context0 可查已同步的群消息。若讨论记录了调流原因，可对照回执核实谁批准了变更。Claude 经典项目共享知识库时，成员聊天仍默认私有。只上传回执可核实结果为 20%，解释原因还须补入获准的决策记录。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)[〔39〕](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)
+**复盘能查到的依据。** 回执只写结果为 20%，原因只见于讨论。ChatGPT 共享项目可同时收录回执和项目聊天，Context0 可查获准同步的群消息。成员能对照讨论查明原因，仍须核实谁作了决定。Claude 经典项目的成员聊天默认私有。只上传回执可限制公开内容，同事只能确认结果，复盘时要补交决策记录。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)[〔39〕](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)[〔40〕](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
 
-**读取授权。** ChatGPT 和 Claude 经典项目可将查看与编辑权限分开，便于多人查阅、少数人维护。Context0 按来源身份授权，覆盖该身份下各组。读者不同宜分设身份，撤权可阻止后续查询，应用还须停用已取回的材料。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)[〔39〕](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)
+**只向生产组开放回执。** ChatGPT 和 Claude 经典项目可单建项目，授予生产组查看权，改指令还需编辑权，撤权须检查群组授权。Context0 对来源身份的授权覆盖该身份下全部分组，便于统一管理。若生产组和测试组须分别撤权，应分设来源身份，查询时筛选组名无法隔离权限。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)[〔39〕](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)
 
-**跨仓库复用。** OpenCastle 可由多个仓库引入共同基线，须处理版本冲突。Claude Code 可统一下发核验流程，须限定适用环境。GitHub Copilot 的仓库事实限原仓库使用，派生仓库需重新核实专用命令。共用核验流程的成员仍须另获授权才能查看项目回执。[〔8〕](https://code.claude.com/docs/en/memory)[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔15〕](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)[〔31〕](https://www.opencastle.dev/docs/teams/)
+**核验规则的分发范围。** 同一受管设备上，规则源自仓库 A，只有 A、B 引入共同基线。
+
+1. GitHub Copilot 的仓库事实只供 A 使用，可防止专用命令误传，其他仓库须另行配置。[〔15〕](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)
+2. OpenCastle 的基线指令供 A、B 使用，便于分批采用，C 须另行引入。[〔31〕](https://www.opencastle.dev/docs/teams/)
+3. Claude Code 和 Windsurf 企业版的设备指令可覆盖 A、B、C，便于统一部署，专用步骤须限定条件。收到规则不代表有权查 A 的回执。[〔8〕](https://code.claude.com/docs/en/memory)[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔60〕](https://docs.devin.ai/windsurf/plugins/cascade/memories)
 
 ### 当次调用与后续更正
 
-**当次合用。** 采用 Context0 时，应用分别查询本人偏好和项目回执，当次合用，便于分开核对权限。ShareMem 让个人与共享经验共用检索名额，共享条目可能挤掉个人经验。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔16〕](https://arxiv.org/html/2609.32511v1)
+**先确定可用来源，再分配检索名额。** 同一网站的七条操作经验中，项目外有两条个人经验，项目内有五条。按相关度从高到低依次为个人甲、项目 1 至 5、个人乙。以下假设应用最多取五条，未对产品做同题实测。
 
-**共享经验的适用条件。** ShareMem 表 12 用 Qwen 3.6-27B 评测分给 20 名模拟用户的 Mind2Web 网页任务。每组固定任务分配，每次最多取 5 条经验。本人没有同站经验时，开放共享后步骤成功率从 43.06% 升至 47.16%。另一组有 98.81% 的任务已有同站经验，成功率从 44.61% 降至 44.48%。每轮评测 252 项任务，每步须选对页面元素和动作，先按任务等权平均，再取三轮均值。各组分别建库，只能在组内比较开放共享前后的结果。[〔16〕](https://arxiv.org/html/2609.32511v1)
+1. 允许合用时，应用可用 Context0 或 Zep 分别查询两类来源。为个人预留两条可让甲、乙和项目 1 至 3 入选。这样能保留乙，但要分别查询，且比合排少取项目 4。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔29〕](https://help.getzep.com/searching-the-graph)
+2. 同样允许合用时，ShareMem 在同站经验中按相关度合排，甲和项目 1 至 4 入选。名额随排名变化，乙落选。[〔16〕](https://arxiv.org/html/2609.32511v1)
+3. ChatGPT 共享项目排除项目外个人记忆，只有项目 1 至 5 符合来源条件。回答依据限于项目，必要偏好须在项目内重述。[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-**合用时的排序。** ShareMem 论文表 10 在 Mind2Web 中选取本人没有同站经验的一组，固定经验库、任务和 5 条上限，两种排序都可用个人与共享经验。相似度混排改为同站优先后，步骤成功率在 Qwen 上从 46.22% 升至 47.16%，在 Gemma 4-26B 上从 43.33% 降至 43.13%。表 10 和表 12 共用 Qwen 的 47.16%，开放共享和改变排序的差值不能相加。编程团队宜在目标模型上另测同仓库优先的效果。[〔16〕](https://arxiv.org/html/2609.32511v1)
+当次合用不代表自动回写个人长期记忆。离开 ChatGPT 共享项目时，成员可主动将自己的聊天复制到新私有项目。原件更正或撤回后，还须另查副本。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔16〕](https://arxiv.org/html/2609.32511v1)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-**项目内隔离。** ChatGPT 共享项目隔离项目外的个人记忆，必要的偏好须在项目内说明。成员离开时可主动将自己的聊天复制到新私有项目。当次合用和主动复制都不足以证明项目规则会自动回写个人长期记忆。另存副本时宜记录来源和版本，便于日后更正或撤回。[〔13〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔16〕](https://arxiv.org/html/2609.32511v1)[〔20〕](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+**共享的效果。** ShareMem 论文表 12 用 Qwen 3.6-27B 评测 Mind2Web 网页任务。每组固定任务分配，每次最多取 5 条。每轮 252 项任务，每步须选对元素和动作，先按任务等权平均，再取三个随机种子的均值。本人无同站经验时，开放共享后步骤成功率从 43.06% 升至 47.16%。另一组有 98.81% 的任务已有同站经验，成功率从 44.61% 降至 44.48%。各组分别建库，宜优先验证共享能否补足缺少的经验。[〔16〕](https://arxiv.org/html/2609.32511v1)
 
-**复核时机。** OpenCastle 可集中排查引用文件已变的经验，AgentCore 可推送长期记忆变更通知，维护者仍须自行更正副本。分支频繁变化时，GitHub Copilot 在准备采用仓库事实时按当前分支核对代码引用，仍可能漏判。[〔15〕](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)[〔21〕](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)[〔31〕](https://www.opencastle.dev/docs/teams/)[〔34〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)
+**排序的效果。** 表 10 沿用本人无同站经验的一组，两边均开放共享，固定经验库、任务和 5 条上限。相似度混排改为同站优先后，Qwen 从 46.22% 升至 47.16%，Gemma 4-26B 从 43.33% 降至 43.13%。两项对照共用 Qwen 的 47.16%，4.10 和 0.94 个百分点不能相加。实验未比较预留名额和合排。[〔16〕](https://arxiv.org/html/2609.32511v1)
 
-**撤回范围。** Zep v4 和 Hindsight 可随来源清理派生记忆。前者保留仍受其他事件支持的节点和关系，后者随文档删除从中提取的记忆。两者都需另查导出的副本。AgentCore 则分开清理，删除短期事件后仍保留长期记忆。若需一并撤回，须按来源另行删除。[〔19〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-delete-event.html)[〔34〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)[〔41〕](https://help.getzep.com/v4/deleting-data-from-the-graph)[〔42〕](https://hindsight.ai/oss/developer/api/documents)
+**旧指令的复核时机。** 发布脚本已改，记忆仍保留旧命令。
+
+1. AgentCore 的长期记忆通知和 Mem0 托管版的事件通知（Webhooks）可供副本维护者订阅。单改脚本不会触发这些通知。记忆更正后，接收方仍须定位并更新副本。[〔34〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)[〔61〕](https://docs.mem0.ai/platform/features/webhooks)
+2. 运行 OpenCastle 的 `doctor` 可集中发现引用文件有变，便于提前排查。维护者还须判断旧命令是否失效。[〔31〕](https://www.opencastle.dev/docs/teams/)
+3. GitHub Copilot 准备采用仓库事实时才核对当前分支的代码引用。这样省去遍查各分支的成本，未用到的旧指令仍可能留在库中。[〔15〕](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)[〔21〕](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)
+
+**删除唯一来源后的结果。** Zep v4 会清理失去唯一依据的关系，Hindsight 会删除从该文档提取的记忆，减少遗漏。若另有事件支持同一事实，Zep 会保留相应关系。共享摘要和外部副本仍须另查。AgentCore 删除短期事件后保留长期记忆，便于单独设定保留期。若需同步撤回，须另行删除。[〔19〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-delete-event.html)[〔34〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)[〔41〕](https://help.getzep.com/v4/deleting-data-from-the-graph)[〔42〕](https://hindsight.ai/oss/developer/api/documents)
 
 高可用生产环境应保留独立核验途径。记忆服务不可用时，按发布单号查询发布系统。若仍无法核实状态或操作权限，应暂停变更并转人工复核。
 
@@ -199,3 +227,31 @@ AWS 在 τ²-bench 固定 Claude 3.7，比较读取具体经历与读取归纳�
 〔46〕 [Mem0 Platform｜User Profiles](https://docs.mem0.ai/platform/features/user-profiles)
 
 〔47〕 [Mem0 Platform｜Custom Categories](https://docs.mem0.ai/platform/features/custom-categories)
+
+〔48〕 [Mem0 Platform｜Dream](https://docs.mem0.ai/platform/features/dream)
+
+〔49〕 [Mem0 Platform｜Changelog](https://docs.mem0.ai/changelog/platform)
+
+〔50〕 [Mem0 Platform｜Memory decay](https://docs.mem0.ai/platform/features/memory-decay)
+
+〔51〕 [Mem0 Platform｜Temporal reasoning](https://docs.mem0.ai/platform/features/temporal-reasoning)
+
+〔52〕 [Mem0 Platform｜Direct import](https://docs.mem0.ai/platform/features/direct-import)
+
+〔53〕 [Mem0｜Platform vs OSS](https://docs.mem0.ai/platform/platform-vs-oss)
+
+〔54〕 [Mem0 OSS｜v2.2.1 Memory.add](https://github.com/mem0ai/mem0/blob/v2.2.1/mem0/memory/main.py)
+
+〔55〕 [Letta｜Archival memory](https://docs.letta.com/v1-sdk/memory/archival-memory)
+
+〔56〕 [LangGraph｜Stores](https://docs.langchain.com/oss/javascript/langgraph/stores)
+
+〔57〕 [AWS AgentCore｜Semantic strategy prompts](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-system-prompt.html)
+
+〔58〕 [Google Cloud｜Memory revisions](https://docs.cloud.google.com/gemini/platform/scale/memory-bank/revisions)
+
+〔59〕 [OpenClaw｜Memory search](https://docs.openclaw.ai/concepts/memory-search)
+
+〔60〕 [Windsurf｜Cascade memories and rules](https://docs.devin.ai/windsurf/plugins/cascade/memories)
+
+〔61〕 [Mem0 Platform｜Webhooks](https://docs.mem0.ai/platform/features/webhooks)
