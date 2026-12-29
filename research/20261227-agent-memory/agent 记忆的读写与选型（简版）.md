@@ -8,13 +8,15 @@
 
 ## 2 个人记忆
 
-“这次改动前先给我看计划”是否也适用于另一个仓库，取决于原话和其他任务的证据。Codex CLI 0.180.0 启用本地记忆 v2 后，可从同一主目录下的不同仓库取材。新会话启动后，后台并行提取符合条件的历史会话摘要，写入 SQLite，再串行整合。提示词要求把一次性条件留在原任务中。后续任务先读总摘要，按需回查会话摘要。引用次数影响后续入选，更正可在下次整合时生效。会话落选不代表原文已删除。[〔44〕](https://learn.chatgpt.com/docs/customization/memories?surface=app)[〔50〕](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/state/src/runtime/memories.rs#L457-L515)[〔53〕](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/memories/write/templates/memories/consolidation_v2.md#L13-L52)[〔54〕](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/ext/memories/templates/memories/read_path_v2.md#L1-L25)
+**Google Gemini 可跨会话复用偏好、工作流程和项目背景，并按需检索原始材料。** 推荐餐馆可以参考口味，核对酒店住址则要看本次预订。模型按用户授权调用个人信息检索引擎，从邮件、相册等来源选择相关材料。在支持相关功能的个人账号上，用户可分别检查记忆摘要、任务记忆和历史对话。[〔49〕](https://ai.google/static/documents/building_personal_intelligence.pdf#page=6)[〔52〕](https://support.google.com/gemini/answer/13594961?hl=en)[〔59〕](https://support.google.com/gemini/answer/18617127?hl=en)
 
-**仓库约定适合随项目维护，跨项目偏好需要更广的依据。** Claude Code 在会话中写个人笔记，同仓库各工作树共用。启动时加载索引前 200 行或 25 KB，以先到者为准。专题按需读，清理会话后仍可直接修改笔记。ChatGPT 按设置利用对话、文件和已连接应用，后台综合多次对话，按问题选用背景。可见摘要未列出所有来源，删除聊天仍可能留下单独保存的记忆。[〔56〕](https://code.claude.com/docs/en/memory#auto-memory)[〔57〕](https://openai.com/index/chatgpt-memory-dreaming/)[〔58〕](https://help.openai.com/en/articles/8590148-memory-in-chatgpt)
+**同一信息可能有多个来源。** 只断开 Gmail，历史对话仍可能保留邮件内容。只删除相关对话，Gemini 仍可能从邮件中查到它。要停止沿用该信息，Google 建议同时处理这两处，再复核记忆摘要。[〔60〕](https://support.google.com/gemini/answer/16598469?hl=en)
+
+Claude Code 自动记忆适合随仓库保存项目约定。Codex 本地记忆 v2 可跨仓库整合偏好，要求保留单次任务的适用条件。ChatGPT 的 Dreaming 随时间更新偏好和行程。OpenAI 公布的偏好遵循率从只保存记忆的 31.4% 升至采用 Dreaming V3 的 71.3%，这是不同代整体方案的评测结果。[〔44〕](https://learn.chatgpt.com/docs/customization/memories?surface=app)[〔48〕](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/memories/write/templates/memories/stage_one_system_v2.md#L15-L35)[〔53〕](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/memories/write/templates/memories/consolidation_v2.md#L13-L52)[〔56〕](https://code.claude.com/docs/en/memory#auto-memory)[〔57〕](https://openai.com/index/chatgpt-memory-dreaming/)
 
 ## 3 组织记忆
 
-**多个 agent 接续服务并跨客户归纳经验，优先验证 AWS AgentCore Memory 的情景策略。** 这项托管服务允许应用以人、agent 或系统为参与者。销售和客服共用客户标识，各自建立会话。[〔8〕](https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/)[〔9〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html)
+**多个 agent 接续服务并跨客户归纳经验，优先验证 AWS AgentCore Memory 的情景策略。** 接入程序是业务系统中调用记忆服务的代码。AWS 示例把写入端的接入程序部署在 Lambda 上。销售和客服沿用同一客户标识，各自建立会话。参与者也可以是 agent 或系统。[〔8〕](https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/)[〔9〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html)
 
 需复盘时保存事件，再从对话或 JSON 异步提取。获授权的接班者须按记忆资源、参与者和原会话查回执。已有原始档案时可直接提交提取，整理好的经验也能批量写入。[〔12〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-ingest-data.html)[〔22〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_BatchCreateMemoryRecords.html)[〔74〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListEvents.html)
 
@@ -26,11 +28,13 @@ AWS 按用途区分短期事件和长期记忆。事实、偏好和摘要可并�
 
 **按项目归档并逐人授权，优先验证阿里云 PolarDB Context0。** 会话保留近期上下文，长期记忆按提炼深度分层，从 L2 原文提取 L1 事实，再按组整理为 L0 实体卡和可选的事项。成员准则可跨组使用，也可生成画像。知识库另管文档。召回与装配按任务选择材料，启用后台整理后可复查冲突。托管群会话需显式开放只读知识检索，机器人入群不会自动归档全群历史。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
-接入新版成员授权接口后，应用凭项目 A 的密钥保存群消息，标明发言人。A 分别向 B、C 授权。每份授权覆盖 A 的全部分组，成员用本人密钥每次查一组，只取已索引且可见的原文片段和有效事实。读者名单不同的项目应分设身份。个人记忆另查，项目查询不会更新接收者画像。若对话又被写入，撤权时还须检查后续生成的个人摘要。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+接入新版成员授权接口后，接入程序凭项目 A 的密钥保存群消息，标明发言人。A 分别向 B、C 授权。每份授权覆盖 A 的全部分组，成员用本人密钥每次查一组，只取已索引且可见的原文片段和有效事实。读者名单不同的项目应分设身份。个人记忆另查，项目查询不会更新接收者画像。若对话又被写入，撤权时还须检查后续生成的个人摘要。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
 要推广做法，可把个人经验晋升为知识文档，原记忆保留，文档按目标库授权。按新版手册，工作台由来源成员发起，手动及定时候选都须目标库管理员审核。B、C 的读权不能代替 A 发起晋升。会话工具指定目标库时会请求自动审批，还要满足会话范围、写权限和部署策略。飞书、钉钉源端撤权不会自动收回已导入副本。[〔27〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-operation-guide-from-the-first-conversation-to-advanced-features)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)[〔43〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/one-click-data-source-integration-import-feishu-and-dingtalk-documents-into-the-knowledge-base)
 
-**复用对象决定授权方式。** Graphiti 保留关系失效时间，便于核对历史，应用负责校验图分区读权。Zep Cloud 可分别查询用户图与共享图，再合并结果，归纳仍在各图内进行。Cognee Cloud 可由来源团队管理员或组织管理员决定向提问团队发布回答文档，无须开放源数据集。[〔67〕](https://github.com/getzep/graphiti/blob/v1.0.1/graphiti_core/utils/maintenance/edge_operations.py#L771-L841)[〔68〕](https://help.getzep.com/v4/architecture-patterns)[〔72〕](https://docs.cognee.ai/cognee-cloud/functionality/memory-permissions)
+**需要分别跟进成员分工时，可从同一段群聊提取不同视角的摘要。** EverMemOS 1.0 架构图将群组记忆连到每位成员。在 EverOS 的开源实现中，群组和个人事件摘要可并行提取。群内相关对话积累到一定数量后，系统再结合参与者名单和已有画像，尝试更新个人画像。若只需核对共同决定，优先按项目授权查询，减少逐人提取和更正的成本。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔79〕](https://www.tanka.ai/blogs/memory-is-not-storage-it-is-intelligent-data)[〔80〕](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/docs/dev_docs/memory_types_guide.md#L51-L67)[〔81〕](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/src/biz_layer/mem_memorize.py#L613-L721)[〔82〕](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/src/biz_layer/mem_memorize.py#L193-L403)
+
+**复用对象决定授权方式。** Graphiti 保留关系失效时间，便于核对历史，接入程序负责校验图分区读权。Zep Cloud 可分别查询用户图与共享图，再合并结果，归纳仍在各图内进行。Cognee Cloud 可由来源团队管理员或组织管理员决定向提问团队发布回答文档，无须开放源数据集。[〔67〕](https://github.com/getzep/graphiti/blob/v1.0.1/graphiti_core/utils/maintenance/edge_operations.py#L771-L841)[〔68〕](https://help.getzep.com/v4/architecture-patterns)[〔72〕](https://docs.cognee.ai/cognee-cloud/functionality/memory-permissions)
 
 ## 4 企业多 agent 协同选型
 
@@ -38,7 +42,7 @@ AWS 按用途区分短期事件和长期记忆。事实、偏好和摘要可并�
 
 同一 agent 既转述又提交新回执时，AgentCore 可按事件跳过长期提取。若某个角色只复述已有信息，Zep Cloud 可按角色排除图谱抽取。支持会话覆盖的 Context0 内置 agent 可为查阅资料的会话单独关闭自动写入并保留历史，项目群归档另行控制。过滤范围过大也会漏掉新证据。[〔27〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-operation-guide-from-the-first-conversation-to-advanced-features)[〔30〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreateEvent.html)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)[〔77〕](https://help.getzep.com/v4/sdk-reference/thread/add-messages)
 
-**轮班交接按需查询，持续协作时可增加变更通知。** 接班者可用自己的权限查 Context0 项目原文和有效事实。持续协作时，应用可从 Kinesis 数据流接收 AgentCore 长期记忆变更通知，再提醒相关 agent 复核。执行前仍须查实时配置和审批结果。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)[〔78〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)
+**轮班交接按需查询，持续协作时可增加变更通知。** 接班者可用自己的权限查 Context0 项目原文和有效事实。持续协作时，接入程序可从 Kinesis 数据流接收 AgentCore 长期记忆变更通知，再提醒相关 agent 复核。执行前仍须查实时配置和审批结果。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)[〔78〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)
 
 AWS 同账号同区域默认每秒可写 200 次事件、检索 30 次长期记忆，同一参与者同一会话每秒最多写 5 次含对话的事件。Context0 公测资料的写入延迟只计到请求返回。应分别压测大量独立会话与同一项目集中写入，测量从提交到原文、事实首次可查的时间。查询期间撤销 B 的权限，确认 B 从接口和缓存均取不到证据，C 仍可查到。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔29〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
@@ -90,17 +94,21 @@ AWS 同账号同区域默认每秒可写 200 次事件、检索 30 次长期记�
 
 〔44〕 [OpenAI｜Codex memories](https://learn.chatgpt.com/docs/customization/memories?surface=app)
 
-〔50〕 [Codex｜整合材料的选择](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/state/src/runtime/memories.rs#L457-L515)
+〔48〕 [Codex｜逐会话提取](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/memories/write/templates/memories/stage_one_system_v2.md#L15-L35)
+
+〔49〕 [Google｜Building Personal Intelligence](https://ai.google/static/documents/building_personal_intelligence.pdf#page=6)
+
+〔52〕 [Google｜Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en)
 
 〔53〕 [Codex｜整合提示词](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/memories/write/templates/memories/consolidation_v2.md#L13-L52)
-
-〔54〕 [Codex｜读取 v2 记忆](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/ext/memories/templates/memories/read_path_v2.md#L1-L25)
 
 〔56〕 [Anthropic｜Claude Code auto memory](https://code.claude.com/docs/en/memory#auto-memory)
 
 〔57〕 [OpenAI｜ChatGPT memory and dreaming](https://openai.com/index/chatgpt-memory-dreaming/)
 
-〔58〕 [OpenAI｜Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt)
+〔59〕 [Google｜View & manage your memory summary](https://support.google.com/gemini/answer/18617127?hl=en)
+
+〔60〕 [Google｜Get personalization with memory of your past Gemini chats](https://support.google.com/gemini/answer/16598469?hl=en)
 
 〔62〕 [AWS｜Memory 细粒度权限](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-fgac.html)
 
@@ -117,3 +125,11 @@ AWS 同账号同区域默认每秒可写 200 次事件、检索 30 次长期记�
 〔77〕 [Zep Cloud v4｜Add thread messages](https://help.getzep.com/v4/sdk-reference/thread/add-messages)
 
 〔78〕 [AWS AgentCore｜Memory record streaming](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)
+
+〔79〕 [Tanka｜EverMemOS 1.0 Architecture](https://www.tanka.ai/blogs/memory-is-not-storage-it-is-intelligent-data)
+
+〔80〕 [EverOS｜Memory Types Guide](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/docs/dev_docs/memory_types_guide.md#L51-L67)
+
+〔81〕 [EverOS｜群聊事件摘要与聚类](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/src/biz_layer/mem_memorize.py#L613-L721)
+
+〔82〕 [EverOS｜画像提取](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/src/biz_layer/mem_memorize.py#L193-L403)
