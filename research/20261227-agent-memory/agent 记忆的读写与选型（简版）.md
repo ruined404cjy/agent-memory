@@ -32,15 +32,19 @@ AWS 按用途区分短期事件和长期记忆。事实、偏好和摘要可并�
 
 **复用对象决定授权方式。** Graphiti 保留关系失效时间，便于核对历史，应用负责校验图分区读权。Zep Cloud 可分别查询用户图与共享图，再合并结果，归纳仍在各图内进行。Cognee Cloud 可由来源团队管理员或组织管理员决定向提问团队发布回答文档，无须开放源数据集。[〔67〕](https://github.com/getzep/graphiti/blob/v1.0.1/graphiti_core/utils/maintenance/edge_operations.py#L771-L841)[〔68〕](https://help.getzep.com/v4/architecture-patterns)[〔72〕](https://docs.cognee.ai/cognee-cloud/functionality/memory-permissions)
 
-## 4 生产选型
+## 4 企业多 agent 协同选型
+
+**保留原始证据，限制重复转述进入长期记忆。** 发布单 PAY-61 的负责人确认流量已调至 20%，80% 仍是提议。多个 agent 转述同一建议不会增加确认依据。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)
+
+同一 agent 既转述又提交新回执时，AgentCore 可按事件跳过长期提取。若某个角色只复述已有信息，Zep Cloud 可按角色排除图谱抽取。支持会话覆盖的 Context0 内置 agent 可为查阅资料的会话单独关闭自动写入并保留历史，项目群归档另行控制。过滤范围过大也会漏掉新证据。[〔27〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-operation-guide-from-the-first-conversation-to-advanced-features)[〔30〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreateEvent.html)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)[〔77〕](https://help.getzep.com/v4/sdk-reference/thread/add-messages)
+
+**轮班交接按需查询，持续协作时可增加变更通知。** 接班者可用自己的权限查 Context0 项目原文和有效事实。持续协作时，应用可从 Kinesis 数据流接收 AgentCore 长期记忆变更通知，再提醒相关 agent 复核。执行前仍须查实时配置和审批结果。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)[〔78〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)
 
 AWS 同账号同区域默认每秒可写 200 次事件、检索 30 次长期记忆，同一参与者同一会话每秒最多写 5 次含对话的事件。Context0 公测资料的写入延迟只计到请求返回。应分别压测大量独立会话与同一项目集中写入，测量从提交到原文、事实首次可查的时间。查询期间撤销 B 的权限，确认 B 从接口和缓存均取不到证据，C 仍可查到。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔29〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
-AWS 跨区温备由应用双写事件、复制长期变更，另存执行进度。Context0 需确认授权、原文、索引及原件的复制范围。两者都应演练切换和回切，按单号查回执再续办，核对中断时间、丢失量和重复操作次数。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔30〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/disaster-recovery-memory.html)
-
 ## 来源与证据
 
-核对日期为 2026 年 12 月 28 日。
+核对日期为 2026 年 12 月 28 至 29 日。
 
 〔1〕 [CoALA｜Sumers 等，TMLR 2024](https://arxiv.org/html/2309.02427v3#S4.SS1)
 
@@ -74,7 +78,7 @@ AWS 跨区温备由应用双写事件、复制长期变更，另存执行进度�
 
 〔29〕 [AWS AgentCore｜Quotas for Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html)
 
-〔30〕 [AWS AgentCore｜Replicating AgentCore Memory across Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/disaster-recovery-memory.html)
+〔30〕 [AWS AgentCore｜CreateEvent](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreateEvent.html)
 
 〔33〕 [AWS｜Namespace design patterns](https://aws.amazon.com/blogs/machine-learning/organizing-agents-memory-at-scale-namespace-design-patterns-in-agentcore-memory/)
 
@@ -109,3 +113,7 @@ AWS 跨区温备由应用双写事件、复制长期变更，另存执行进度�
 〔72〕 [Cognee Cloud｜Memory permissions](https://docs.cognee.ai/cognee-cloud/functionality/memory-permissions)
 
 〔74〕 [AWS AgentCore｜ListEvents](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListEvents.html)
+
+〔77〕 [Zep Cloud v4｜Add thread messages](https://help.getzep.com/v4/sdk-reference/thread/add-messages)
+
+〔78〕 [AWS AgentCore｜Memory record streaming](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)
