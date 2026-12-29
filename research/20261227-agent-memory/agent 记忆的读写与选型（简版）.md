@@ -43,25 +43,32 @@ Pro 及以上套餐可按项目另行开启定期归纳。用户至少有 20 条
 
 1. **写入事件。** 接入程序用 `CreateEvent` 保存对话和工具回执。已有外部档案时，也可用 `IngestData` 直接提交提取，原文仍须回到外部档案查阅。[〔7〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html)[〔12〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-ingest-data.html)[〔66〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListEvents.html)
 2. **保存长期记录。** AWS 示例中的三种策略分别整理事实、偏好和会话摘要。系统只归并同一完整路径下的事实。按客户存放的事实可跨会话更新。若分会话存放，查询共同父路径可以找到多份记录，系统不会在查询时重新归并它们。[〔8〕](https://aws.amazon.com/blogs/machine-learning/cross-agent-semantic-memory-with-amazon-bedrock-agentcore/)[〔33〕](https://aws.amazon.com/blogs/machine-learning/organizing-agents-memory-at-scale-namespace-design-patterns-in-agentcore-memory/)
-3. **另启情景策略归纳经验。** 系统把一次任务的意图、步骤和结果整理成经历，再从相似的成功经历中归纳处置建议，称为反思。经历按客户存放时，反思沿用客户路径就只参考该客户的经历。改用策略路径时，归纳范围可覆盖同一资源、同一策略下的所有客户。[〔18〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html)[〔19〕](https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/)
+3. **情景策略从单次会话提炼经历。** 系统逐轮判断任务是否结束，把本次任务的意图、步骤、成败和处置评价写成一条长期记忆。一次会话可有多段经历。[〔18〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html)[〔91〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-episodic-prompt.html#reflection-generation-instructions)
+4. **四种内置策略中，只有情景策略会从多段经历归纳反思。** 处理新经历时，系统在反思路径允许的范围内按意图查找相似的历史成功经历，与本次经历对照。若现有反思未覆盖这些经验，系统可新增或更新处置建议。经历按客户存放时，反思沿用客户路径只参考本人的经历。改用策略路径后，可在同一资源、同一策略下跨客户检索，每次选出的经历仍可能只涉及一位客户。系统直接比较已写入的经历，无须先逐人归纳。AWS 的策略指南和技术文章未给出固定的触发周期、最低经历数、最低客户数或相似度阈值。[〔18〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/episodic-memory-strategy.html)[〔19〕](https://aws.amazon.com/blogs/machine-learning/build-agents-to-learn-from-experiences-using-amazon-bedrock-agentcore-episodic-memory/)[〔91〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-episodic-prompt.html#reflection-generation-instructions)
 
 **每个阶段分别授权读取。** 核对原始回执需要事件读权和原会话标识。读取客户事实或反思需要对应路径的长期记忆读权。Strands 会话适配器会递归查询，可能把反思路径下的客户个案一并取回。只开放建议时，应把个案与反思分开存放，精确查询仅存反思的路径并限制递归访问。[〔33〕](https://aws.amazon.com/blogs/machine-learning/organizing-agents-memory-at-scale-namespace-design-patterns-in-agentcore-memory/)[〔40〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_RetrieveMemoryRecords.html)[〔62〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-fgac.html)[〔64〕](https://github.com/aws/bedrock-agentcore-sdk-python/blob/be21280fdb41dca37b2e2f0bb22f4f71a91238a3/src/bedrock_agentcore/memory/integrations/strands/session_manager.py#L277-L945)[〔66〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListEvents.html)
 
 ### 阿里云 PolarDB Context0 的项目群授权
 
-1. **项目保存共同证据。** 接入程序为退款项目建立独立成员身份 A，代管 A 的密钥。接入程序用这把密钥把群消息写入 A 的 `refund` 组，逐条保留实际发言人和时间。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
-2. **项目逐人授权。** 在已部署成员记忆授权接口的工作空间内，A 分别授权给小王 B 和小陈 C。每份授权覆盖 A 的全部记忆组，每次检索只选一组。两个项目的读者名单不同，就应分别建立项目身份。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
-3. **成员凭本人密钥查询。** B 和 C 都能查同一份项目证据。B 的工作安排仍保存在自己的 `work` 组，C 的测试记录保存在自己的 `qa` 组。C 要对照项目要求核查退款功能的测试结果时，接入程序需分别查项目和个人记忆，再将结果交给 agent。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)
+1. **项目分别授权。** 阿里云官方示例中，项目 A 和 D 都授权给小王 B。授权覆盖各项目的全部记忆组，每次查询只选一组。读者名单不同的项目应分别建立成员身份。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+2. **查个人记忆。** B 用本人密钥，省略 `include_shared` 或设为 `false`，再指定 `agent_id="work"`，只查本人的工作组。省略组名时查默认组。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+3. **查项目证据。** B 仍用本人密钥，设置 `include_shared=true` 和 `agent_id="refund"`。指定 `source_member_id=42` 只查 A，省略来源则查 A 和 D 的同名组。要对照个人安排，接入程序需合并两次查询的结果。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)
 
 ### Context0 的成员记忆、授权读取与文档晋升
 
-**个人和项目各自整理记忆。** Context0 从 L2 消息原文提取 L1 事实，再按组汇总形成 L0 实体卡。自动整理事项默认关闭，开启后可以根据新的进展更新已有事项。同一成员还可跨组使用自己的准则，生成个人画像。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+**个人和项目按成员归档，按组整理。** 接入程序以 A 的身份写入项目群消息，以 B 的身份写入个人会话。两者都可记录工具结果、补录历史消息。个人笔记也可按消息提交。各组从 L2 原文提取 L1 事实，再汇总成 L0 实体卡。自动整理事项默认关闭，开启后可跟踪任务进展。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
-**项目授权只开放部分证据。** C 指定项目 A 和 `refund` 组后，可查已索引且可见的原文片段和有效事实。A 的实体卡、事项、准则和画像不随授权开放。查询本身不会更新 C 的个人画像，若接入程序又把结果写入个人会话，撤权时还须检查从中生成的摘要。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+**提炼深度与作用域分别划分。** 长期记忆指南区分会话、用户和工作空间三种作用域。全员适用的规范可以供整个工作空间读取。只面向部分成员的项目，则可用独立成员身份逐人授权。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔25〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/context0-agent-memory)
+
+**成员准则供本人跨组使用。** 本人可以直接登记长期要求，无须先写入会话。系统从长期声明和事实中归纳准则时，须核验证据并与已有准则比较。冲突时保留原准则。有效准则可形成成员画像。[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+
+**项目授权只开放部分证据。** B 指定项目 A 和 `refund` 组后，可查已索引且可见的原文片段和有效事实。A 的实体卡、事项、准则和画像不随授权开放。查询本身不会更新 B 的个人画像，若接入程序又把结果写入个人会话，撤权时还须检查从中生成的摘要。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
 若要分别跟进成员分工，可参考 EverMemOS 对群组记忆和个人记忆的划分。EverOS 开源实现可从同一段群聊并行生成群组摘要及各参与者的个人摘要。若只需核对共同决定，按项目保存一份原文即可减少重复整理和更正的工作。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔69〕](https://www.tanka.ai/blogs/memory-is-not-storage-it-is-intelligent-data)[〔70〕](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/docs/dev_docs/memory_types_guide.md#L51-L67)[〔71〕](https://github.com/EverMind-AI/EverOS/blob/806ad0555a09245ec90ad936e848bee9c64c6a49/src/biz_layer/mem_memorize.py#L613-L721)
 
-**发布知识文档要由来源成员发起。** B、C 的读权不允许他们代替 A 发起晋升。按 2026 年 12 月 10 日接口手册，工作台定时功能默认关闭。启用后生成的草稿与手动提交的草稿都须目标库管理员审核。会话工具指定目标库时可请求自动审批，仍须满足会话范围、写权限和部署策略。晋升后原记忆保留，文档按目标库权限读取。[〔27〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-operation-guide-from-the-first-conversation-to-advanced-features)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+**发布知识文档要由来源成员发起。** 按工作台的来源限制，B 可查阅 A 的项目证据，但不能仅凭读权代 A 提交这些记忆。按 2026 年 12 月 10 日接口手册，工作台定时功能默认关闭。启用后生成的草稿与手动提交的草稿都须目标库管理员审核。会话工具指定目标库时可请求自动审批，仍须满足会话范围、写权限和部署策略。晋升后原记忆保留，文档按目标库权限读取。[〔27〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-operation-guide-from-the-first-conversation-to-advanced-features)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+
+**已有文档可直接导入知识库。** 企业可上传规程或同步外部资料，解析并建立索引后按库权限检索，无须先生成成员记忆。[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
 ## 4 企业多 agent 协同选型
 
@@ -73,7 +80,7 @@ Pro 及以上套餐可按项目另行开启定期归纳。用户至少有 20 条
 
 **轮班交接按需查询，持续协作时可增加变更通知。** 接班者可用自己的权限查 Context0 项目原文和有效事实。持续协作时，接入程序可从 Kinesis 数据流接收 AgentCore 长期记忆变更通知，再提醒相关 agent 复核。执行前仍须查实时配置和审批结果。[〔6〕](https://help.aliyun.com/zh/polardb/best-practices-for-integrating-context0-project-group-memory)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)[〔68〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html)
 
-在 AWS 同一账号的同一区域内，默认每秒可写 200 次事件、检索 30 次长期记忆，同一参与者同一会话每秒最多写 5 次含对话的事件。Context0 公测资料的写入延迟只计到请求返回。应分别压测大量独立会话与同一项目集中写入，测量从提交到原文、事实首次可查的时间。在 Context0 项目查询期间撤销 B 的权限，确认 B 从接口和缓存均取不到证据，C 仍可查到。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔29〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
+在 AWS 同一账号的同一区域内，默认每秒可写 200 次事件、检索 30 次长期记忆，同一参与者同一会话每秒最多写 5 次含对话的事件。Context0 公测资料的写入延迟只计到请求返回。应分别压测大量独立会话与同一项目集中写入，测量从提交到原文、事实首次可查的时间。另以 Context0 项目 A 同时授权 B 和 C 为例，在查询期间撤销 B 的权限，确认 B 从接口和缓存均取不到证据，C 仍可查到。[〔24〕](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)[〔29〕](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html)[〔39〕](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20261210/hvulvc/Context0-API-202612109.pdf)
 
 ## 来源与证据
 
@@ -102,6 +109,8 @@ Pro 及以上套餐可按项目另行开启定期归纳。用户至少有 20 条
 〔23〕 [AWS Bedrock｜Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html)
 
 〔24〕 [阿里云 PolarDB｜什么是上下文服务（Context0）](https://help.aliyun.com/zh/polardb/polardb-for-xscale/what-is-context0)
+
+〔25〕 [阿里云 PolarDB｜Context0 长期记忆](https://help.aliyun.com/zh/polardb/polardb-for-xscale/context0-agent-memory)
 
 〔27〕 [阿里云 PolarDB｜agent 操作指南](https://help.aliyun.com/zh/polardb/polardb-for-xscale/agent-operation-guide-from-the-first-conversation-to-advanced-features)
 
@@ -162,6 +171,8 @@ Pro 及以上套餐可按项目另行开启定期归纳。用户至少有 20 条
 〔78〕 [Mem0｜托管平台直接导入](https://docs.mem0.ai/platform/features/direct-import)
 
 〔85〕 [Mem0｜Python 2.2.1 检索](https://github.com/mem0ai/mem0/blob/94c3fe9f238f3dbf29c9ce98643bd71eb13077cd/mem0/memory/main.py#L1393-L1717)
+
+〔91〕 [AWS｜反思生成与更新](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-episodic-prompt.html#reflection-generation-instructions)
 
 〔94〕 [Mem0｜托管平台检索接口](https://docs.mem0.ai/api-reference/memory/search-memories)
 
