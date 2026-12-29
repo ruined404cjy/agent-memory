@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 546" width="1120" height="546" role="img" aria-labelledby="title"><title id="title">图 2　从同一批对话生成长期记忆与会话归档</title>
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#55768A"/></marker></defs>
+<rect x="0" y="0" width="1120" height="546" rx="14" fill="#F5F7F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="28" y="41" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#397E76" text-anchor="start">图 2</text>
+<text x="99" y="42" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#263747" text-anchor="start">从同一批对话生成长期记忆与会话归档</text>
+<text x="1037" y="41" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">AntTrail</text>
+<text x="110" y="85" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#55768A" text-anchor="middle">本轮消息</text>
+<rect x="30" y="106" width="265" height="88" rx="10" fill="#FFFFFF" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="162.5" y="145.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">会话缓冲</text>
+<text x="162.5" y="173.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">暂存新增对话内容</text>
+<path d="M295 150 L388 150" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="390" y="106" width="324" height="88" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="552.0" y="145.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">判断处理时机</text>
+<text x="552.0" y="173.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">比较待处理消息量与阈值</text>
+<path d="M714 150 L809 150" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text x="762" y="136" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#596B79" text-anchor="middle">达到阈值</text>
+<rect x="811" y="106" width="279" height="88" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="950.5" y="145.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">选出本批消息</text>
+<text x="950.5" y="173.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">后台提取并准备归档</text>
+<path d="M552 194 L552 233 L161 233 L161 196" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text x="352" y="222" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">未达到时继续积累</text>
+<path d="M950 194 L950 269 L156 269 L156 303" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="30" y="305" width="241" height="84" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="150.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">提取记忆</text>
+<text x="150.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">从对话中选取事实</text>
+<path d="M271 347 L301 347" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="303" y="305" width="241" height="84" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="423.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">选择更新方式</text>
+<text x="423.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">新增、合并或跳过</text>
+<path d="M544 347 L574 347" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="576" y="305" width="241" height="84" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="696.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">保存长期记忆</text>
+<text x="696.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">保存正文，登记索引任务</text>
+<path d="M817 347 L847 347" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="849" y="305" width="241" height="84" rx="10" fill="#F2EEE7" stroke="#A1835D" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="969.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">建立索引</text>
+<text x="969.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">后台计算并写入向量</text>
+<path d="M950 269 L1104 269 L1104 477 L1066 477" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="576" y="435" width="488" height="84" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="820.0" y="472.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">保存会话归档</text>
+<text x="820.0" y="500.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">同一批消息的原文、摘要与概览</text>
+<text x="31" y="458" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747" text-anchor="start">长期记忆供以后按主题检索。</text>
+<text x="31" y="494" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747" text-anchor="start">会话归档保留当时的对话背景。</text>
+</svg>

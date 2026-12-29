@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AntTrail · 模块与特性导读</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;color:#263747;background:white;font:16px/1.85 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input{font:inherit;color:inherit}button,a{cursor:pointer}a{color:#266960;text-underline-offset:4px;text-decoration-color:#a6c3ba}a:hover{color:#20473f;text-decoration-color:currentColor}button{background:white;border:1px solid #c7d5dc;border-radius:7px;padding:5px 13px;font-size:14px}button:hover{background:#eef5f2}
+button:focus-visible,a:focus-visible{outline:3px solid #A1835D}button:disabled{opacity:.44;cursor:default}
+[hidden]{display:none!important}.layout{max-width:1530px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr)}
+aside{height:100vh;position:sticky;top:0;background:#f5f7f8;border-right:1px solid #d6dee3;padding:32px 20px 25px;display:flex;flex-direction:column;overflow:auto}
+.brand{white-space:nowrap;font:700 24px/1.2 Consolas,monospace;letter-spacing:-1px}.brand i{font:700 13px "Microsoft YaHei",sans-serif;letter-spacing:1px;color:#397e76}.ref{color:#596b79;font:13px/2 Consolas,monospace;margin:6px 0 22px}
+nav{display:grid;gap:5px}.nav{padding:10px 12px;border-radius:7px;color:#344957;text-decoration:none;font-size:15px;font-weight:600}.nav span{font:14px Consolas,monospace;margin-right:13px;color:#55768a}.nav.active{color:#235c54;background:#e0ede8}
+.hint{color:#596b79;font-size:13px;line-height:1.8;margin-top:auto;padding:28px 2px 0}.hint div{padding-top:12px;margin-top:16px;border-top:1px solid #d6dee3}
+#finder{margin-bottom:21px;border-color:#d6dee3;text-align:left;color:#365668;display:flex;align-items:center;justify-content:space-between;padding:8px 12px}#finder kbd{color:#596b79;border:1px solid #d6dee3;font-size:12px;padding:0 6px;border-radius:4px}
+main{padding:34px clamp(26px,4vw,68px) 42px;min-width:0}article{max-width:1100px;margin:auto}article+article{padding-top:34px}
+h1{font-size:clamp(25px,2.45vw,36px);line-height:1.4;letter-spacing:-.4px;margin:5px 0 15px}h3{font-size:21px;margin:28px 0 12px;line-height:1.55}
+p{margin:.8em 0}ol{padding-left:1.65em}li{padding:0 0 9px 5px}li::marker{color:#397e76;font-weight:bold}strong{font-weight:700;color:#245c56}
+.kicker{font-weight:700;font-size:13px;letter-spacing:1.5px;color:#397e76}
+#p1>p:nth-of-type(2){border-left:3px solid #397e76;padding:8px 14px;background:#f3f8f6;border-radius:0 5px 5px 0}
+figure{margin:20px 0 12px}svg{display:block;width:100%;height:auto}figcaption{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#596b79}figcaption button{padding:3px 10px;white-space:nowrap;font-size:13px}
+figure svg:not([role="group"]){cursor:zoom-in}[data-unit]{cursor:pointer;outline:none}[data-unit]:hover rect,[data-unit]:focus-visible rect{stroke-width:3px;stroke:#397e76;fill:#fff}
+.table{overflow:auto;margin:14px 0 25px}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.72}td,th{padding:12px 14px;border-bottom:1px solid #d6dee3;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e7eef2}
+td:first-child{font-weight:600;width:19%}tr:nth-child(even) td{background:#f8fafb}
+#p1 td:first-child{width:16%}#p1 td:nth-child(2){width:23%}#p1 td:nth-child(3){width:34%}
+footer{border-block:1px solid #d6dee3;display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding:15px 0;font-size:14px}footer a{text-decoration:none}
+dialog{width:min(690px,94vw);border:0;border-radius:13px;padding:22px 26px;color:inherit;box-shadow:0 18px 90px #26374755}dialog::backdrop{background:#1427369c}
+#panel{overflow:auto}#panel input{width:100%;padding:9px;margin:14px 0;border:1px solid #55768a;border-radius:5px}
+#hits{max-height:52vh;overflow:auto}#hits a{display:block;padding:8px 6px;border-bottom:1px solid #e7eef2;text-decoration:none;font-size:14px}#hits a:hover{background:#eaf2ee}
+dialog.full{width:min(1450px,97vw);max-height:96vh}#panel svg{width:100%;min-width:910px;height:auto;margin-top:12px}
+.hl,.hl td{background:#f2eee7!important}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>strong{margin-right:auto}#dt{font-size:19px}#panel dl{display:grid;grid-template-columns:88px 1fr;margin:16px 0 18px}dt,dd{margin:0;border-bottom:1px solid #e2e8eb;padding:11px 0}dt{color:#55768a;font-weight:600}
+#panel .row>a{margin-left:auto;font-size:14px}
+#review{margin:18px 0 24px;padding:21px 23px;background:#f5f7f8;border-radius:12px}#review:empty{display:none}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 16px}.tabs button{padding:5px 10px}
+.tabs [aria-pressed=true]{background:#306e67;color:white;border-color:#306e67}
+#review .seq{color:#596b79;font-size:13px}#review h4{font-size:17px;margin:7px 0 11px}
+.numbers{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}.numbers div{background:#fff;padding:12px 16px;border-radius:8px;font-size:14px;color:#596b79}.numbers b{display:block;color:#263747;font-size:20px}
+#review p{min-height:3.7em;margin:.9em 0}#review .all{margin-left:auto}#review em{font-size:13px;color:#8a6743;font-style:normal}
+@media(max-width:860px){.layout{display:block}aside{height:auto;padding:14px 15px 7px;display:block;border-right:0;border-bottom:1px solid #d6dee3;z-index:1}.brand{display:inline;font-size:23px}.ref,.hint{display:none}#finder{float:right;padding:2px 10px;margin:0}#finder kbd{display:none}nav{display:flex;overflow:auto;padding-top:10px}.nav{padding:5px 8px;white-space:nowrap;font-size:14px}.nav span{font-size:12px;margin-right:6px}main{padding:24px 17px}html{scroll-padding-top:109px}#review{padding:15px}dialog{padding:15px}#panel dl{grid-template-columns:70px 1fr}.tabs button{padding:4px 7px}#review p{min-height:0}}
+@media(max-width:620px){table,thead,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}tr{border:1px solid #d6dee3;border-radius:9px;overflow:hidden;margin-bottom:12px;padding-bottom:9px}td,#p1 td:nth-child(n){width:100%!important;padding:6px 12px 0;border:0;background:#fff!important}td:first-child,#p1 td:first-child{padding:9px 12px;background:#e7eef2!important}td:not(:first-child)::before{content:attr(data-tag);font-weight:600;color:#397e76;font-size:13px;margin-right:10px}.numbers{grid-template-columns:1fr;gap:5px}.numbers div{padding:9px 10px}.numbers b{font-size:16px}#review .row button{font-size:13px;padding:4px 7px}#review .all{margin-left:0}#panel .row>a{margin-left:0}figcaption{gap:7px}.brand i{font-size:12px}}
+@media print{.layout{display:block}main{padding:0}aside,footer,dialog,#review,figcaption button{display:none}article+article{break-before:page}tr,figure{break-inside:avoid}body,table{font-size:11pt}.table,#observations[hidden]{display:block!important;overflow:visible}a{color:inherit;text-decoration:none}}
+</style>
+</head><body><div class="layout">
+<aside><div class="brand">AntTrail <i>模块与特性</i></div><div class="ref">server / 4d72e3c</div>
+<button id="finder">搜索导读 <kbd>/</kbd></button>
+<nav><a href="#p1" class="nav"><span>01</span>模块架构</a><a href="#p2" class="nav"><span>02</span>记忆形成</a><a href="#p3" class="nav"><span>03</span>检索与使用</a><a href="#p4" class="nav"><span>04</span>团队共享</a><a href="#p5" class="nav"><span>05</span>特性与配置</a><a href="#p6" class="nav"><span>06</span>优势与缺口</a></nav>
+<div class="hint">从图 1 选择感兴趣的模块，查看它与其他模块的分工。<br><br>关注组织记忆时，可直接看<a href="#p4">第 4 节的团队副本</a>。<div>内部调研　·　2026.12.29<br>离线阅读版</div></div></aside>
+<main><article id="p1"><div class="kicker">AntTrail　/　01　·　模块架构</div><h1>系统定位与模块分工</h1><p>AntTrail 帮助 Agent 在多轮任务中保留和复用信息。一次对话结束后，它可以保存会话、提取长期记忆。下一轮开始前，它从用户有权使用的记录中挑选相关内容，交给负责运行任务的宿主 Agent。宿主决定最后把哪些消息发给模型。</p>
+<p><strong>贯穿案例</strong>　甲确认 PAY-61 这项功能已向 5% 的用户开放，并将这条记录分享给团队。后来甲把开放比例更正为 20%。乙接手时，需要区分当时的发布记录和现在应执行的比例。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 537" width="1120" height="537" role="group" aria-labelledby="title01"><title id="title01">图 1　AntTrail 的模块分工</title>
+<defs><marker id="ar01" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#55768A"/></marker></defs>
+<rect x="0" y="0" width="1120" height="537" rx="14" fill="#F5F7F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="28" y="41" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#397E76" text-anchor="start">图 1</text>
+<text x="99" y="42" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#263747" text-anchor="start">AntTrail 的模块分工</text>
+<text x="1037" y="41" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">AntTrail</text>
+<rect x="30" y="68" width="1060" height="60" rx="10" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560" y="106" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#263747" text-anchor="middle">宿主 Agent　   提交会话消息　 /　 请求本轮上下文　 /　 发起共享</text>
+<path d="M202 128 L202 154" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar01)"/>
+<rect x="30" y="156" width="344" height="241" rx="10" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="202" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#55768A" text-anchor="middle">写入记忆</text>
+<g data-unit="0">
+<rect x="43" y="206" width="318" height="82" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="202.0" y="242.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">会话管理</text>
+<text x="202.0" y="270.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">暂存新消息，压缩并归档</text>
+</g>
+<g data-unit="1">
+<rect x="43" y="300" width="318" height="82" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="202.0" y="336.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">提取与合并</text>
+<text x="202.0" y="364.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">识别记忆类型，决定如何写入</text>
+</g>
+<path d="M560 128 L560 154" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar01)"/>
+<rect x="388" y="156" width="344" height="241" rx="10" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#55768A" text-anchor="middle">使用记忆</text>
+<g data-unit="2">
+<rect x="401" y="206" width="318" height="82" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560.0" y="242.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">索引与检索</text>
+<text x="560.0" y="270.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">建立索引，筛选并排序候选</text>
+</g>
+<g data-unit="3">
+<rect x="401" y="300" width="318" height="82" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560.0" y="336.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">上下文组装</text>
+<text x="560.0" y="364.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">在长度限制内选取内容</text>
+</g>
+<path d="M918 128 L918 154" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar01)"/>
+<rect x="746" y="156" width="344" height="241" rx="10" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="918" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#397E76" text-anchor="middle">团队协作</text>
+<g data-unit="4">
+<rect x="759" y="206" width="318" height="82" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="918.0" y="242.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">空间与共享</text>
+<text x="918.0" y="270.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">检查权限，生成团队副本</text>
+</g>
+<g data-unit="5">
+<rect x="759" y="300" width="318" height="82" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="918.0" y="336.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">变更传播</text>
+<text x="918.0" y="364.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">识别依赖，通知或标记过期</text>
+</g>
+<g data-unit="6">
+<rect x="30" y="421" width="1060" height="82" rx="10" fill="#F2EEE7" stroke="#A1835D" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560.0" y="457.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">存储与版本</text>
+<text x="560.0" y="485.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">为各模块保存会话归档、记忆正文、发布版本、授权、来源关系和待处理任务</text>
+</g>
+</svg>
+<figcaption><span>点选模块，查看输入、处理与产出</span><button type="button" class="zoom" aria-label="放大图 1">放大图示</button></figcaption></figure>
+<h3>1.1 七个模块的职责</h3>
+<p>下表按功能划分模块。它们可以在同一个服务中协作。以 OpenClaw 为例，宿主通过插件提交消息、请求上下文，也可以单独发起共享。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>输入</th>
+<th>主要处理</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会话管理</td>
+<td>新消息与已有会话</td>
+<td>暂存增量内容，按需压缩，保存本次对话的背景</td>
+<td>近期消息、待提取内容和会话归档</td>
+</tr>
+<tr>
+<td>提取与合并</td>
+<td>待处理的对话和相关旧记录</td>
+<td>用模型识别值得保留的信息，根据类型、归属和主题决定怎样更新</td>
+<td>新增或更新的记忆，也可能跳过</td>
+</tr>
+<tr>
+<td>索引与检索</td>
+<td>记忆内容、当前问题和可见范围</td>
+<td>后台建立向量索引，查询时按范围筛选、展开和排序</td>
+<td>相关记录及其地址，部分结果附带正文</td>
+</tr>
+<tr>
+<td>上下文组装</td>
+<td>检索结果、画像、会话历史和本轮消息</td>
+<td>根据可用输入长度选取内容，组合为消息</td>
+<td>交给宿主使用的本轮上下文</td>
+</tr>
+<tr>
+<td>空间与共享</td>
+<td>原件、目标空间和成员权限</td>
+<td>核对来源管理权和目标写入权，向目标空间复制内容</td>
+<td>有独立地址、来源和审核状态的团队记录</td>
+</tr>
+<tr>
+<td>变更传播</td>
+<td>版本变更、订阅和依赖关系</td>
+<td>按变更类型和对象关系选择受影响的记录或订阅者</td>
+<td>通知或过期标记，正文可以保持原样</td>
+</tr>
+<tr>
+<td>存储与版本</td>
+<td>记忆、会话归档、授权及变更</td>
+<td>在关系数据库中保存当前记录，发布时另存版本快照和变更事件</td>
+<td>可追溯的原件、历史版本、关系和待处理任务</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最重要的分工</strong>　主存储回答“记录里写了什么”，检索模块回答“这次能找到什么”，上下文组装决定“哪些内容会交给宿主”。三处结果需要分别判断。</p>
+<footer><a href="#p1">↑　回到图 1</a><a href="#p2">记忆形成　→</a></footer></article><article id="p2"><div class="kicker">AntTrail　/　02　·　记忆形成</div><h1>从会话形成长期记忆</h1><p>用户说“PAY-61 已向 5% 的用户开放”时，系统既可以保留这次讨论的前后文，也可以提取一条便于以后单独检索的记录。两类信息用途不同，保存时间也可能不同。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 546" width="1120" height="546" role="img" aria-labelledby="title02"><title id="title02">图 2　从同一批对话生成长期记忆与会话归档</title>
+<defs><marker id="ar02" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#55768A"/></marker></defs>
+<rect x="0" y="0" width="1120" height="546" rx="14" fill="#F5F7F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="28" y="41" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#397E76" text-anchor="start">图 2</text>
+<text x="99" y="42" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#263747" text-anchor="start">从同一批对话生成长期记忆与会话归档</text>
+<text x="1037" y="41" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">AntTrail</text>
+<text x="110" y="85" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#55768A" text-anchor="middle">本轮消息</text>
+<rect x="30" y="106" width="265" height="88" rx="10" fill="#FFFFFF" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="162.5" y="145.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">会话缓冲</text>
+<text x="162.5" y="173.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">暂存新增对话内容</text>
+<path d="M295 150 L388 150" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<rect x="390" y="106" width="324" height="88" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="552.0" y="145.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">判断处理时机</text>
+<text x="552.0" y="173.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">比较待处理消息量与阈值</text>
+<path d="M714 150 L809 150" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<text x="762" y="136" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#596B79" text-anchor="middle">达到阈值</text>
+<rect x="811" y="106" width="279" height="88" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="950.5" y="145.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">选出本批消息</text>
+<text x="950.5" y="173.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">后台提取并准备归档</text>
+<path d="M552 194 L552 233 L161 233 L161 196" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<text x="352" y="222" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">未达到时继续积累</text>
+<path d="M950 194 L950 269 L156 269 L156 303" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<rect x="30" y="305" width="241" height="84" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="150.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">提取记忆</text>
+<text x="150.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">从对话中选取事实</text>
+<path d="M271 347 L301 347" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<rect x="303" y="305" width="241" height="84" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="423.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">选择更新方式</text>
+<text x="423.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">新增、合并或跳过</text>
+<path d="M544 347 L574 347" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<rect x="576" y="305" width="241" height="84" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="696.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">保存长期记忆</text>
+<text x="696.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">保存正文，登记索引任务</text>
+<path d="M817 347 L847 347" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<rect x="849" y="305" width="241" height="84" rx="10" fill="#F2EEE7" stroke="#A1835D" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="969.5" y="342.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">建立索引</text>
+<text x="969.5" y="370.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">后台计算并写入向量</text>
+<path d="M950 269 L1104 269 L1104 477 L1066 477" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar02)"/>
+<rect x="576" y="435" width="488" height="84" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="820.0" y="472.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">保存会话归档</text>
+<text x="820.0" y="500.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">同一批消息的原文、摘要与概览</text>
+<text x="31" y="458" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747" text-anchor="start">长期记忆供以后按主题检索。</text>
+<text x="31" y="494" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747" text-anchor="start">会话归档保留当时的对话背景。</text>
+</svg>
+<figcaption><span>按常规写入路径绘制。没有可用候选时仍可归档。</span><button type="button" class="zoom" aria-label="放大图 2">放大图示</button></figcaption></figure>
+<h3>2.1 会话管理与提取</h3>
+<ol>
+<li><strong>积累消息。</strong> 宿主提交一轮对话，会话模块识别已经接收的消息，暂存新增内容。常规轮次处理默认积累到约 200 个模型词元后再启动后台提取。短消息可能要等后续对话一起处理。</li>
+<li><strong>选择值得保留的信息。</strong> 默认方式先尝试取回相关旧记录，再由模型提取候选。也可配置为提取过程中按需查阅已有内容。候选通过置信度筛选后，系统才决定新增、合并或跳过。</li>
+<li><strong>分别保存记忆和归档。</strong> 当有可提取的内容时，系统先尝试写入记忆，再压缩并保存这一批会话。即使没有产生长期记忆，也可能保存归档。若记忆已经写入、归档随后失败，回查来源时可能找不到对应的会话。</li>
+</ol>
+<h3>2.2 更新方式取决于记忆类型</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记忆类型</th>
+<th>归属与处理方式</th>
+<th>对复用的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户画像</td>
+<td>在用户的固定记录上更新</td>
+<td>便于取回最新的用户背景</td>
+</tr>
+<tr>
+<td>偏好、实体与行为模式</td>
+<td>按用户和主题定位记录，决定创建或合并</td>
+<td>同一主题的信息可以积累，主题识别错误也可能导致误合并</td>
+</tr>
+<tr>
+<td>事件与案例</td>
+<td>用户事件和 Agent 案例按次追加</td>
+<td>保留过去发生的事情，使用时还需分辨时间和适用条件</td>
+</tr>
+<tr>
+<td>技能</td>
+<td>由 Agent 管理，可按技能更新</td>
+<td>后续任务可以复用操作方法</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同一句话的两种用途</strong>　“首次开放比例为 5%”作为历史事件，后来改为 20% 也不应删除。“当前开放比例为 5%”作为现行状态，更正后就需要更新或停止使用。AntTrail 有不同的保存策略，实际能否识别这两种用途还取决于提取与合并的结果。</p>
+<footer><a href="#p1">←　模块架构</a><a href="#p3">检索与使用　→</a></footer></article><article id="p3"><div class="kicker">AntTrail　/　03　·　检索与使用</div><h1>从存储到本轮上下文</h1><p>AntTrail 用关系数据库保存记忆正文、版本、权限和来源，用向量索引寻找与问题相关的内容。两者可以独立选择后端。参考配置采用 SQL 主存储与 Chroma 向量索引，双用户实验使用 PostgreSQL 和内存向量索引。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 536" width="1120" height="536" role="img" aria-labelledby="title03"><title id="title03">图 3　从查询到本轮上下文</title>
+<defs><marker id="ar03" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#55768A"/></marker></defs>
+<rect x="0" y="0" width="1120" height="536" rx="14" fill="#F5F7F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="28" y="41" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#397E76" text-anchor="start">图 3</text>
+<text x="99" y="42" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#263747" text-anchor="start">从查询到本轮上下文</text>
+<text x="1037" y="41" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">AntTrail</text>
+<rect x="30" y="85" width="270" height="82" rx="10" fill="#FFFFFF" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="165.0" y="121.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">当前问题</text>
+<text x="165.0" y="149.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">PAY-61 现在放量多少？</text>
+<rect x="425" y="85" width="270" height="82" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560.0" y="121.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">检索范围</text>
+<text x="560.0" y="149.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">租户、可见空间与类型</text>
+<path d="M300 126 L423 126" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar03)"/>
+<text x="362" y="112" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#596B79" text-anchor="middle">限定</text>
+<rect x="820" y="85" width="270" height="82" rx="10" fill="#F2EEE7" stroke="#A1835D" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="955.0" y="121.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">向量索引</text>
+<text x="955.0" y="149.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">供相似度检索的向量</text>
+<path d="M695 126 L818 126" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar03)"/>
+<text x="756" y="112" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#596B79" text-anchor="middle">查找</text>
+<path d="M955 167 L955 244" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar03)"/>
+<text x="969" y="211" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="start">返回候选</text>
+<rect x="820" y="246" width="270" height="86" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="955.0" y="284.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">展开与排序</text>
+<text x="955.0" y="312.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">沿层级补充，去重后排序</text>
+<rect x="425" y="246" width="270" height="86" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560.0" y="284.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">读取记忆正文</text>
+<text x="560.0" y="312.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">回到主存储检查读取权限</text>
+<path d="M820 289 L697 289" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar03)"/>
+<text x="756" y="275" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#596B79" text-anchor="middle">按需读取</text>
+<rect x="30" y="246" width="270" height="86" rx="10" fill="#FFFFFF" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="165.0" y="284.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">其他上下文</text>
+<text x="165.0" y="312.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">用户画像、归档与近期消息</text>
+<path d="M165 332 L165 419" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar03)"/>
+<path d="M560 332 L560 376 L346 376 L346 419" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar03)"/>
+<text x="586" y="382" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="start">选中的记忆</text>
+<rect x="30" y="421" width="410" height="84" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="235.0" y="458.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">上下文组装</text>
+<text x="235.0" y="486.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">在长度限制内组合各类信息</text>
+<path d="M440 463 L588 463" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar03)"/>
+<text x="514" y="449" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#596B79" text-anchor="middle">返回消息</text>
+<rect x="590" y="421" width="500" height="84" rx="10" fill="#FFFFFF" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="840.0" y="458.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">宿主 Agent</text>
+<text x="840.0" y="486.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">决定发送哪些内容并调用模型</text>
+</svg>
+<figcaption><span>图中展示读取到正文的路径。能否用于回答还取决于宿主。</span><button type="button" class="zoom" aria-label="放大图 3">放大图示</button></figcaption></figure>
+<h3>3.1 数据如何组织</h3>
+<ol>
+<li><strong>原件与历史版本。</strong> 每条记忆有自己的地址，可以保存简短摘要、概览和正文。发布版本后，还能按版本回看当时的内容。改写当前记录与发布新版本是两个动作。</li>
+<li><strong>索引与原件。</strong> 常规写入可以把正文和待建索引的任务一起提交到数据库，再由后台生成向量。这样写入过程可以少等一次向量计算，但刚保存的内容可能暂时搜不到。</li>
+<li><strong>内容粒度与检索粒度。</strong> 摘要便于判断主题，概览提供背景，正文保留细节。普通记录通常为摘要和非空正文构建检索表示。三种内容可以保存在同一条记录中，索引数量取决于实际参与检索的内容。</li>
+</ol>
+<h3>3.2 一次查询如何选取内容</h3>
+<p>假设乙向 Agent 询问 PAY-61 的当前开放比例。</p>
+<ol>
+<li><strong>限定搜索范围。</strong> 系统先识别当前用户及其可见空间，把租户、空间和内容类型等条件交给检索模块。</li>
+<li><strong>找到相关记录。</strong> 系统用问题的向量找相近内容。摘要命中可引导系统继续查找下层正文。它还会合并重复结果并按相关程度排序。启用图检索后，可以沿关系补充其他记录。</li>
+<li><strong>按需读取正文。</strong> 常规上下文组装首轮最多请求 15 个结果，并尝试为前 5 个补充正文。命中地址后仍需通过读取检查，因此可以出现有搜索结果、没有正文的情况。</li>
+<li><strong>组装本轮输入。</strong> 系统结合画像、历史归档和最近的消息，在长度限制内选取内容。即使成功读到一条记录，它也可能未被选入本轮上下文。</li>
+</ol>
+<p><strong>实际影响</strong>　回答里缺少 20% 时，可能是团队副本没更新、索引还没建立、读取正文未通过，或上下文没有选中它。只看最终回答无法区分原因。</p>
+<footer><a href="#p2">←　记忆形成</a><a href="#p4">团队共享　→</a></footer></article><article id="p4"><div class="kicker">AntTrail　/　04　·　团队共享</div><h1>个人记忆如何进入团队</h1><p>AntTrail 将个人记录复制到团队空间的动作称为<strong>晋升</strong>。它创建一份独立记录，保留原件地址和来源版本。团队可以保留当时的内容，代价是来源变化后要决定是否更新这份副本。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 548" width="1120" height="548" role="img" aria-labelledby="title04"><title id="title04">图 4　PAY-61 从个人记录到团队副本</title>
+<defs><marker id="ar04" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#55768A"/></marker></defs>
+<rect x="0" y="0" width="1120" height="548" rx="14" fill="#F5F7F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="28" y="41" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#397E76" text-anchor="start">图 4</text>
+<text x="99" y="42" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#263747" text-anchor="start">PAY-61 从个人记录到团队副本</text>
+<text x="1037" y="41" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">AntTrail</text>
+<text x="230" y="88" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#55768A" text-anchor="middle">甲的个人空间</text>
+<text x="890" y="88" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#397E76" text-anchor="middle">乙可访问的团队空间</text>
+<rect x="42" y="111" width="376" height="86" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="230.0" y="149.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">原件第 1 版　5%</text>
+<text x="230.0" y="177.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">甲确认了当时的放量比例</text>
+<rect x="702" y="111" width="376" height="86" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="890.0" y="149.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">团队副本　5%</text>
+<text x="890.0" y="177.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">独立地址，来源为原件第 1 版</text>
+<path d="M418 154 L700 154" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar04)"/>
+<text x="560" y="137" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#596B79" text-anchor="middle">授权后复制</text>
+<path d="M230 197 L230 268" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar04)"/>
+<text x="248" y="239" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="start">发布更正，标为不兼容</text>
+<path d="M890 197 L890 268" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar04)"/>
+<text x="909" y="239" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="start">按地址读取</text>
+<rect x="42" y="270" width="376" height="86" rx="10" fill="#E7EEF2" stroke="#55768A" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="230.0" y="308.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">原件第 2 版　20%</text>
+<text x="230.0" y="336.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">新版本已发布</text>
+<rect x="702" y="270" width="376" height="86" rx="10" fill="#F2EEE7" stroke="#A1835D" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="890.0" y="308.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">团队副本仍为 5%</text>
+<text x="890.0" y="336.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">只记录来源时，未触发过期任务</text>
+<text x="560" y="306" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747" text-anchor="middle">来源可追溯</text>
+<text x="560" y="335" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">两份内容分别维护</text>
+<path d="M230 356 L230 450 L700 450" stroke="#55768A" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#ar04)"/>
+<text x="452" y="408" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747" text-anchor="middle">实验手动添加依赖</text>
+<text x="452" y="436" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">重放同一事件并执行过期任务</text>
+<rect x="702" y="407" width="376" height="86" rx="10" fill="#F7ECEB" stroke="#B3665E" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="890.0" y="445.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#263747" text-anchor="middle">团队副本　5% · 已过期</text>
+<text x="890.0" y="473.0" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#596B79" text-anchor="middle">标记发生变化，正文未改写</text>
+<text x="560" y="527" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#596B79" text-anchor="middle">图中数值来自双用户实验的存储层读取，未测量模型回答。</text>
+</svg>
+<figcaption><span>本地实验 · 仅最后一步手动添加了依赖关系。</span><button type="button" class="zoom" aria-label="放大图 4">放大图示</button></figcaption></figure>
+<h3>4.1 共享后的维护规则</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>解决的问题</th>
+<th>实现边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间与授权</td>
+<td>谁能搜索、读取、写入或管理记录</td>
+<td>可按用户、Agent、团队或组织划分空间。不同操作的授权条件可以不同。</td>
+</tr>
+<tr>
+<td>晋升与审核</td>
+<td>哪条个人记录交给团队</td>
+<td>检查来源管理权与目标写入权，再复制内容。可记录待审核、接受或拒绝，审核期间的可见范围需要另验。</td>
+</tr>
+<tr>
+<td>来源追踪</td>
+<td>副本来自哪里</td>
+<td>记录原件和当时的版本。仅有来源关系时，本次更正没有触发副本过期任务。</td>
+</tr>
+<tr>
+<td>订阅与依赖</td>
+<td>变更后应通知谁、哪些记录应复核</td>
+<td>订阅可产生通知。显式依赖配合不兼容变更，可产生标记过期的任务。标记过期不会自动改写正文。</td>
+</tr>
+</tbody>
+</table></div>
+<p>从数据管理角度看，直接授权让多人读取同一份原件。晋升让团队持有新副本。从多名成员的经历中归纳出通用建议，则需要进一步提取和综合判断。本次验证的是晋升机制，不能据此推断已实现跨成员自动归纳。</p>
+<h3>4.2 PAY-61 双用户实验</h3>
+<p>甲管理原件并拥有团队写入权。乙可以搜索和读取团队空间，无权读取甲的个人空间。实验直接写入一条结构化记忆，跳过对话提取，选择无需审核的团队空间。以下结果区分了系统原有行为和实验人员额外执行的操作。</p>
+<div id="review"></div><div id="observations" class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>甲的原件</th>
+<th>乙从主存储读到的副本</th>
+<th>乙的搜索结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲发布并共享</td>
+<td>第 1 版，5%</td>
+<td>5%，有独立地址</td>
+<td>此时还未搜索</td>
+</tr>
+<tr>
+<td>处理已有索引任务</td>
+<td>5%</td>
+<td>5%</td>
+<td>原件登记了 1 条索引任务，副本没有登记。乙未搜到副本。</td>
+</tr>
+<tr>
+<td>实验手动补建副本索引</td>
+<td>5%</td>
+<td>5%</td>
+<td>搜到 1 条团队记录，搜索结果中的正文为空。</td>
+</tr>
+<tr>
+<td>甲发布更正并标明与旧版不兼容</td>
+<td>第 2 版，20%</td>
+<td>5%，未触发过期任务</td>
+<td>此步未单独测量</td>
+</tr>
+<tr>
+<td>实验添加依赖并重新处理同一变更</td>
+<td>20%</td>
+<td>5%，已标记过期</td>
+<td>仍搜到 1 条。索引候选仍含 5%，搜索结果中的正文仍为空。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两条读取路径的差异</strong>　在这组空间设置下，主存储根据乙的实际授权允许读取。搜索服务补充正文时使用了另一种空间名称格式，未通过读取检查。搜索结果保留了记录地址。这个现象只在本次配置下验证。</p>
+<p><strong>过期标记的作用</strong>　同一份副本仍保留 5% 的正文，带有过期标记，并且还能被搜索命中。实验使用模拟模型，未验证旧值是否进入宿主发给模型的消息，也未测量乙最终收到的回答。</p>
+<footer><a href="#p3">←　检索与使用</a><a href="#p5">特性与配置　→</a></footer></article><article id="p5"><div class="kicker">AntTrail　/　05　·　特性与配置</div><h1>主要特性与启用条件</h1><p>除了常规读写和团队协作，AntTrail 还提供下列能力。表中的启用条件来自所查版本，合作团队的实际部署配置尚未确认。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>工作方式</th>
+<th>启用条件或范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会话压缩与恢复</td>
+<td>保留近期消息，将较早的讨论压缩为摘要，后续会话可以取回背景</td>
+<td>支持滚动压缩。效果取决于摘要保留了哪些细节。</td>
+</tr>
+<tr>
+<td>工具输出精简</td>
+<td>为长文件、部分测试日志、报错和差异内容保留原文，向当前任务提供精简结果</td>
+<td>需要宿主接入对应功能，并符合内容类型和长度条件。</td>
+</tr>
+<tr>
+<td>预取与关系扩展</td>
+<td>预取在组装前准备候选。关系扩展从命中记录继续查找关联内容。</td>
+<td>两项分别配置，默认均关闭。版本变更传播可以独立使用关系记录。</td>
+</tr>
+<tr>
+<td>记忆整理与纠正</td>
+<td>DeepDream 可查阅已有记忆、提出整理结果、写入新记录，并按条件归档来源</td>
+<td>需单独触发，依赖模型及存储服务。整理质量未在本次实验中测量。</td>
+</tr>
+<tr>
+<td>代码与多模态资料</td>
+<td>可为代码资源建立索引。视频处理模块可利用片段、帧和音频生成情节描述。</td>
+<td>各有独立处理流程，未纳入本次团队共享实验。</td>
+</tr>
+<tr>
+<td>空间权限与团队协作</td>
+<td>按操作授权，支持共享、审核、版本订阅与依赖传播</td>
+<td>参考配置默认关闭角色控制。双用户实验显式启用权限检查。</td>
+</tr>
+</tbody>
+</table></div>
+<footer><a href="#p4">←　团队共享</a><a href="#p6">优势与缺口　→</a></footer></article><article id="p6"><div class="kicker">AntTrail　/　06　·　优势与缺口</div><h1>设计优势与现有缺口</h1><div class="table"><table>
+<thead>
+<tr>
+<th>设计</th>
+<th>优势</th>
+<th>代价或缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会话归档与记忆分开保存</td>
+<td>可以回看完整背景，也能单独复用一条经验</td>
+<td>两次保存的结果可能不同，来源追踪需要核对归档是否存在</td>
+</tr>
+<tr>
+<td>按类型选择更新策略</td>
+<td>画像可以持续更新，历史事件可以保留</td>
+<td>如何区分当前状态与过去事实，依赖模型判断和主题归并</td>
+</tr>
+<tr>
+<td>主存储与向量索引分离</td>
+<td>索引可异步更新，存储与检索后端可单独选择</td>
+<td>需要保证每种写入方式都登记索引任务，并核对不同后端如何执行空间过滤</td>
+</tr>
+<tr>
+<td>团队持有独立副本</td>
+<td>团队能保留共享时的内容和来源版本</td>
+<td>产生另一份需要维护的正文。权限、检索和审核状态需要配合一致</td>
+</tr>
+<tr>
+<td>用依赖关系选择变更动作</td>
+<td>可以只提醒相关成员，或只标记受影响的副本</td>
+<td>自动改写尚未完成。过期标记如何影响后续使用仍需验证</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.1 对组织记忆调研的启发</h3>
+<p><strong>优先区分历史记录和现行规则。</strong> 同一句“已开放 5%”可以是正确的历史记录，也可以是需要更正的当前值。如果统一删除，会丢失历史。如果都按现状取回，容易继续使用旧值。</p>
+<p>建议下一步先验证团队成员在更正前能完整取回记录，再分别用“首次开放比例”和“当前开放比例”查询同一项目。对照原件、团队副本、检索结果和实际模型输入，观察旧值何时停止被当作现状，以及合法历史能否继续查到。</p>
+<h3>6.2 结论范围</h3>
+<p>本导读依据 AntTrail 服务端版本 4d72e3c 和 2026 年 12 月 29 日的本地双用户实验。写入与查询流程按现有实现说明，团队实验使用 PostgreSQL、内存向量索引和模拟模型，手动推进后台任务。没有测量线上规模、真实模型提取质量或回答准确率。</p>
+<footer><a href="#p5">←　特性与配置</a><a href="#p1">模块架构　↑</a></footer></article></main></div>
+<dialog aria-labelledby="dt"><div class="row"><strong id="dt"></strong><button id="close">关闭</button></div><div id="panel"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const dlg=$('dialog'),panel=$('#panel');
+function modal(title,kind=''){
+ $('#dt').textContent=title;panel.replaceChildren();dlg.className=kind;
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0
+}
+$('#close').onclick=()=>dlg.close()
+for(let table of all('table')){
+ const heads=[...table.querySelectorAll('th')].map(t=>t.textContent)
+ for(let tr of table.tBodies[0].rows)Array.from(tr.cells).forEach((c,i)=>c.dataset.tag=heads[i])
+}
+const modules=all('#p1 tbody tr').map(r=>Array.from(r.cells).map(c=>c.textContent))
+function unit(i){
+ const [name,input,process,output]=modules[i]
+ const section=[2,2,3,3,4,4,3][i]
+ modal(name)
+ panel.innerHTML='<dl><dt>输入</dt><dd>'+input+'</dd><dt>处理</dt><dd>'+process+'</dd><dt>产出</dt><dd>'+output+'</dd></dl><div class="row"><button id="prev">上一模块</button><button id="next">下一模块</button><a id="related" href="#p'+section+'">阅读第 '+section+' 节　→</a></div>'
+ $('#prev').disabled=i===0;$('#next').disabled=i===modules.length-1
+ $('#prev').onclick=()=>unit(i-1);$('#next').onclick=()=>unit(i+1);$('#related').onclick=()=>dlg.close()
+}
+function wire(svg){
+ for(let g of svg.querySelectorAll('[data-unit]')){
+  const id=Number(g.dataset.unit)
+  g.setAttribute('role','button');g.setAttribute('tabindex',0);g.setAttribute('aria-label',modules[id][0]);g.onclick=()=>unit(id)
+  g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();unit(id)}}
+ }
+}
+for(let f of all('figure')){
+ const drawing=f.querySelector('svg')
+ function zoom(){
+  modal(f.querySelector('title').textContent,'full')
+  const copy=drawing.cloneNode(true)
+  copy.querySelector('marker').id='big-arrow'
+  for(const path of copy.querySelectorAll('[marker-end]'))path.setAttribute('marker-end','url(#big-arrow)')
+  copy.querySelector('title').id='big-title';copy.setAttribute('aria-labelledby','big-title')
+  panel.append(copy);wire(copy);panel.scrollLeft=0
+ }
+ wire(drawing);f.querySelector('.zoom').onclick=zoom
+ if(!drawing.querySelector('[data-unit]'))drawing.onclick=zoom
+}
+const raw=$('#observations'), stages=all('#observations tbody tr').map(r=>Array.from(r.cells).map(c=>c.textContent))
+const titles=['复制到团队','更新索引','手动补索引','原件更正','手动加依赖']
+function review(i){
+ const [action,a,b,c]=stages[i]
+ $('#review').innerHTML='<div class="row"><strong>PAY-61　实验回放</strong><span class="seq">第 '+(i+1)+' 步 / 共 5 步</span></div><div class="tabs">'+titles.map((t,k)=>'<button data-step="'+k+'" aria-pressed="'+(i===k)+'">'+(k+1)+'　'+t+'</button>').join('')+'</div><div aria-live="polite"><h4>'+action+'</h4><div class="numbers"><div>甲的原件<b>'+a+'</b></div><div>乙从主存储读到的团队副本<b>'+b+'</b></div></div><p><strong>乙的搜索结果　</strong>'+c+'</p></div><div class="row"><button id="before">上一步</button><button id="after">'+(i===4?'从头回看':'下一步')+'</button><button class="all" aria-controls="observations"></button></div>'
+ $('#before').disabled=i===0;$('#before').onclick=()=>review(i-1);$('#after').onclick=()=>review((i+1)%5)
+ for(const b of all('[data-step]'))b.onclick=()=>review(+b.dataset.step)
+ updateToggle();$('.all').onclick=()=>{raw.hidden=!raw.hidden;updateToggle()}
+}
+function updateToggle(){$('.all').textContent=raw.hidden?'展开完整对照':'收起完整对照';$('.all').setAttribute('aria-expanded',String(!raw.hidden))}
+raw.hidden=true;review(0)
+const content=all('article h1,article h3,article>p,article li,article tbody tr')
+function find(){
+ modal('搜索模块与特性')
+ panel.innerHTML='<input aria-label="搜索词" placeholder="输入检索、团队副本或记忆整理"><div id="hits"></div>'
+ let input=$('#panel input'),hits=$('#hits')
+ input.oninput=()=>{
+  const q=input.value.trim().toLowerCase();hits.replaceChildren()
+  if(!q){hits.textContent='支持按概念、功能和案例查找。';return}
+  for(let n of content){
+   const s=n.cells?Array.from(n.cells).map(c=>c.textContent).join(' · '):n.textContent
+   const ix=s.toLowerCase().indexOf(q)
+   if(ix<0)continue
+   const a=document.createElement('a');a.href='#'+n.closest('article').id
+   a.textContent='0'+n.closest('article').id.slice(1)+'　'+(ix>20?'…':'')+s.slice(Math.max(0,ix-20),ix+55)+(s.length>ix+55?'…':'')
+   a.onclick=e=>{e.preventDefault();dlg.close();if(raw.contains(n)){raw.hidden=false;updateToggle()}n.scrollIntoView({block:'center'});n.classList.add('hl');setTimeout(()=>n.classList.remove('hl'),2300)}
+   hits.append(a)
+  }
+  if(!hits.childElementCount)hits.textContent='未找到匹配项，请换一个词。'
+ };input.oninput();input.focus()
+}
+$('#finder').onclick=find
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!dlg.open){e.preventDefault();find()}})
+const chapters=all('article'), links=all('.nav')
+function mark(){
+ const current=chapters.filter(n=>n.getBoundingClientRect().top<(innerWidth>860?112:155)).pop()||chapters[0]
+ for(let a of links){const selected=a.hash==='#'+current.id;if(selected&&!a.classList.contains('active')&&innerWidth<=860){$('nav').scrollLeft=a.offsetLeft-28}a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+}
+addEventListener('scroll',mark,{passive:true});mark()
+</script></body></html>
