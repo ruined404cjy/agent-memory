@@ -1,0 +1,1101 @@
+{
+  "at": "2026-12-31T17:18:39+08:00",
+  "formal_completed": {
+    "8192": 0,
+    "16384": 0
+  },
+  "build": {
+    "0": {
+      "published": false,
+      "sessions": 18
+    },
+    "1": {
+      "published": true,
+      "sessions": 25
+    },
+    "2": {
+      "published": true,
+      "sessions": 25
+    },
+    "3": {
+      "published": false,
+      "sessions": 14
+    }
+  },
+  "history": {
+    "n": 33,
+    "hit_counts": {
+      "2": 19,
+      "5": 15,
+      "10": 11
+    }
+  },
+  "development_build_tokens": {
+    "collect": 211801,
+    "extract": 862609
+  },
+  "development": {
+    "8192": {
+      "A": {
+        "n": 5,
+        "hits": 5,
+        "restricted_s": 74.7603172,
+        "calls": 34,
+        "empty": 12,
+        "candidates": 19,
+        "tokens": 191601,
+        "mean_gain_pct": 13.343724419696064
+      },
+      "B": {
+        "n": 5,
+        "hits": 5,
+        "restricted_s": 73.5492616,
+        "calls": 29,
+        "empty": 4,
+        "candidates": 22,
+        "tokens": 168049,
+        "mean_gain_pct": 12.682556743050524
+      },
+      "runs": [
+        {
+          "task": "adder",
+          "arm": "A",
+          "tokens": 29504,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 2,
+          "best": 5,
+          "events": [
+            {
+              "id": 1,
+              "status": "inequivalent",
+              "seconds": 7.626437,
+              "tokens": 1417,
+              "gain_pct": null
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 25.199054,
+              "tokens": 3025,
+              "gain_pct": 7.4118350268977835
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 37.560087,
+              "tokens": 5605,
+              "gain_pct": 9.205020920502093
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 67.634862,
+              "tokens": 10360,
+              "gain_pct": 8.129109384339506
+            },
+            {
+              "id": 5,
+              "status": "pass",
+              "seconds": 114.507142,
+              "tokens": 18132,
+              "gain_pct": 10.40047818290496
+            },
+            {
+              "id": 6,
+              "status": "pass",
+              "seconds": 125.85377,
+              "tokens": 21434,
+              "gain_pct": 10.101613867304238
+            },
+            {
+              "id": 7,
+              "status": "pass",
+              "seconds": 147.71609899999999,
+              "tokens": 26431,
+              "gain_pct": 10.40047818290496
+            }
+          ]
+        },
+        {
+          "task": "adder",
+          "arm": "B",
+          "tokens": 29699,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 3,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 15.486637,
+              "tokens": 2920,
+              "gain_pct": 5.499103407053196
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 32.256303,
+              "tokens": 6744,
+              "gain_pct": 7.710699342498495
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 41.556757,
+              "tokens": 9453,
+              "gain_pct": 9.205020920502093
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 61.403931,
+              "tokens": 14135,
+              "gain_pct": 8.129109384339506
+            },
+            {
+              "id": 5,
+              "status": "pass",
+              "seconds": 73.35205599999999,
+              "tokens": 17820,
+              "gain_pct": 9.205020920502093
+            },
+            {
+              "id": 6,
+              "status": "pass",
+              "seconds": 80.77571,
+              "tokens": 21262,
+              "gain_pct": 7.4118350268977835
+            },
+            {
+              "id": 7,
+              "status": "pass",
+              "seconds": 97.132614,
+              "tokens": 26396,
+              "gain_pct": 9.205020920502093
+            }
+          ]
+        },
+        {
+          "task": "adder_select",
+          "arm": "A",
+          "tokens": 7483,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 3,
+          "best": 3,
+          "events": [
+            {
+              "id": 1,
+              "status": "interface_mismatch",
+              "seconds": 12.782624,
+              "tokens": 1987,
+              "gain_pct": null
+            },
+            {
+              "id": 2,
+              "status": "simulation_mismatch",
+              "seconds": 15.144200999999999,
+              "tokens": 2711,
+              "gain_pct": null
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 23.317014,
+              "tokens": 4106,
+              "gain_pct": 24.177215189873415
+            }
+          ]
+        },
+        {
+          "task": "adder_select",
+          "arm": "B",
+          "tokens": 5670,
+          "interrupted_tokens": 0,
+          "interruptions": 1,
+          "first": 1,
+          "best": 1,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 29.01931,
+              "tokens": 3513,
+              "gain_pct": 24.24050632911392
+            }
+          ]
+        },
+        {
+          "task": "addr_calcu",
+          "arm": "A",
+          "tokens": 62229,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 2,
+          "best": 2,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 96.163973,
+              "tokens": 15362,
+              "gain_pct": 0.8639308855291628
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 136.712219,
+              "tokens": 21590,
+              "gain_pct": 13.390928725701945
+            }
+          ]
+        },
+        {
+          "task": "addr_calcu",
+          "arm": "B",
+          "tokens": 55708,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 3,
+          "best": 3,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 48.297956,
+              "tokens": 7261,
+              "gain_pct": 0.8639308855291628
+            },
+            {
+              "id": 2,
+              "status": "parameter_counterexample",
+              "seconds": 145.186739,
+              "tokens": 23517,
+              "gain_pct": null
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 180.02861,
+              "tokens": 30454,
+              "gain_pct": 9.935205183585316
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 267.818024,
+              "tokens": 37470,
+              "gain_pct": 9.935205183585316
+            },
+            {
+              "id": 5,
+              "status": "inequivalent",
+              "seconds": 292.991986,
+              "tokens": 44265,
+              "gain_pct": null
+            }
+          ]
+        },
+        {
+          "task": "mul_const",
+          "arm": "A",
+          "tokens": 30931,
+          "interrupted_tokens": 6074,
+          "interruptions": 1,
+          "first": 1,
+          "best": 1,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 19.042848999999997,
+              "tokens": 2417,
+              "gain_pct": 5.288461538461542
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 53.468561,
+              "tokens": 7445,
+              "gain_pct": 5.288461538461542
+            }
+          ]
+        },
+        {
+          "task": "mul_const",
+          "arm": "B",
+          "tokens": 19948,
+          "interrupted_tokens": 46866,
+          "interruptions": 1,
+          "first": 1,
+          "best": 1,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 43.059487000000004,
+              "tokens": 5542,
+              "gain_pct": 5.288461538461542
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 70.16037,
+              "tokens": 10265,
+              "gain_pct": 5.288461538461542
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 103.968012,
+              "tokens": 16157,
+              "gain_pct": -1.4423076923076872
+            }
+          ]
+        },
+        {
+          "task": "selector",
+          "arm": "A",
+          "tokens": 61454,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 2,
+          "best": 2,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 148.738455,
+              "tokens": 24247,
+              "gain_pct": 0.0
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 169.53045,
+              "tokens": 27762,
+              "gain_pct": 13.461538461538469
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 213.442025,
+              "tokens": 35898,
+              "gain_pct": 13.461538461538469
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 259.146013,
+              "tokens": 43967,
+              "gain_pct": -8.333333333333325
+            },
+            {
+              "id": 5,
+              "status": "pass",
+              "seconds": 331.68919400000004,
+              "tokens": 46496,
+              "gain_pct": 11.538461538461542
+            }
+          ]
+        },
+        {
+          "task": "selector",
+          "arm": "B",
+          "tokens": 57024,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 5,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 100.152264,
+              "tokens": 5260,
+              "gain_pct": 13.461538461538469
+            },
+            {
+              "id": 2,
+              "status": "output_limit",
+              "seconds": 369.510037,
+              "tokens": 33322,
+              "gain_pct": null
+            },
+            {
+              "id": 3,
+              "status": "inequivalent",
+              "seconds": 397.480152,
+              "tokens": 39247,
+              "gain_pct": null
+            },
+            {
+              "id": 4,
+              "status": "inequivalent",
+              "seconds": 422.839604,
+              "tokens": 45387,
+              "gain_pct": null
+            },
+            {
+              "id": 5,
+              "status": "pass",
+              "seconds": 445.090176,
+              "tokens": 50731,
+              "gain_pct": 14.743589743589746
+            },
+            {
+              "id": 6,
+              "status": "inequivalent",
+              "seconds": 468.45969199999996,
+              "tokens": 57024,
+              "gain_pct": null
+            }
+          ]
+        }
+      ]
+    },
+    "16384": {
+      "A": {
+        "n": 5,
+        "hits": 4,
+        "restricted_s": 207.0251986,
+        "calls": 35,
+        "empty": 4,
+        "candidates": 30,
+        "tokens": 235823,
+        "mean_gain_pct": 11.735581517621622
+      },
+      "B": {
+        "n": 5,
+        "hits": 4,
+        "restricted_s": 209.504344,
+        "calls": 23,
+        "empty": 2,
+        "candidates": 19,
+        "tokens": 185632,
+        "mean_gain_pct": 15.351758980970809
+      },
+      "runs": [
+        {
+          "task": "adder",
+          "arm": "A",
+          "tokens": 42129,
+          "interrupted_tokens": 12361,
+          "interruptions": 1,
+          "first": 1,
+          "best": 2,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 11.493968,
+              "tokens": 1967,
+              "gain_pct": 5.499103407053196
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 35.929010000000005,
+              "tokens": 4716,
+              "gain_pct": 9.205020920502093
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 89.23243099999999,
+              "tokens": 12346,
+              "gain_pct": 5.738194859533763
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 136.000079,
+              "tokens": 21059,
+              "gain_pct": 8.129109384339506
+            },
+            {
+              "id": 5,
+              "status": "pass",
+              "seconds": 147.721063,
+              "tokens": 23743,
+              "gain_pct": 7.4118350268977835
+            },
+            {
+              "id": 6,
+              "status": "pass",
+              "seconds": 170.15705400000002,
+              "tokens": 28154,
+              "gain_pct": 8.129109384339506
+            },
+            {
+              "id": 7,
+              "status": "pass",
+              "seconds": 184.864306,
+              "tokens": 31955,
+              "gain_pct": 8.129109384339506
+            },
+            {
+              "id": 8,
+              "status": "pass",
+              "seconds": 238.519706,
+              "tokens": 42129,
+              "gain_pct": 8.726838015540938
+            }
+          ]
+        },
+        {
+          "task": "adder",
+          "arm": "B",
+          "tokens": 10206,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 1,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 37.641746,
+              "tokens": 5513,
+              "gain_pct": 9.205020920502093
+            }
+          ]
+        },
+        {
+          "task": "adder_select",
+          "arm": "A",
+          "tokens": 29216,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 5,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 21.215846000000003,
+              "tokens": 2346,
+              "gain_pct": 24.24050632911392
+            },
+            {
+              "id": 2,
+              "status": "format_error",
+              "seconds": 62.962197,
+              "tokens": 7972,
+              "gain_pct": null
+            },
+            {
+              "id": 3,
+              "status": "syntax_error",
+              "seconds": 78.696583,
+              "tokens": 10517,
+              "gain_pct": null
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 99.57839200000001,
+              "tokens": 13864,
+              "gain_pct": 26.012658227848096
+            },
+            {
+              "id": 5,
+              "status": "pass",
+              "seconds": 117.792665,
+              "tokens": 16718,
+              "gain_pct": 32.848101265822784
+            },
+            {
+              "id": 6,
+              "status": "pass",
+              "seconds": 126.540216,
+              "tokens": 19302,
+              "gain_pct": 26.772151898734176
+            },
+            {
+              "id": 7,
+              "status": "pass",
+              "seconds": 148.289579,
+              "tokens": 23632,
+              "gain_pct": 26.012658227848096
+            },
+            {
+              "id": 8,
+              "status": "pass",
+              "seconds": 176.898848,
+              "tokens": 29216,
+              "gain_pct": 32.848101265822784
+            }
+          ]
+        },
+        {
+          "task": "adder_select",
+          "arm": "B",
+          "tokens": 42448,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 3,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 18.257453,
+              "tokens": 2754,
+              "gain_pct": 24.177215189873415
+            },
+            {
+              "id": 2,
+              "status": "simulation_mismatch",
+              "seconds": 33.591080000000005,
+              "tokens": 5708,
+              "gain_pct": null
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 39.971134,
+              "tokens": 7952,
+              "gain_pct": 26.772151898734176
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 56.431371,
+              "tokens": 12226,
+              "gain_pct": 21.772151898734172
+            },
+            {
+              "id": 5,
+              "status": "pass",
+              "seconds": 114.17816400000001,
+              "tokens": 22699,
+              "gain_pct": 25.632911392405056
+            },
+            {
+              "id": 6,
+              "status": "pass",
+              "seconds": 153.63694,
+              "tokens": 29713,
+              "gain_pct": 7.974683544303785
+            },
+            {
+              "id": 7,
+              "status": "pass",
+              "seconds": 174.33924199999998,
+              "tokens": 35410,
+              "gain_pct": 26.012658227848096
+            },
+            {
+              "id": 8,
+              "status": "pass",
+              "seconds": 202.526238,
+              "tokens": 42448,
+              "gain_pct": 26.772151898734176
+            }
+          ]
+        },
+        {
+          "task": "addr_calcu",
+          "arm": "A",
+          "tokens": 58363,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": null,
+          "best": 6,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 25.370702,
+              "tokens": 3313,
+              "gain_pct": 0.8639308855291628
+            },
+            {
+              "id": 2,
+              "status": "inequivalent",
+              "seconds": 63.346994,
+              "tokens": 9478,
+              "gain_pct": null
+            },
+            {
+              "id": 3,
+              "status": "format_error",
+              "seconds": 85.734692,
+              "tokens": 13630,
+              "gain_pct": null
+            },
+            {
+              "id": 4,
+              "status": "inequivalent",
+              "seconds": 99.50408,
+              "tokens": 17089,
+              "gain_pct": null
+            },
+            {
+              "id": 5,
+              "status": "parameter_counterexample",
+              "seconds": 154.357406,
+              "tokens": 28666,
+              "gain_pct": null
+            },
+            {
+              "id": 6,
+              "status": "pass",
+              "seconds": 187.133324,
+              "tokens": 35119,
+              "gain_pct": 1.0799136069114423
+            },
+            {
+              "id": 7,
+              "status": "pass",
+              "seconds": 280.665639,
+              "tokens": 50884,
+              "gain_pct": -17.494600431965445
+            }
+          ]
+        },
+        {
+          "task": "addr_calcu",
+          "arm": "B",
+          "tokens": 59555,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": null,
+          "best": 2,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 24.249195,
+              "tokens": 3773,
+              "gain_pct": 0.0
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 57.409314,
+              "tokens": 10490,
+              "gain_pct": 2.1598272138228958
+            },
+            {
+              "id": 3,
+              "status": "parameter_counterexample",
+              "seconds": 83.800011,
+              "tokens": 15861,
+              "gain_pct": null
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 156.447654,
+              "tokens": 29246,
+              "gain_pct": 1.5118790496760237
+            },
+            {
+              "id": 5,
+              "status": "output_limit",
+              "seconds": 310.516177,
+              "tokens": 59555,
+              "gain_pct": null
+            }
+          ]
+        },
+        {
+          "task": "mul_const",
+          "arm": "A",
+          "tokens": 43587,
+          "interrupted_tokens": 7107,
+          "interruptions": 1,
+          "first": 1,
+          "best": 1,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 48.241211,
+              "tokens": 5589,
+              "gain_pct": 5.288461538461542
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 95.416891,
+              "tokens": 13934,
+              "gain_pct": 5.288461538461542
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 112.497647,
+              "tokens": 17434,
+              "gain_pct": 5.288461538461542
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 244.572266,
+              "tokens": 40955,
+              "gain_pct": 5.288461538461542
+            }
+          ]
+        },
+        {
+          "task": "mul_const",
+          "arm": "B",
+          "tokens": 13034,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 1,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 28.09789,
+              "tokens": 4561,
+              "gain_pct": 5.288461538461542
+            }
+          ]
+        },
+        {
+          "task": "selector",
+          "arm": "A",
+          "tokens": 62528,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 3,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 54.174968,
+              "tokens": 9110,
+              "gain_pct": 9.615384615384615
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 128.143647,
+              "tokens": 21235,
+              "gain_pct": 9.615384615384615
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 253.298648,
+              "tokens": 46112,
+              "gain_pct": 10.256410256410254
+            }
+          ]
+        },
+        {
+          "task": "selector",
+          "arm": "B",
+          "tokens": 60389,
+          "interrupted_tokens": 0,
+          "interruptions": 0,
+          "first": 1,
+          "best": 3,
+          "events": [
+            {
+              "id": 1,
+              "status": "pass",
+              "seconds": 63.524631,
+              "tokens": 9573,
+              "gain_pct": 10.256410256410254
+            },
+            {
+              "id": 2,
+              "status": "pass",
+              "seconds": 135.55688800000001,
+              "tokens": 20474,
+              "gain_pct": 29.487179487179482
+            },
+            {
+              "id": 3,
+              "status": "pass",
+              "seconds": 214.260933,
+              "tokens": 34271,
+              "gain_pct": 33.333333333333336
+            },
+            {
+              "id": 4,
+              "status": "pass",
+              "seconds": 306.820956,
+              "tokens": 51662,
+              "gain_pct": 33.333333333333336
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "memory": {
+    "query_types": {
+      "dev": {
+        "MEMORY": 5
+      },
+      "full": {
+        "MEMORY": 33
+      }
+    },
+    "formal_query_encoding": {
+      "limit": 128,
+      "queries": 33,
+      "over_limit": 27
+    },
+    "development_delivery": {
+      "adder_select": {
+        "categories": [
+          "case",
+          "case",
+          "case"
+        ],
+        "delivery": [
+          "complete",
+          "partial",
+          "absent"
+        ],
+        "bytes": 5770,
+        "sent": 1952
+      },
+      "adder": {
+        "categories": [
+          "case",
+          "case",
+          "case"
+        ],
+        "delivery": [
+          "complete",
+          "partial",
+          "absent"
+        ],
+        "bytes": 3880,
+        "sent": 1952
+      },
+      "addr_calcu": {
+        "categories": [
+          "case",
+          "case",
+          "case"
+        ],
+        "delivery": [
+          "complete",
+          "complete",
+          "partial"
+        ],
+        "bytes": 3178,
+        "sent": 1952
+      },
+      "mul_const": {
+        "categories": [
+          "case",
+          "case",
+          "case"
+        ],
+        "delivery": [
+          "complete",
+          "complete",
+          "partial"
+        ],
+        "bytes": 2921,
+        "sent": 1952
+      },
+      "selector": {
+        "categories": [
+          "case",
+          "case",
+          "case"
+        ],
+        "delivery": [
+          "complete",
+          "partial",
+          "absent"
+        ],
+        "bytes": 3420,
+        "sent": 1952
+      }
+    },
+    "published_formal_stores": {
+      "1": {
+        "sessions": 25,
+        "nodes": 551,
+        "actions": {
+          "create": 551,
+          "merge": 64
+        },
+        "cross_task_merges": 64,
+        "updated_nodes": 16,
+        "types": {
+          "MEMORY": 388,
+          "SKILL": 163
+        },
+        "categories": {
+          "case": 269,
+          "skill": 65,
+          "entity": 38,
+          "tool": 12,
+          "event": 62,
+          "preference": 19,
+          "pattern": 86
+        },
+        "encoding": {
+          "0": {
+            "total": 551,
+            "over_limit": 0,
+            "max_tokens": 97,
+            "limit": 128
+          },
+          "2": {
+            "total": 551,
+            "over_limit": 538,
+            "max_tokens": 7422,
+            "limit": 128
+          }
+        }
+      },
+      "2": {
+        "sessions": 25,
+        "nodes": 514,
+        "actions": {
+          "create": 514,
+          "merge": 64
+        },
+        "cross_task_merges": 64,
+        "updated_nodes": 19,
+        "types": {
+          "MEMORY": 354,
+          "SKILL": 160
+        },
+        "categories": {
+          "case": 249,
+          "skill": 69,
+          "pattern": 81,
+          "entity": 50,
+          "event": 43,
+          "tool": 10,
+          "preference": 11,
+          "profile": 1
+        },
+        "encoding": {
+          "0": {
+            "total": 514,
+            "over_limit": 0,
+            "max_tokens": 82,
+            "limit": 128
+          },
+          "2": {
+            "total": 514,
+            "over_limit": 502,
+            "max_tokens": 9417,
+            "limit": 128
+          }
+        }
+      }
+    }
+  }
+}
